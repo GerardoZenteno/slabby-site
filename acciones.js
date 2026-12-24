@@ -2,6 +2,21 @@
  * acciones.js - Lógica interactiva, navegación suave y detección de tienda para Slabby
  */
 
+// Respaldo automático de Google Analytics (GA4) para cualquier página futura que cargue acciones.js sin el include en <head>
+(function ensureGoogleAnalytics() {
+    const gaId = 'G-J548TYS65P';
+    if (document.querySelector('script[src*="' + gaId + '"]')) return;
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+        window.gtag = function() { window.dataLayer.push(arguments); };
+    }
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + gaId;
+    (document.head || document.documentElement).insertBefore(script, (document.head || document.documentElement).firstChild);
+    window.gtag('js', new Date());
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     // =========================================================================
     // 0. Detección de OS móvil/tablet para redirección directa a la tienda
