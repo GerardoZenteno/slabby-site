@@ -89,7 +89,13 @@ function resolveLiquidIncludes(
         const argRegex = /([a-zA-Z0-9_]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s%]+))/g;
         let argMatch: RegExpExecArray | null;
         while ((argMatch = argRegex.exec(rawArgs)) !== null) {
-          parsedVars[argMatch[1]] = argMatch[2] ?? argMatch[3] ?? argMatch[4] ?? '';
+          const rawVal = argMatch[2] ?? argMatch[3] ?? argMatch[4] ?? '';
+          if (argMatch[2] === undefined && argMatch[3] === undefined && argMatch[4]?.startsWith('include.')) {
+            const refKey = argMatch[4].slice('include.'.length);
+            parsedVars[argMatch[1]] = includeVars[refKey] ?? '';
+          } else {
+            parsedVars[argMatch[1]] = rawVal;
+          }
         }
       }
 
