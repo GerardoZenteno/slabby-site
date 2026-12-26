@@ -142,21 +142,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const desktopResContainer = document.getElementById('resources-dropdown-container');
     const desktopResBtn = document.getElementById('resources-menu-btn');
     const desktopResMenu = document.getElementById('resources-dropdown-menu');
-    if (desktopResBtn && desktopResMenu) {
+    if (desktopResBtn && desktopResMenu && desktopResBtn.dataset.slabbyBound !== 'true') {
+        desktopResBtn.dataset.slabbyBound = 'true';
         const desktopResChevron = desktopResBtn.querySelector('.fa-chevron-down');
         const setDesktopResourcesOpen = (open) => {
             desktopResMenu.classList.toggle('hidden', !open);
+            desktopResMenu.style.display = open ? 'block' : 'none';
             desktopResBtn.setAttribute('aria-expanded', open.toString());
             if (desktopResChevron) {
                 desktopResChevron.classList.toggle('rotate-180', open);
             }
         };
 
-        desktopResBtn.setAttribute('aria-expanded', 'false');
+        setDesktopResourcesOpen(false);
         desktopResBtn.addEventListener('click', (e) => {
+            e.preventDefault();
             e.stopPropagation();
-            const isCurrentlyHidden = desktopResMenu.classList.contains('hidden');
-            setDesktopResourcesOpen(isCurrentlyHidden);
+            const isOpen = desktopResBtn.getAttribute('aria-expanded') === 'true';
+            setDesktopResourcesOpen(!isOpen);
         });
 
         document.addEventListener('click', (e) => {
@@ -190,6 +193,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // TactileCard physical click delay (~25ms after 65ms sink peak = 90ms) before navigation
     const tactileNavCards = document.querySelectorAll('a.slabby-tactile-card[data-tactile-nav="true"]');
     tactileNavCards.forEach((card) => {
+        if (card.dataset.slabbyBound === 'true') return;
+        card.dataset.slabbyBound = 'true';
         card.addEventListener('click', (e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             const href = card.getAttribute('href');
