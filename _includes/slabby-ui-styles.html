@@ -281,9 +281,9 @@
         background-color: #1A202B !important;
         color: #F8FAFC !important;
         border: 1.5px solid #334155 !important;
-        box-shadow: 0 6px 0 0 #0B0F17;
+        box-shadow: 0 6px 0 0 #334155;
         padding: 0 20px;
-        gap: 11px;
+        gap: 10px;
     }
     .slabby-btn-dark:hover:not(:disabled):not(.is-disabled) {
         background-color: #222A38 !important;
@@ -291,39 +291,45 @@
     }
     .slabby-btn-dark:active:not(:disabled):not(.is-disabled) {
         transform: translateY(5px) scale(1);
-        box-shadow: 0 1px 0 0 #0B0F17;
+        box-shadow: 0 1px 0 0 #334155;
         transition:
             transform 65ms var(--slabby-ease-down),
             box-shadow 65ms var(--slabby-ease-down);
     }
-    html.dark .slabby-btn-dark {
+
+    /* Official Store PNG Badge inside Black TactileButton container */
+    .slabby-store-badge-btn {
+        background-color: #000000 !important;
+        border: 1.5px solid #334155 !important;
         box-shadow: 0 6px 0 0 #334155;
+        height: 54px;
+        padding: 0 !important;
+        border-radius: 16px;
+        overflow: hidden;
+        gap: 0;
     }
-    html.dark .slabby-btn-dark:active:not(:disabled):not(.is-disabled) {
+    .slabby-store-badge-btn:hover:not(:disabled):not(.is-disabled) {
+        background-color: #000000 !important;
+        filter: brightness(1.08);
+    }
+    .slabby-store-badge-btn:active:not(:disabled):not(.is-disabled) {
+        transform: translateY(5px) scale(1);
         box-shadow: 0 1px 0 0 #334155;
+        filter: brightness(0.98);
+        transition:
+            transform 65ms var(--slabby-ease-down),
+            box-shadow 65ms var(--slabby-ease-down);
     }
-    .slabby-store-btn-text {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        text-align: left;
-        line-height: 1;
-        gap: 2px;
-    }
-    .slabby-store-btn-eyebrow {
-        font-family: 'Lexend', sans-serif;
-        font-size: 9.5px;
-        font-weight: 500;
-        letter-spacing: 0.03em;
-        color: rgba(248, 250, 252, 0.72);
-        line-height: 1;
-    }
-    .slabby-store-btn-name {
-        font-family: 'Lexend', sans-serif;
-        font-size: 15.5px;
-        font-weight: 700;
-        color: #FFFFFF;
-        line-height: 1.1;
+    .slabby-store-badge-img {
+        display: block;
+        height: 100%;
+        width: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: scale(1.055);
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-drag: none;
     }
 
     /* =========================================================================

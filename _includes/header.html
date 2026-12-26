@@ -74,3 +74,63 @@
         {% endif %}
     </div>
 </nav>
+<script>
+(function initSlabbyHeaderResources() {
+    var container = document.getElementById('resources-dropdown-container');
+    var btn = document.getElementById('resources-menu-btn');
+    var menu = document.getElementById('resources-dropdown-menu');
+
+    if (btn && menu && btn.dataset.slabbyBound !== 'true') {
+        btn.dataset.slabbyBound = 'true';
+        var chevron = btn.querySelector('.fa-chevron-down');
+
+        var setOpen = function (open) {
+            menu.classList.toggle('hidden', !open);
+            menu.style.display = open ? 'block' : 'none';
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (chevron) {
+                chevron.classList.toggle('rotate-180', open);
+            }
+        };
+
+        setOpen(false);
+
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var isOpen = btn.getAttribute('aria-expanded') === 'true';
+            setOpen(!isOpen);
+        });
+
+        document.addEventListener('click', function (e) {
+            if (container && !container.contains(e.target)) {
+                setOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                setOpen(false);
+            }
+        });
+    }
+
+    var cards = document.querySelectorAll('nav a.slabby-tactile-card[data-tactile-nav="true"]');
+    cards.forEach(function (card) {
+        if (card.dataset.slabbyBound === 'true') return;
+        card.dataset.slabbyBound = 'true';
+        card.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            var href = card.getAttribute('href');
+            var target = card.getAttribute('target');
+            if (!href || target === '_blank' || card.classList.contains('is-locked')) return;
+            e.preventDefault();
+            card.classList.add('is-pressed');
+            setTimeout(function () {
+                card.classList.remove('is-pressed');
+                window.location.href = href;
+            }, 90);
+        });
+    });
+})();
+</script>
