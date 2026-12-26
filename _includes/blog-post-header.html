@@ -1,0 +1,23 @@
+<!-- Reusable Blog Post Header (Compact Tactile Breadcrumbs + H1 + Non-clickable TactileCircularButton Author Profile) -->
+{% include breadcrumbs.html size="sm" align="left" parent_label="Blog" parent_href="/blog/" current=include.breadcrumb %}
+
+<h1>{{ include.title }}</h1>
+
+<!-- Author, Publication Date & Reading Time -->
+<div class="slabby-author-bar" itemscope itemtype="https://schema.org/Person" itemprop="author">
+    <div class="slabby-circular-btn slabby-circular-btn--static slabby-author-avatar" aria-hidden="true">
+        <img src="{{ include.author_image | default: '/icon.png' }}" alt="{{ include.author_name | default: 'Slabby Team' }}" itemprop="image" />
+    </div>
+    <div class="slabby-author-meta">
+        <span class="slabby-author-name" itemprop="name">{{ include.author_name | default: 'Slabby Team' }}</span>
+        <div class="slabby-author-details">
+            {% if include.date_label %}
+            <time datetime="{{ include.date_iso }}" itemprop="datePublished">{{ include.date_label }}</time>
+            {% endif %}
+            {% if include.read_time %}
+            {% if include.date_label %}<span aria-hidden="true">•</span>{% endif %}
+            <span>{{ include.read_time }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>

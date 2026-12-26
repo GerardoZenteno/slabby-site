@@ -1,0 +1,30 @@
+<!-- Reusable TactileButton Breadcrumbs (White Secondary for previous crumbs, Primary for active page) -->
+<nav aria-label="Breadcrumb" class="slabby-breadcrumb-nav {% if include.align == "left" %}slabby-breadcrumb-nav--left{% else %}slabby-breadcrumb-nav--center{% endif %} {% if include.size == "sm" %}slabby-breadcrumb-nav--sm{% endif %} {{ include.class }}">
+    <ol class="slabby-breadcrumb-list">
+        <li>
+            <a href="{{ include.home_href | default: '/' }}"
+               class="slabby-tactile-btn slabby-btn-secondary slabby-breadcrumb-btn {% if include.size == "sm" %}slabby-breadcrumb-btn--sm{% endif %}">
+                <span>{{ include.home_label | default: 'Home' }}</span>
+            </a>
+        </li>
+        <li aria-hidden="true">
+            <span class="slabby-breadcrumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
+        </li>
+        {% if include.parent_label %}
+        <li>
+            <a href="{{ include.parent_href | default: '/blog/' }}"
+               class="slabby-tactile-btn slabby-btn-secondary slabby-breadcrumb-btn {% if include.size == "sm" %}slabby-breadcrumb-btn--sm{% endif %}">
+                <span>{{ include.parent_label }}</span>
+            </a>
+        </li>
+        <li aria-hidden="true">
+            <span class="slabby-breadcrumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
+        </li>
+        {% endif %}
+        <li aria-current="page">
+            <span class="slabby-tactile-btn slabby-btn-primary slabby-breadcrumb-btn slabby-breadcrumb-btn--active {% if include.size == "sm" %}slabby-breadcrumb-btn--sm{% endif %}">
+                <span>{{ include.current }}</span>
+            </span>
+        </li>
+    </ol>
+</nav>

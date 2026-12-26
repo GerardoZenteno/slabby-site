@@ -1,0 +1,469 @@
+<!-- Reusable Base Design System for All Slabby Blog Posts (Typography, H1-H4, Author Avatar, TOC, Images, CTAs, FAQ, Flashcards) -->
+{% include flashcard-styles.html %}
+{% include slabby-ui-styles.html %}
+<style id="slabby-blog-post-base-styles">
+    .primary {
+        color: #4583E2 !important;
+    }
+    .titles, .font-lexend {
+        font-family: 'Lexend', sans-serif !important;
+    }
+    .font-schibsted, .header-cta-btn {
+        font-family: 'Schibsted Grotesk', sans-serif !important;
+        font-weight: 800 !important;
+    }
+    .font-cherry-bomb {
+        font-family: 'Cherry Bomb One', cursive, sans-serif !important;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+    .slabby-blog-post h2[id],
+    .slabby-blog-post h3[id],
+    .slabby-blog-post section[id] {
+        scroll-margin-top: 90px;
+    }
+
+    /* =========================================================================
+       BLOG POST SHELL & ARTICLE SURFACE
+       ========================================================================= */
+    .slabby-blog-shell {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem;
+        width: 100%;
+        flex: 1 1 auto;
+    }
+    @media (min-width: 640px) {
+        .slabby-blog-shell {
+            padding: 4rem 2rem;
+        }
+    }
+
+    .slabby-blog-post {
+        color: var(--slabby-text-body);
+        line-height: 1.8;
+        font-size: 1.0625rem;
+        padding: 1.5rem;
+    }
+    @media (min-width: 640px) {
+        .slabby-blog-post {
+            padding: 3rem;
+        }
+    }
+
+    /* =========================================================================
+       TYPOGRAPHY & HEADING HIERARCHY (H1, H2, H3, H4, PROSE)
+       ========================================================================= */
+    .slabby-blog-post h1 {
+        font-family: 'Lexend', sans-serif;
+        font-weight: 800;
+        font-size: 2.2rem;
+        line-height: 1.22;
+        color: var(--slabby-text-title);
+        letter-spacing: -0.025em;
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+    }
+    @media (min-width: 640px) {
+        .slabby-blog-post h1 {
+            font-size: 2.75rem;
+        }
+    }
+
+    .slabby-blog-post h2 {
+        font-family: 'Lexend', sans-serif;
+        font-weight: 700;
+        font-size: 1.55rem;
+        line-height: 1.32;
+        color: var(--slabby-text-title);
+        letter-spacing: -0.015em;
+        margin-top: 3.25rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.6rem;
+        border-bottom: 2px solid var(--slabby-border);
+    }
+    @media (min-width: 640px) {
+        .slabby-blog-post h2 {
+            font-size: 1.7rem;
+        }
+    }
+
+    .slabby-blog-post h3 {
+        font-family: 'Lexend', sans-serif;
+        font-weight: 700;
+        font-size: 1.25rem;
+        line-height: 1.38;
+        color: var(--slabby-text-title);
+        margin-top: 2rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .slabby-blog-post h4 {
+        font-family: 'Lexend', sans-serif;
+        font-weight: 700;
+        font-size: 1.0625rem;
+        line-height: 1.4;
+        color: var(--slabby-primary-accent);
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .slabby-blog-post p {
+        margin-bottom: 1.35rem;
+        color: var(--slabby-text-body);
+    }
+    .slabby-blog-post strong {
+        color: var(--slabby-text-title);
+        font-weight: 700;
+    }
+    .slabby-blog-post ul {
+        list-style-type: disc;
+        padding-left: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--slabby-text-body);
+    }
+    .slabby-blog-post ol:not(.slabby-toc-list):not(.slabby-breadcrumb-list) {
+        list-style-type: decimal;
+        padding-left: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--slabby-text-body);
+    }
+    .slabby-blog-post ul li,
+    .slabby-blog-post ol:not(.slabby-toc-list):not(.slabby-breadcrumb-list) li {
+        margin-bottom: 0.5rem;
+    }
+    .slabby-blog-post ul li::marker,
+    .slabby-blog-post ol:not(.slabby-toc-list):not(.slabby-breadcrumb-list) li::marker {
+        color: var(--slabby-primary-accent);
+        font-weight: 700;
+    }
+    .slabby-blog-post a:not(.slabby-tactile-btn):not(.slabby-tactile-card):not(.slabby-circular-btn) {
+        color: var(--slabby-primary-accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-weight: 600;
+        transition: color 0.15s ease;
+    }
+    .slabby-blog-post a:not(.slabby-tactile-btn):not(.slabby-tactile-card):not(.slabby-circular-btn):hover {
+        color: #1D70D3;
+    }
+    .slabby-blog-post hr {
+        border: 0;
+        border-top: 1.5px solid var(--slabby-border);
+        margin: 2.5rem 0;
+    }
+    .slabby-blog-post blockquote {
+        margin: 2rem 0;
+        padding: 1.25rem 1.5rem;
+        background-color: var(--slabby-surface-muted);
+        border: 1.5px solid var(--slabby-border);
+        border-left: 4px solid #4583E2;
+        border-radius: 16px;
+        color: var(--slabby-text-body);
+        font-style: italic;
+    }
+    .slabby-blog-post blockquote p:last-child {
+        margin-bottom: 0;
+    }
+    .slabby-blog-post code {
+        font-size: 0.9em;
+        background-color: var(--slabby-surface-muted);
+        border: 1px solid var(--slabby-border);
+        border-radius: 6px;
+        padding: 0.12rem 0.4rem;
+        color: var(--slabby-text-title);
+    }
+    .slabby-blog-post table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 2rem 0;
+        border: 1.5px solid var(--slabby-border);
+        border-radius: 16px;
+        overflow: hidden;
+        background-color: var(--slabby-surface);
+        font-size: 0.95rem;
+    }
+    .slabby-blog-post th {
+        font-family: 'Lexend', sans-serif;
+        font-weight: 700;
+        text-align: left;
+        padding: 0.85rem 1.1rem;
+        background-color: var(--slabby-surface-muted);
+        color: var(--slabby-text-title);
+        border-bottom: 1.5px solid var(--slabby-border);
+    }
+    .slabby-blog-post td {
+        padding: 0.85rem 1.1rem;
+        color: var(--slabby-text-body);
+        border-bottom: 1px solid var(--slabby-border);
+    }
+    .slabby-blog-post tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* =========================================================================
+       AUTHOR PROFILE BAR (Non-clickable TactileCircularButton Slabby Avatar)
+       ========================================================================= */
+    .slabby-author-bar {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+        border-bottom: 1.5px solid var(--slabby-border);
+    }
+    .slabby-author-avatar {
+        width: 54px;
+        height: 54px;
+        flex-shrink: 0;
+        padding: 0;
+    }
+    @media (min-width: 640px) {
+        .slabby-author-avatar {
+            width: 60px;
+            height: 60px;
+        }
+    }
+    .slabby-author-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+    }
+    .slabby-author-meta {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+    }
+    .slabby-author-name {
+        font-family: 'Lexend', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        line-height: 1.25;
+        color: var(--slabby-text-title);
+    }
+    @media (min-width: 640px) {
+        .slabby-author-name {
+            font-size: 1.075rem;
+        }
+    }
+    .slabby-author-details {
+        font-family: 'Lexend', sans-serif;
+        font-size: 0.8rem;
+        color: var(--slabby-text-secondary);
+        margin-top: 0.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    /* =========================================================================
+       TABLE OF CONTENTS (TOC)
+       ========================================================================= */
+    .slabby-toc {
+        background-color: var(--slabby-surface-muted);
+        border: 1.5px solid var(--slabby-border);
+        border-radius: 20px;
+        box-shadow: 0 2px 0 0 var(--slabby-border);
+        padding: 1.5rem 1.75rem;
+        margin: 2.25rem 0 3rem 0;
+    }
+    .slabby-toc-title {
+        font-family: 'Lexend', sans-serif;
+        font-weight: 700;
+        font-size: 1.125rem;
+        color: var(--slabby-text-title);
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+    }
+    .slabby-toc-title i {
+        color: var(--slabby-primary-accent);
+    }
+    .slabby-toc-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.45rem 1.5rem;
+        padding-left: 0;
+        list-style: none;
+        margin: 0;
+    }
+    @media (min-width: 640px) {
+        .slabby-toc-list {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    .slabby-blog-post .slabby-toc-list li a {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        color: var(--slabby-text-secondary);
+        font-family: 'Lexend', sans-serif;
+        font-size: 0.925rem;
+        font-weight: 500;
+        padding: 0.3rem 0.6rem;
+        border-radius: 10px;
+        transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    }
+    .slabby-blog-post .slabby-toc-list li a:hover {
+        color: var(--slabby-primary-accent);
+        background-color: var(--slabby-surface);
+        transform: translateX(4px);
+    }
+
+    /* =========================================================================
+       IMAGES, REAL PHOTOS GALLERIES & FIGURES
+       ========================================================================= */
+    .real-photos-gallery,
+    .slabby-blog-figure,
+    .slabby-blog-post figure {
+        margin: 1.75rem 0 2.25rem 0;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1.5px solid var(--slabby-border);
+        background-color: var(--slabby-surface-muted);
+        box-shadow: 0 2px 0 0 var(--slabby-border);
+    }
+    .real-photos-gallery img,
+    .slabby-blog-figure img,
+    .slabby-blog-post figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+    .slabby-blog-figure figcaption,
+    .slabby-blog-post figure figcaption,
+    .real-photos-gallery figcaption {
+        font-family: 'Lexend', sans-serif;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--slabby-text-secondary);
+        padding: 0.75rem 1.15rem;
+        background-color: var(--slabby-surface);
+        border-top: 1px solid var(--slabby-border);
+        text-align: center;
+    }
+
+    /* =========================================================================
+       MID-ARTICLE CTA BOX & PROSE TIP CALLOUT (StaticCard System)
+       ========================================================================= */
+    .slabby-cta-box {
+        background-color: var(--slabby-surface-muted);
+        border: 1.5px solid var(--slabby-border);
+        border-left: 5px solid #4583E2;
+        border-radius: 20px;
+        box-shadow: 0 2px 0 0 var(--slabby-border);
+        padding: 1.75rem 2rem;
+        margin: 3rem 0;
+        color: var(--slabby-text-body);
+    }
+    .slabby-cta-box h3 {
+        font-family: 'Lexend', sans-serif;
+        font-weight: 800;
+        font-size: 1.35rem;
+        color: var(--slabby-text-title);
+        margin-top: 0;
+        margin-bottom: 0.65rem;
+    }
+    .slabby-cta-box p {
+        color: var(--slabby-text-secondary);
+        font-size: 0.98rem;
+        margin-bottom: 0;
+    }
+    .slabby-cta-box .slabby-cta-actions {
+        margin-top: 1.25rem;
+    }
+
+    .slabby-tip-box {
+        background-color: var(--slabby-selected-bg);
+        border: 1.5px solid var(--slabby-selected-border);
+        border-radius: 18px;
+        box-shadow: 0 2px 0 0 var(--slabby-border);
+        padding: 1.25rem 1.5rem;
+        margin: 2rem 0;
+    }
+    .slabby-tip-box__title {
+        font-family: 'Lexend', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--slabby-primary-accent);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.45rem;
+    }
+    .slabby-tip-box p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* =========================================================================
+       FAQ SECTION (StaticCard System)
+       ========================================================================= */
+    .slabby-faq-section {
+        background-color: var(--slabby-surface);
+        border: 1.5px solid var(--slabby-border);
+        border-radius: 20px;
+        box-shadow: 0 2px 0 0 var(--slabby-border);
+        padding: 1.75rem 1.5rem;
+        margin: 3.25rem 0;
+    }
+    @media (min-width: 640px) {
+        .slabby-faq-section {
+            padding: 2.25rem;
+        }
+    }
+    .slabby-faq-section h2 {
+        font-family: 'Lexend', sans-serif;
+        font-weight: 800;
+        font-size: 1.55rem;
+        color: var(--slabby-text-title);
+        margin-top: 0;
+        margin-bottom: 1.25rem;
+        border-bottom: 2px solid var(--slabby-border);
+        padding-bottom: 0.75rem;
+    }
+    .faq-item {
+        border-bottom: 1px solid var(--slabby-border);
+        padding: 1.2rem 0;
+    }
+    .faq-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    .faq-question {
+        font-family: 'Lexend', sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--slabby-text-title);
+        margin-top: 0 !important;
+        margin-bottom: 0.5rem !important;
+        display: flex;
+        align-items: baseline;
+        gap: 0.55rem;
+    }
+    .faq-question::before {
+        content: "Q:";
+        color: var(--slabby-primary-accent);
+        font-weight: 800;
+        font-size: 1.12rem;
+        flex-shrink: 0;
+    }
+    .faq-answer {
+        color: var(--slabby-text-secondary);
+        font-size: 1rem;
+        line-height: 1.65;
+        padding-left: 1.6rem;
+    }
+    .faq-answer p {
+        color: var(--slabby-text-secondary);
+        margin-bottom: 0;
+    }
+</style>

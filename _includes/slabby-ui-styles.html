@@ -704,6 +704,124 @@
             box-shadow 65ms var(--slabby-ease-down);
     }
 
+    /* Non-clickable TactileCircularButton visual frame (e.g., Blog Author Avatar) */
+    .slabby-circular-btn--static {
+        cursor: default !important;
+        pointer-events: none;
+        transform: none !important;
+        transition: none !important;
+        overflow: hidden;
+    }
+    .slabby-circular-btn--static:active {
+        transform: none !important;
+        box-shadow: 0 6px 0 0 var(--slabby-bevel) !important;
+    }
+
+    /* =========================================================================
+       6. TACTILE BREADCRUMBS (White Secondary for Previous, Primary for Active)
+       ========================================================================= */
+    .slabby-breadcrumb-nav {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 1.5rem;
+    }
+    .slabby-breadcrumb-nav--center {
+        justify-content: center;
+    }
+    .slabby-breadcrumb-nav--left {
+        justify-content: flex-start;
+    }
+    .slabby-breadcrumb-list {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .slabby-breadcrumb-list li {
+        display: inline-flex;
+        align-items: center;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .slabby-breadcrumb-sep {
+        color: #94A3B8;
+        font-size: 11px;
+        line-height: 1;
+        margin-bottom: 4px;
+        user-select: none;
+    }
+    .slabby-breadcrumb-btn {
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 12px;
+        font-size: 13.5px;
+        font-weight: 700 !important;
+        margin-bottom: 4px;
+        gap: 6px;
+        text-decoration: none !important;
+    }
+    .slabby-breadcrumb-btn.slabby-btn-secondary {
+        box-shadow: 0 4px 0 0 var(--slabby-bevel-btn);
+        color: var(--slabby-text-title) !important;
+    }
+    .slabby-breadcrumb-btn.slabby-btn-secondary:hover {
+        color: var(--slabby-primary-accent) !important;
+    }
+    .slabby-breadcrumb-btn.slabby-btn-secondary:active {
+        transform: translateY(3px) scale(1);
+        box-shadow: 0 1px 0 0 var(--slabby-bevel-btn);
+    }
+    .slabby-breadcrumb-btn.slabby-btn-primary {
+        box-shadow: 0 4px 0 0 #2161C4;
+        color: #FFFFFF !important;
+    }
+    .slabby-breadcrumb-btn.slabby-btn-primary:active {
+        transform: translateY(3px) scale(1);
+        box-shadow: 0 1px 0 0 #2161C4;
+    }
+    .slabby-breadcrumb-btn--active {
+        cursor: default !important;
+        pointer-events: none;
+    }
+
+    /* Compact Blog Post Breadcrumbs (matches original xs breadcrumb scale) */
+    .slabby-breadcrumb-nav--sm {
+        margin-bottom: 1.15rem;
+    }
+    .slabby-breadcrumb-nav--sm .slabby-breadcrumb-list {
+        gap: 6px;
+    }
+    .slabby-breadcrumb-nav--sm .slabby-breadcrumb-sep {
+        font-size: 10px;
+        margin-bottom: 3px;
+    }
+    .slabby-breadcrumb-btn--sm {
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 9px;
+        font-size: 12px;
+        margin-bottom: 3px;
+        gap: 5px;
+    }
+    .slabby-breadcrumb-btn--sm.slabby-btn-secondary {
+        box-shadow: 0 3px 0 0 var(--slabby-bevel-btn);
+    }
+    .slabby-breadcrumb-btn--sm.slabby-btn-secondary:active {
+        transform: translateY(2.5px) scale(1);
+        box-shadow: 0 0.5px 0 0 var(--slabby-bevel-btn);
+    }
+    .slabby-breadcrumb-btn--sm.slabby-btn-primary {
+        box-shadow: 0 3px 0 0 #2161C4;
+    }
+    .slabby-breadcrumb-btn--sm.slabby-btn-primary:active {
+        transform: translateY(2.5px) scale(1);
+        box-shadow: 0 0.5px 0 0 #2161C4;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .slabby-tactile-btn,
         .slabby-tactile-card,
