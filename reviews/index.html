@@ -172,21 +172,9 @@ permalink: /reviews/
     <main class="flex-grow max-w-[1180px] mx-auto px-6 py-10 sm:py-16 w-full">
 
         <!-- ========================================================
-             1. BREADCRUMBS (Matches Blog Style)
+             1. BREADCRUMBS (Reusable TactileButton Breadcrumbs)
              ======================================================== -->
-        <nav aria-label="Breadcrumb" class="text-center mb-6">
-            <ol class="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-gray-500">
-                <li>
-                    <a href="/" class="hover:text-black transition-colors">Home</a>
-                </li>
-                <li>
-                    <span class="text-gray-400">/</span>
-                </li>
-                <li class="text-black" aria-current="page">
-                    Reviews
-                </li>
-            </ol>
-        </nav>
+        {% include breadcrumbs.html current="Reviews" align="center" %}
 
         <!-- ========================================================
              2. HERO HEADER SECTION
