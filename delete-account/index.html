@@ -74,6 +74,7 @@ permalink: /delete-account/
             font-family: 'Cherry Bomb One', cursive, sans-serif !important;
         }
     </style>
+    {% include slabby-ui-styles.html %}
 </head>
 <body class="bg-[#F6F6F6] text-[#111827] font-body selection:bg-black selection:text-white antialiased min-h-screen flex flex-col justify-between">
 
@@ -82,8 +83,8 @@ permalink: /delete-account/
 
     <!-- Content Shell -->
     <main class="max-w-[1050px] mx-auto px-6 py-12 flex-1 w-full">
-        <!-- Unified Account Deletion Card -->
-        <div class="bg-white border border-gray-200 rounded-2xl p-8 sm:p-12 shadow-xs space-y-10 text-gray-700 leading-relaxed text-sm sm:text-base">
+        <!-- Unified Account Deletion Card (StaticCard surface) -->
+        <div class="slabby-static-card p-8 sm:p-12 space-y-10 text-gray-700 leading-relaxed text-sm sm:text-base">
 
             <!-- Page Header Section -->
             <div>
@@ -101,7 +102,7 @@ permalink: /delete-account/
                     <i class="fa-solid fa-mobile-screen primary text-xl"></i>
                     How to delete your account in the app
                 </h2>
-                <div class="bg-gray-50 border border-gray-200 p-6 rounded-xl space-y-3">
+                <div class="slabby-static-card p-6 space-y-3">
                     <ol class="list-decimal list-inside space-y-2 text-gray-700">
                         <li>Open <strong class="text-black">Slabby</strong> and sign in.</li>
                         <li>Go to <strong class="text-black">Profile → Account → Delete Account</strong>.</li>
@@ -116,7 +117,7 @@ permalink: /delete-account/
                     <i class="fa-solid fa-envelope primary text-xl"></i>
                     If you cannot access the app
                 </h2>
-                <div class="bg-gray-50 border border-gray-200 p-6 rounded-xl space-y-3">
+                <div class="slabby-static-card p-6 space-y-3">
                     <p>
                         Email <a href="mailto:support@slabby.co" class="primary hover:underline font-semibold">support@slabby.co</a> from the email address linked to your account with the subject <strong class="text-black">"Delete my account"</strong>. We will process your request within 30 days.
                     </p>
