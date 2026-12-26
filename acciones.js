@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================================================
-    // 2. Control del menú móvil (hamburguesa) y submenú Resources móvil
+    // 2. Control del menú móvil, botón Resources (desktop/móvil) y tarjetas Tactile
     // =========================================================================
     const menuBtn = document.getElementById('mobile-menu-btn');
     if (menuBtn && mobileMenu) {
@@ -138,24 +138,71 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Desktop Resources White TactileButton -> Toggle TactileCard Dropdown
+    const desktopResContainer = document.getElementById('resources-dropdown-container');
+    const desktopResBtn = document.getElementById('resources-menu-btn');
+    const desktopResMenu = document.getElementById('resources-dropdown-menu');
+    if (desktopResBtn && desktopResMenu) {
+        const desktopResChevron = desktopResBtn.querySelector('.fa-chevron-down');
+        const setDesktopResourcesOpen = (open) => {
+            desktopResMenu.classList.toggle('hidden', !open);
+            desktopResBtn.setAttribute('aria-expanded', open.toString());
+            if (desktopResChevron) {
+                desktopResChevron.classList.toggle('rotate-180', open);
+            }
+        };
+
+        desktopResBtn.setAttribute('aria-expanded', 'false');
+        desktopResBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isCurrentlyHidden = desktopResMenu.classList.contains('hidden');
+            setDesktopResourcesOpen(isCurrentlyHidden);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (desktopResContainer && !desktopResContainer.contains(e.target)) {
+                setDesktopResourcesOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                setDesktopResourcesOpen(false);
+            }
+        });
+    }
+
+    // Mobile Resources White TactileButton -> Toggle TactileCard Stack
     const mobileResToggle = document.getElementById('mobile-resources-toggle');
     const mobileResMenu = document.getElementById('mobile-resources-menu');
-    const mobileResChevron = document.getElementById('mobile-resources-chevron');
     if (mobileResToggle && mobileResMenu) {
+        const mobileResChevron = document.getElementById('mobile-resources-chevron') || mobileResToggle.querySelector('.fa-chevron-down');
+        mobileResToggle.setAttribute('aria-expanded', 'false');
         mobileResToggle.addEventListener('click', () => {
             const isNowHidden = mobileResMenu.classList.toggle('hidden');
             mobileResToggle.setAttribute('aria-expanded', (!isNowHidden).toString());
             if (mobileResChevron) {
-                if (isNowHidden) {
-                    // Contraída: chevron hacia abajo (sin rotar)
-                    mobileResChevron.classList.remove('rotate-180');
-                } else {
-                    // Expandida: chevron hacia arriba (rotado 180deg)
-                    mobileResChevron.classList.add('rotate-180');
-                }
+                mobileResChevron.classList.toggle('rotate-180', !isNowHidden);
             }
         });
     }
+
+    // TactileCard physical click delay (~25ms after 65ms sink peak = 90ms) before navigation
+    const tactileNavCards = document.querySelectorAll('a.slabby-tactile-card[data-tactile-nav="true"]');
+    tactileNavCards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            const href = card.getAttribute('href');
+            const target = card.getAttribute('target');
+            if (!href || target === '_blank' || card.classList.contains('is-locked')) return;
+            e.preventDefault();
+            card.classList.add('is-pressed');
+            setTimeout(() => {
+                card.classList.remove('is-pressed');
+                window.location.href = href;
+            }, 90);
+        });
+    });
 
     // =========================================================================
     // 3. Regla: "Board, Route y Gym" solo visibles en la pantalla Home

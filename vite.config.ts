@@ -15,22 +15,60 @@ function resolveLiquidIncludes(
 
   let processed = content;
 
-  // Handle {% if page.is_home %} ... {% endif %}
-  processed = processed.replace(/{%\s*if\s+page\.is_home\s*%}([\s\S]*?){%\s*endif\s*%}/g, (_, inner) => {
-    return effectiveIsHome ? inner : '';
-  });
+  // Iteratively resolve innermost {% if ... %} ... {% endif %} blocks (supports arbitrary nesting like Jekyll Liquid)
+  let changed = true;
+  let guard = 0;
+  while (changed && guard < 40) {
+    changed = false;
+    guard++;
 
-  // Handle {% if include.KEY %} ... {% else %} ... {% endif %} and {% if include.KEY %} ... {% endif %}
-  processed = processed.replace(
-    /{%\s*if\s+include\.([a-zA-Z0-9_]+)\s*%}([\s\S]*?){%\s*endif\s*%}/g,
-    (_, key, body) => {
-      const val = includeVars[key];
-      const isTruthy = Boolean(val && val !== 'false' && val !== 'nil');
-      const parts = body.split(/{%\s*else\s*%}/);
-      if (parts.length > 1) {
-        return isTruthy ? parts[0] : parts[1];
+    // Innermost {% if page.is_home %}
+    const nextHome = processed.replace(
+      /{%\s*if\s+page\.is_home\s*%}((?:(?!{%\s*if\b)[\s\S])*?){%\s*endif\s*%}/g,
+      (_, body) => {
+        changed = true;
+        const parts = body.split(/{%\s*else\s*%}/);
+        if (parts.length > 1) return effectiveIsHome ? parts[0] : parts[1];
+        return effectiveIsHome ? body : '';
       }
-      return isTruthy ? body : '';
+    );
+    processed = nextHome;
+
+    // Innermost {% if include.KEY == "VAL" %}
+    const nextEq = processed.replace(
+      /{%\s*if\s+include\.([a-zA-Z0-9_]+)\s*==\s*(?:"([^"]*)"|'([^']*)')\s*%}((?:(?!{%\s*if\b)[\s\S])*?){%\s*endif\s*%}/g,
+      (_, key, val1, val2, body) => {
+        changed = true;
+        const expected = val1 ?? val2 ?? '';
+        const isMatch = (includeVars[key] ?? '') === expected;
+        const parts = body.split(/{%\s*else\s*%}/);
+        if (parts.length > 1) return isMatch ? parts[0] : parts[1];
+        return isMatch ? body : '';
+      }
+    );
+    processed = nextEq;
+
+    // Innermost {% if include.KEY %}
+    const nextTruthy = processed.replace(
+      /{%\s*if\s+include\.([a-zA-Z0-9_]+)\s*%}((?:(?!{%\s*if\b)[\s\S])*?){%\s*endif\s*%}/g,
+      (_, key, body) => {
+        changed = true;
+        const val = includeVars[key];
+        const isTruthy = Boolean(val && val !== 'false' && val !== 'nil');
+        const parts = body.split(/{%\s*else\s*%}/);
+        if (parts.length > 1) return isTruthy ? parts[0] : parts[1];
+        return isTruthy ? body : '';
+      }
+    );
+    processed = nextTruthy;
+  }
+
+  // Handle {{ include.KEY | default: 'fallback' }}
+  processed = processed.replace(
+    /{{\s*include\.([a-zA-Z0-9_]+)\s*\|\s*default:\s*(?:"([^"]*)"|'([^']*)')\s*}}/g,
+    (_, key, d1, d2) => {
+      const val = includeVars[key];
+      return val && val.trim() !== '' ? val : (d1 ?? d2 ?? '');
     }
   );
 
@@ -84,6 +122,16 @@ function jekyllIncludesPlugin(): Plugin {
       ) {
         const gaSnippet = fs.readFileSync(gaIncludePath, 'utf-8').trim();
         resolved = resolved.replace(/<head([^>]*)>/i, `<head$1>\n    ${gaSnippet.replace(/\n/g, '\n    ')}`);
+      }
+
+      const uiStylesPath = path.resolve(includesDir, 'slabby-ui-styles.html');
+      if (
+        fs.existsSync(uiStylesPath) &&
+        !resolved.includes('slabby-design-system-styles') &&
+        /<\/head>/i.test(resolved)
+      ) {
+        const uiSnippet = fs.readFileSync(uiStylesPath, 'utf-8').trim();
+        resolved = resolved.replace(/<\/head>/i, `    ${uiSnippet}\n</head>`);
       }
 
       return resolved;
