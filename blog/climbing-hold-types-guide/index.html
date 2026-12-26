@@ -380,6 +380,7 @@ permalink: /blog/climbing-hold-types-guide/
             margin-bottom: 0;
         }
     </style>
+    {% include slabby-ui-styles.html %}
 </head>
 <body class="bg-[#F6F6F6] text-[#111827] font-body selection:bg-black selection:text-white antialiased min-h-screen flex flex-col justify-between">
 
@@ -388,8 +389,8 @@ permalink: /blog/climbing-hold-types-guide/
 
     <!-- Main Content Container -->
     <main class="max-w-[860px] mx-auto px-5 sm:px-8 py-10 sm:py-16 flex-1 w-full">
-        <!-- Post Header Card -->
-        <article class="slabby-blog-post bg-white border border-gray-200 rounded-2xl p-6 sm:p-12 shadow-xs">
+        <!-- Post Header Card (StaticCard surface) -->
+        <article class="slabby-blog-post slabby-static-card p-6 sm:p-12">
             
             <!-- Breadcrumbs -->
             <nav class="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-4">
@@ -421,7 +422,7 @@ permalink: /blog/climbing-hold-types-guide/
             <p>Understanding <strong>climbing holds</strong> goes far beyond memorizing names. Each shape dictates your biomechanics, center of gravity, wrist angle, and footwork. At <a href="/">Slabby</a>, we built an interactive way for climbers to master climbing terminology through visual memory and audio pronunciation. Below, you will find our official <strong>Slabby flashcards</strong> paired with deep-dive biomechanical tips and real-world photos of every hold variation you will encounter indoors and on real rock.</p>
 
             <!-- Table of Contents (TOC) -->
-            <nav class="slabby-toc" aria-label="Table of Contents">
+            <nav class="slabby-toc slabby-static-card" aria-label="Table of Contents">
                 <div class="slabby-toc-title">
                     <i class="fa-solid fa-list-ul"></i> Table of Contents
                 </div>
@@ -703,20 +704,9 @@ permalink: /blog/climbing-hold-types-guide/
             <p>Recognizing <strong>climbing hold types</strong> from the ground lets you read sequences faster, conserve forearm energy, and communicate beta clearly with your climbing crew. Whether you are projecting your first V2 or working technical gastons and mono pockets, combining visual hold recognition with proper body tension is the fastest shortcut to climbing harder grades.</p>
             <p>Ready to test your knowledge? Head over to <a href="https://slabby.co">Slabby</a> or download the free <strong>Slabby App</strong> on <a href="https://play.google.com/store/apps/details?id=com.zega.sloper" target="_blank" rel="noopener">Android (Google Play)</a> and <a href="https://apps.apple.com/us/app/slabby-climbing-terms-gear/id6818288177" target="_blank" rel="noopener">iOS (App Store)</a> to study all 100+ climbing flashcards, hear native English pronunciations, and play interactive memory games before your next gym session!</p>
 
-            <!-- Final Download CTA Buttons -->
-            <div class="pt-8 mt-8 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div>
-                    <h3 class="titles text-xl text-black mb-1">Get Slabby on Your Phone</h3>
-                    <p class="text-sm text-gray-500 mb-0">Learn climbing terms anytime, anywhere with flashcards &amp; quizzes.</p>
-                </div>
-                <div class="flex items-center gap-3">
-                    <a href="https://apps.apple.com/us/app/slabby-climbing-terms-gear/id6818288177" target="_blank" rel="noopener" class="hover:opacity-90 transition-opacity">
-                        <img src="/app-store-badge.png" alt="Download on the App Store" class="h-10 w-auto" />
-                    </a>
-                    <a href="https://play.google.com/store/apps/details?id=com.zega.sloper" target="_blank" rel="noopener" class="hover:opacity-90 transition-opacity">
-                        <img src="/google-play-badge.png" alt="Get it on Google Play" class="h-10 w-auto" />
-                    </a>
-                </div>
+            <!-- Final Download CTA (Reusable StaticCard + Dark Tactile Store Buttons) -->
+            <div class="mt-10">
+                {% include app-download-cta.html eyebrow="Practice On The Go" title="Get Slabby on Your Phone" description="Learn climbing terms anytime, anywhere with flashcards &amp; quizzes." %}
             </div>
 
         </article>
