@@ -1,7 +1,54 @@
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=G-J548TYS65P"></script>
+<!-- SLABBY_GA4_START -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J548TYS65P"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-J548TYS65P', { 'anonymize_ip': true });
+
+  // Slabby SEO Conversion Tracking (App Store, Google Play, Free Tools & CTAs)
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a, button');
+    if (!link) return;
+    var href = (link.getAttribute('href') || '').toLowerCase();
+    var cta = link.getAttribute('data-slabby-cta') || '';
+    var loc = link.getAttribute('data-cta-location') || 'page_body';
+    var lang = document.documentElement.lang || 'en';
+    var pagePath = window.location.pathname;
+
+    if (href.indexOf('apps.apple.com') !== -1 || cta === 'app-store') {
+      gtag('event', 'app_store_click', {
+        page_path: pagePath,
+        page_language: lang,
+        cta_location: loc,
+        store: 'ios'
+      });
+    } else if (href.indexOf('play.google.com') !== -1 || cta === 'google-play') {
+      gtag('event', 'google_play_click', {
+        page_path: pagePath,
+        page_language: lang,
+        cta_location: loc,
+        store: 'android'
+      });
+    } else if (cta) {
+      gtag('event', 'cta_click', {
+        page_path: pagePath,
+        page_language: lang,
+        cta_name: cta,
+        cta_location: loc
+      });
+    }
+  });
+
+  window.slabbyTrackToolComplete = function(toolName, score) {
+    if (typeof gtag === 'function') {
+      gtag('event', 'free_tool_complete', {
+        page_path: window.location.pathname,
+        page_language: document.documentElement.lang || 'en',
+        tool_name: toolName || 'unknown',
+        score: score || ''
+      });
+    }
+  };
 </script>
+<!-- SLABBY_GA4_END -->
