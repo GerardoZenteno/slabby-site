@@ -1,0 +1,710 @@
+<!-- Slabby App Design System: Global Tokens & Reusable Tactile / Static UI Components (Light & Dark Mode) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@900&family=Syne:wght@600&display=swap" rel="stylesheet">
+<style id="slabby-design-system-styles">
+    /* =========================================================================
+       GLOBAL TOKENS (LIGHT MODE DEFAULT / DARK MODE VIA .dark ON <html>)
+       ========================================================================= */
+    :root {
+        --slabby-bg: #F6F6F6;
+        --slabby-surface: #FFFFFF;
+        --slabby-surface-muted: #F1F5F9;
+        --slabby-border: #E5E9F0;
+        --slabby-border-btn: #E2E8F0;
+        --slabby-bevel: #D4DCE8;
+        --slabby-bevel-btn: #CBD5E1;
+
+        --slabby-primary: #4583E2;
+        --slabby-primary-dark: #1D70D3;
+        --slabby-primary-bevel: #2161C4;
+        --slabby-primary-banner-bevel: #2564C8;
+        --slabby-primary-accent: #4583E2;
+
+        --slabby-text-title: #111111;
+        --slabby-text-body: #1F2937;
+        --slabby-text-secondary: #3E5479;
+        --slabby-text-neutral: #475569;
+
+        --slabby-success: #22C55E;
+        --slabby-error: #EF4444;
+        --slabby-error-bevel: #DC2626;
+        --slabby-warning: #F59E0B;
+
+        --slabby-disabled-bg: #E2E8F0;
+        --slabby-disabled-text: #94A3B8;
+        --slabby-disabled-bevel: #CBD5E1;
+
+        --slabby-selected-bg: #F0F6FF;
+        --slabby-selected-border: #4583E2;
+        --slabby-selected-bevel: #326FD1;
+
+        --slabby-locked-bg: #F1F5F9;
+        --slabby-locked-border: #E2E8F0;
+        --slabby-locked-bevel: #E2E8F0;
+        --slabby-locked-title: #475569;
+        --slabby-locked-subtitle: #64748B;
+        --slabby-locked-icon-bg: #E2E8F0;
+
+        --slabby-icon-tint-opacity: 0.14;
+        --slabby-ease-down: cubic-bezier(0.33, 1, 0.68, 1);
+        --slabby-ease-up: cubic-bezier(0.5, 1, 0.89, 1);
+    }
+
+    html.dark {
+        --slabby-bg: #0E1116;
+        --slabby-surface: #1A202B;
+        --slabby-surface-muted: #1A202B;
+        --slabby-border: #334155;
+        --slabby-border-btn: #334155;
+        --slabby-bevel: #334155;
+        --slabby-bevel-btn: #334155;
+
+        --slabby-primary-accent: #60A5FA;
+
+        --slabby-text-title: #F8FAFC;
+        --slabby-text-body: #F1F5F9;
+        --slabby-text-secondary: #CBD5E1;
+        --slabby-text-neutral: #F8FAFC;
+
+        --slabby-error: #F87171;
+
+        --slabby-disabled-bg: #1E2532;
+        --slabby-disabled-text: #64748B;
+        --slabby-disabled-bevel: #283244;
+
+        --slabby-selected-bg: #1E3A5F;
+        --slabby-selected-border: #60A5FA;
+        --slabby-selected-bevel: #1D4ED8;
+
+        --slabby-locked-bg: #141922;
+        --slabby-locked-border: #283244;
+        --slabby-locked-bevel: #283244;
+        --slabby-locked-title: #94A3B8;
+        --slabby-locked-subtitle: #64748B;
+        --slabby-locked-icon-bg: #1E2635;
+
+        --slabby-icon-tint-opacity: 0.18;
+    }
+
+    .font-slabby-ui {
+        font-family: 'Lexend', sans-serif;
+    }
+    .font-slabby-display {
+        font-family: 'Sofia Sans Extra Condensed', sans-serif;
+        font-weight: 900;
+    }
+    .font-slabby-label {
+        font-family: 'Syne', sans-serif;
+        font-weight: 600;
+    }
+
+    /* =========================================================================
+       1. TACTILE BUTTON — PRIMARY & DESTRUCTIVE (TactileButton)
+       ========================================================================= */
+    .slabby-tactile-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 54px;
+        margin-bottom: 6px;
+        padding: 0 18px;
+        border-radius: 16px;
+        border: none;
+        font-family: 'Lexend', sans-serif !important;
+        font-size: 16px;
+        font-weight: 700 !important;
+        line-height: 1;
+        white-space: nowrap;
+        text-decoration: none !important;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transform: translateY(0) scale(1);
+        transition:
+            transform 140ms var(--slabby-ease-up),
+            box-shadow 140ms var(--slabby-ease-up),
+            background-color 140ms ease,
+            border-color 140ms ease;
+    }
+
+    .slabby-tactile-btn:focus-visible {
+        outline: 2px solid var(--slabby-primary);
+        outline-offset: 3px;
+    }
+
+    /* Compact Header / Navbar size preserving exact 6px 3D bevel & press physics */
+    .slabby-tactile-btn--compact {
+        height: 40px;
+        padding: 0 16px;
+        border-radius: 14px;
+        font-size: 14px;
+    }
+    @media (min-width: 640px) {
+        .slabby-tactile-btn--compact {
+            height: 42px;
+            padding: 0 18px;
+            font-size: 14.5px;
+        }
+    }
+
+    .slabby-tactile-btn--full {
+        width: 100%;
+    }
+
+    .slabby-tactile-btn--between {
+        justify-content: space-between;
+    }
+
+    /* Primary Button */
+    .slabby-btn-primary {
+        background-color: #4583E2 !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        box-shadow: 0 6px 0 0 #2161C4;
+    }
+    .slabby-btn-primary:hover:not(:disabled):not(.is-disabled) {
+        background-color: #3B78D8 !important;
+        color: #FFFFFF !important;
+    }
+    .slabby-btn-primary:active:not(:disabled):not(.is-disabled) {
+        transform: translateY(5px) scale(1);
+        box-shadow: 0 1px 0 0 #2161C4;
+        transition:
+            transform 65ms var(--slabby-ease-down),
+            box-shadow 65ms var(--slabby-ease-down);
+    }
+
+    /* Destructive Button */
+    .slabby-btn-destructive {
+        background-color: #EF4444 !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        box-shadow: 0 6px 0 0 #DC2626;
+    }
+    .slabby-btn-destructive:hover:not(:disabled):not(.is-disabled) {
+        background-color: #E53939 !important;
+        color: #FFFFFF !important;
+    }
+    .slabby-btn-destructive:active:not(:disabled):not(.is-disabled) {
+        transform: translateY(5px) scale(1);
+        box-shadow: 0 1px 0 0 #DC2626;
+        transition:
+            transform 65ms var(--slabby-ease-down),
+            box-shadow 65ms var(--slabby-ease-down);
+    }
+
+    /* =========================================================================
+       2. TACTILE BUTTON — WHITE / SECONDARY (TactileButton.secondary)
+       ========================================================================= */
+    .slabby-btn-secondary {
+        background-color: var(--slabby-surface) !important;
+        color: var(--slabby-primary-accent) !important;
+        border: 1.5px solid var(--slabby-border-btn) !important;
+        box-shadow: 0 6px 0 0 var(--slabby-bevel-btn);
+    }
+    .slabby-btn-secondary:hover:not(:disabled):not(.is-disabled) {
+        filter: brightness(0.985);
+    }
+    .slabby-btn-secondary:active:not(:disabled):not(.is-disabled) {
+        transform: translateY(5px) scale(1);
+        box-shadow: 0 1px 0 0 var(--slabby-bevel-btn);
+        transition:
+            transform 65ms var(--slabby-ease-down),
+            box-shadow 65ms var(--slabby-ease-down);
+    }
+
+    /* Secondary Neutral Variant (e.g., Sign out) */
+    .slabby-btn-secondary--neutral {
+        background-color: var(--slabby-surface-muted) !important;
+        color: var(--slabby-text-neutral) !important;
+        border: 1.5px solid var(--slabby-bevel-btn) !important;
+        box-shadow: 0 6px 0 0 var(--slabby-bevel-btn);
+    }
+    .slabby-btn-secondary--neutral:active:not(:disabled):not(.is-disabled) {
+        transform: translateY(5px) scale(1);
+        box-shadow: 0 1px 0 0 var(--slabby-bevel-btn);
+        transition:
+            transform 65ms var(--slabby-ease-down),
+            box-shadow 65ms var(--slabby-ease-down);
+    }
+
+    /* Secondary Destructive Text Variant */
+    .slabby-btn-secondary--error {
+        color: var(--slabby-error) !important;
+    }
+
+    /* Secondary Pill Variant (e.g., Hero Reviews Community Pill) */
+    .slabby-btn-secondary--pill {
+        height: auto;
+        min-height: 40px;
+        padding: 8px 18px;
+        border-radius: 9999px;
+        margin-bottom: 6px;
+        color: var(--slabby-text-body) !important;
+    }
+
+    /* Secondary Row / Profile Action Variant */
+    .slabby-btn-secondary--row {
+        width: 100%;
+        height: 91px;
+        border-radius: 20px;
+        padding: 0 20px;
+        justify-content: space-between;
+        font-size: 18.5px;
+        font-weight: 800 !important;
+    }
+    .slabby-btn-secondary--row i,
+    .slabby-btn-secondary--row svg {
+        font-size: 22px;
+        width: 22px;
+        height: 22px;
+    }
+
+    /* Disabled State (Light & Dark) */
+    .slabby-tactile-btn:disabled,
+    .slabby-tactile-btn.is-disabled {
+        background-color: var(--slabby-disabled-bg) !important;
+        color: var(--slabby-disabled-text) !important;
+        border: none !important;
+        box-shadow: 0 6px 0 0 var(--slabby-disabled-bevel) !important;
+        cursor: not-allowed;
+        pointer-events: none;
+        transform: none !important;
+    }
+
+    /* Dark / Black TactileButton Variant (Modo Oscuro style for Apple & Android store CTAs) */
+    .slabby-btn-dark {
+        background-color: #1A202B !important;
+        color: #F8FAFC !important;
+        border: 1.5px solid #334155 !important;
+        box-shadow: 0 6px 0 0 #0B0F17;
+        padding: 0 20px;
+        gap: 11px;
+    }
+    .slabby-btn-dark:hover:not(:disabled):not(.is-disabled) {
+        background-color: #222A38 !important;
+        color: #FFFFFF !important;
+    }
+    .slabby-btn-dark:active:not(:disabled):not(.is-disabled) {
+        transform: translateY(5px) scale(1);
+        box-shadow: 0 1px 0 0 #0B0F17;
+        transition:
+            transform 65ms var(--slabby-ease-down),
+            box-shadow 65ms var(--slabby-ease-down);
+    }
+    html.dark .slabby-btn-dark {
+        box-shadow: 0 6px 0 0 #334155;
+    }
+    html.dark .slabby-btn-dark:active:not(:disabled):not(.is-disabled) {
+        box-shadow: 0 1px 0 0 #334155;
+    }
+    .slabby-store-btn-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        line-height: 1;
+        gap: 2px;
+    }
+    .slabby-store-btn-eyebrow {
+        font-family: 'Lexend', sans-serif;
+        font-size: 9.5px;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        color: rgba(248, 250, 252, 0.72);
+        line-height: 1;
+    }
+    .slabby-store-btn-name {
+        font-family: 'Lexend', sans-serif;
+        font-size: 15.5px;
+        font-weight: 700;
+        color: #FFFFFF;
+        line-height: 1.1;
+    }
+
+    /* =========================================================================
+       3. TACTILE CARD & SECTION RHYTHM (Board / Gym / Resources TactileCard)
+       ========================================================================= */
+    .slabby-card-section {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+    .slabby-card-section__title {
+        font-family: 'Lexend', sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--slabby-text-title);
+        margin: 0 0 18px 0;
+    }
+    .slabby-card-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    /* Resources Dropdown Popover Shell */
+    .slabby-resources-popover {
+        background-color: var(--slabby-bg);
+        border: 1.5px solid var(--slabby-border);
+        border-radius: 24px;
+        box-shadow:
+            0 20px 44px -12px rgba(15, 23, 42, 0.16),
+            0 6px 16px -4px rgba(15, 23, 42, 0.06);
+        padding: 20px 0 18px;
+    }
+
+    .slabby-tactile-card {
+        position: relative;
+        display: block;
+        width: 100%;
+        border-radius: 20px;
+        padding: 18px 20px;
+        margin-bottom: 6px;
+        background-color: var(--slabby-surface);
+        border: 1.5px solid var(--slabby-border);
+        box-shadow: 0 6px 0 0 var(--slabby-bevel);
+        color: var(--slabby-text-body);
+        text-decoration: none !important;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transform-origin: center center;
+        transform: translateY(0) scale(1);
+        transition:
+            transform 140ms var(--slabby-ease-up),
+            box-shadow 140ms var(--slabby-ease-up),
+            background-color 220ms ease-out,
+            border-color 220ms ease-out;
+    }
+    .slabby-tactile-card:focus-visible {
+        outline: 2px solid var(--slabby-primary);
+        outline-offset: 3px;
+    }
+    .slabby-tactile-card--flush {
+        padding: 0;
+    }
+    .slabby-tactile-card__inner {
+        border-radius: 18.5px;
+        overflow: hidden;
+    }
+    .slabby-tactile-card:active:not(.is-locked),
+    .slabby-tactile-card.is-pressed:not(.is-locked) {
+        transform: translateY(5.5px) scale(0.985);
+        box-shadow: 0 0.5px 0 0 var(--slabby-bevel);
+        transition:
+            transform 65ms var(--slabby-ease-down),
+            box-shadow 65ms var(--slabby-ease-down);
+    }
+    .slabby-tactile-card--no-scale:active:not(.is-locked),
+    .slabby-tactile-card--no-scale.is-pressed:not(.is-locked) {
+        transform: translateY(5.5px) scale(1);
+    }
+
+    /* Tactile Card Row Structure & Typography */
+    .slabby-tactile-card__row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+    }
+    .slabby-tactile-card__text {
+        min-width: 0;
+        flex: 1;
+        text-align: left;
+    }
+    .slabby-tactile-card__title {
+        font-family: 'Lexend', sans-serif;
+        font-size: 18.5px;
+        font-weight: 800;
+        line-height: 1.2;
+        color: var(--slabby-text-title);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .slabby-tactile-card__subtitle {
+        font-family: 'Lexend', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.25;
+        color: var(--slabby-text-secondary);
+        margin-top: 2px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* ThemedCardIconBox / Icon Well (52px x 52px, radius 15px, 14% light / 18% dark tint) */
+    .slabby-icon-box {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        background-color: var(--icon-bg-light, rgba(69, 131, 226, 0.14));
+        color: var(--icon-color-light, #4583E2);
+        font-size: 22px;
+    }
+    html.dark .slabby-icon-box {
+        background-color: var(--icon-bg-dark, rgba(96, 165, 250, 0.18));
+        color: var(--icon-color-dark, #60A5FA);
+    }
+
+    /* Selected State (220ms ease-out) */
+    .slabby-tactile-card.is-selected {
+        background-color: var(--slabby-selected-bg);
+        border: 1.8px solid var(--slabby-selected-border);
+        box-shadow: 0 6px 0 0 var(--slabby-selected-bevel);
+    }
+    .slabby-tactile-card.is-selected:active,
+    .slabby-tactile-card.is-selected.is-pressed {
+        box-shadow: 0 0.5px 0 0 var(--slabby-selected-bevel);
+    }
+
+    /* Locked State */
+    .slabby-tactile-card.is-locked {
+        background-color: var(--slabby-locked-bg);
+        border-color: var(--slabby-locked-border);
+        box-shadow: 0 6px 0 0 var(--slabby-locked-bevel);
+        cursor: not-allowed;
+    }
+    .slabby-tactile-card.is-locked .slabby-tactile-card__title {
+        color: var(--slabby-locked-title);
+    }
+    .slabby-tactile-card.is-locked .slabby-tactile-card__subtitle {
+        color: var(--slabby-locked-subtitle);
+    }
+    .slabby-tactile-card.is-locked .slabby-icon-box {
+        background-color: var(--slabby-locked-icon-bg);
+        color: var(--slabby-locked-subtitle);
+    }
+
+    /* Optional Floating Badge (top-right corner) */
+    .slabby-floating-badge {
+        position: absolute;
+        top: -8px;
+        right: -6px;
+        pointer-events: none;
+        min-width: 28px;
+        height: 28px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background-color: #EF4444;
+        border: 2.5px solid var(--slabby-bg);
+        box-shadow: 0 2px 6px rgba(239, 68, 68, 0.28);
+        font-family: 'Lexend', sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        z-index: 5;
+    }
+
+    /* 3B. StickyPrimaryBanner (Interactive Primary Banner) */
+    .slabby-primary-banner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 18px;
+        border: none;
+        background-color: #4583E2;
+        box-shadow: 0 6px 0 0 #2564C8;
+        margin-bottom: 6px;
+        color: #FFFFFF;
+        text-decoration: none;
+        cursor: pointer;
+        transform: translateY(0) scale(1);
+        transition:
+            transform 140ms var(--slabby-ease-up),
+            box-shadow 140ms var(--slabby-ease-up);
+    }
+    .slabby-primary-banner:active {
+        transform: translateY(5.5px) scale(0.985);
+        box-shadow: 0 0.5px 0 0 #2564C8;
+        transition:
+            transform 65ms var(--slabby-ease-down),
+            box-shadow 65ms var(--slabby-ease-down);
+    }
+    .slabby-primary-banner__body {
+        padding: 13px 10px 13px 18px;
+        min-width: 0;
+        flex: 1;
+    }
+    .slabby-primary-banner__eyebrow {
+        font-family: 'Lexend', sans-serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.65px;
+        color: rgba(255, 255, 255, 0.86);
+        text-transform: uppercase;
+    }
+    .slabby-primary-banner__title {
+        font-family: 'Lexend', sans-serif;
+        font-size: 17.5px;
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1.25;
+    }
+    .slabby-primary-banner__icon {
+        width: 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 21px;
+        color: rgba(255, 255, 255, 0.96);
+    }
+
+    /* 3B. UnifiedActionCard (Square Category Tile) */
+    .slabby-category-tile {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .slabby-category-tile__box {
+        width: 136px;
+        height: 136px;
+        border-radius: 22px;
+        background-color: var(--tile-bg, #4583E2);
+        border: 0.5px solid var(--tile-border, #2866C6);
+        box-shadow: 0 6px 0 0 var(--tile-bevel, #1E54AA);
+        margin-bottom: 6px;
+        display: grid;
+        place-items: center;
+        transform: translateY(0) scale(1);
+        transition:
+            transform 140ms var(--slabby-ease-up),
+            box-shadow 140ms var(--slabby-ease-up);
+    }
+    .slabby-category-tile:active .slabby-category-tile__box {
+        transform: translateY(5.5px) scale(0.975);
+        box-shadow: 0 0.5px 0 0 var(--tile-bevel, #1E54AA);
+        transition:
+            transform 65ms var(--slabby-ease-down),
+            box-shadow 65ms var(--slabby-ease-down);
+    }
+    .slabby-category-tile__label {
+        margin: 10px 0 8px;
+        font-family: 'Lexend', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--slabby-text-title);
+        text-align: center;
+        line-height: 1.25;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* =========================================================================
+       4. STATIC CARD (StaticCard — Non-pressable informational surfaces)
+       ========================================================================= */
+    .slabby-static-card {
+        background-color: var(--slabby-surface);
+        border: 1.5px solid var(--slabby-border);
+        border-radius: 20px;
+        box-shadow: 0 2px 0 0 var(--slabby-border);
+        color: var(--slabby-text-body);
+    }
+    .slabby-static-card--padded {
+        padding: 18px 20px;
+    }
+    .slabby-static-card--primary {
+        background-color: #4583E2;
+        border: 1.5px solid #2564C8;
+        border-radius: 20px;
+        box-shadow: 0 2px 0 0 #2564C8;
+        color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       5. TACTILE CIRCULAR BUTTON (TactileCircularButton & MorphingHeaderCircularButton)
+       ========================================================================= */
+    .slabby-circular-btn {
+        position: relative;
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin-bottom: 6px;
+        border-radius: 50%;
+        background-color: var(--slabby-surface);
+        border: 1.5px solid var(--slabby-border);
+        box-shadow: 0 6px 0 0 var(--slabby-bevel);
+        color: var(--slabby-primary-accent);
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        text-decoration: none;
+        transform: translateY(0) scale(1);
+        transition:
+            transform 140ms var(--slabby-ease-up),
+            box-shadow 140ms var(--slabby-ease-up),
+            background-color 140ms ease;
+    }
+    .slabby-circular-btn:focus-visible {
+        outline: 2px solid var(--slabby-primary);
+        outline-offset: 3px;
+    }
+    .slabby-circular-btn:active {
+        transform: translateY(5.5px) scale(0.94);
+        box-shadow: 0 0.5px 0 0 var(--slabby-bevel);
+        transition:
+            transform 65ms var(--slabby-ease-down),
+            box-shadow 65ms var(--slabby-ease-down);
+    }
+
+    /* MorphingHeaderCircularButton (52px x 52px + 6px bevel, 22px icon) */
+    .slabby-circular-btn--header {
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+    }
+
+    /* Optional Floating Ambient Shadow (Header / Floating Nav) */
+    .slabby-circular-btn--floating {
+        box-shadow:
+            0 6px 0 0 var(--slabby-bevel),
+            0 11px 14px -1px rgba(15, 23, 42, 0.12);
+    }
+    .slabby-circular-btn--floating:active {
+        transform: translateY(5.5px) scale(0.94);
+        box-shadow:
+            0 0.5px 0 0 var(--slabby-bevel),
+            0 5.5px 10px -1px rgba(15, 23, 42, 0.08);
+        transition:
+            transform 65ms var(--slabby-ease-down),
+            box-shadow 65ms var(--slabby-ease-down);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .slabby-tactile-btn,
+        .slabby-tactile-card,
+        .slabby-primary-banner,
+        .slabby-category-tile__box,
+        .slabby-circular-btn {
+            transition: none !important;
+        }
+    }
+</style>

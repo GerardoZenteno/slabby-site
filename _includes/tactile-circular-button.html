@@ -1,0 +1,20 @@
+<!-- Reusable Slabby TactileCircularButton / MorphingHeaderCircularButton Component -->
+{% if include.href %}
+<a href="{{ include.href }}"
+   {% if include.id %}id="{{ include.id }}"{% endif %}
+   {% if include.aria_label %}aria-label="{{ include.aria_label }}"{% endif %}
+   {% if include.target %}target="{{ include.target }}"{% endif %}
+   {% if include.rel %}rel="{{ include.rel }}"{% endif %}
+   class="slabby-circular-btn {% if include.size == "header" %}slabby-circular-btn--header{% endif %} {% if include.floating %}slabby-circular-btn--floating{% endif %} {{ include.class }}">
+    <i class="{{ include.icon }}" aria-hidden="true"></i>
+</a>
+{% else %}
+<button type="{{ include.type | default: 'button' }}"
+   {% if include.id %}id="{{ include.id }}"{% endif %}
+   {% if include.data_target %}data-target="{{ include.data_target }}"{% endif %}
+   {% if include.onclick %}onclick="{{ include.onclick }}"{% endif %}
+   {% if include.aria_label %}aria-label="{{ include.aria_label }}"{% endif %}
+   class="slabby-circular-btn {% if include.size == "header" %}slabby-circular-btn--header{% endif %} {% if include.floating %}slabby-circular-btn--floating{% endif %} {{ include.class }}">
+    <i class="{{ include.icon }}" aria-hidden="true"></i>
+</button>
+{% endif %}

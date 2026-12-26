@@ -1,0 +1,25 @@
+<!-- Reusable Slabby TactileButton Component (Primary, Secondary White, Dark/Black, Neutral, Destructive) -->
+{% if include.href %}
+<a href="{{ include.href }}"
+   {% if include.id %}id="{{ include.id }}"{% endif %}
+   {% if include.target %}target="{{ include.target }}"{% endif %}
+   {% if include.rel %}rel="{{ include.rel }}"{% endif %}
+   {% if include.aria_label %}aria-label="{{ include.aria_label }}"{% endif %}
+   class="slabby-tactile-btn {% if include.variant == "secondary" %}slabby-btn-secondary{% else %}{% if include.variant == "dark" %}slabby-btn-dark{% else %}{% if include.variant == "neutral" %}slabby-btn-secondary slabby-btn-secondary--neutral{% else %}{% if include.variant == "destructive" %}slabby-btn-destructive{% else %}slabby-btn-primary{% endif %}{% endif %}{% endif %}{% endif %} {% if include.size == "compact" %}slabby-tactile-btn--compact{% endif %} {% if include.size == "row" %}slabby-btn-secondary--row{% endif %} {% if include.full %}slabby-tactile-btn--full{% endif %} {% if include.disabled %}is-disabled{% endif %} {{ include.class }}">
+    {% if include.icon_left %}<i class="{{ include.icon_left }}" aria-hidden="true"></i>{% endif %}
+    <span>{{ include.label }}</span>
+    {% if include.icon_right %}<i class="{{ include.icon_right }}" aria-hidden="true"></i>{% endif %}
+</a>
+{% else %}
+<button type="{{ include.type | default: 'button' }}"
+   {% if include.id %}id="{{ include.id }}"{% endif %}
+   {% if include.data_target %}data-target="{{ include.data_target }}"{% endif %}
+   {% if include.onclick %}onclick="{{ include.onclick }}"{% endif %}
+   {% if include.aria_label %}aria-label="{{ include.aria_label }}"{% endif %}
+   {% if include.disabled %}disabled{% endif %}
+   class="slabby-tactile-btn {% if include.variant == "secondary" %}slabby-btn-secondary{% else %}{% if include.variant == "dark" %}slabby-btn-dark{% else %}{% if include.variant == "neutral" %}slabby-btn-secondary slabby-btn-secondary--neutral{% else %}{% if include.variant == "destructive" %}slabby-btn-destructive{% else %}slabby-btn-primary{% endif %}{% endif %}{% endif %}{% endif %} {% if include.size == "compact" %}slabby-tactile-btn--compact{% endif %} {% if include.size == "row" %}slabby-btn-secondary--row{% endif %} {% if include.full %}slabby-tactile-btn--full{% endif %} {{ include.class }}">
+    {% if include.icon_left %}<i class="{{ include.icon_left }}" aria-hidden="true"></i>{% endif %}
+    <span>{{ include.label }}</span>
+    {% if include.icon_right %}<i class="{{ include.icon_right }}" aria-hidden="true"></i>{% endif %}
+</button>
+{% endif %}

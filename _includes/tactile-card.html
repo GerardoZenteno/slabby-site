@@ -1,0 +1,43 @@
+<!-- Reusable Slabby TactileCard Component (Board / Gym / Resources Clickable White Card with 52x52 Icon Well & Physical Click Delay) -->
+{% if include.href %}
+<a href="{{ include.href }}"
+   data-tactile-nav="true"
+   {% if include.id %}id="{{ include.id }}"{% endif %}
+   {% if include.rel %}rel="{{ include.rel }}"{% endif %}
+   {% if include.target %}target="{{ include.target }}"{% endif %}
+   class="slabby-tactile-card {% if include.selected %}is-selected{% endif %} {% if include.locked %}is-locked{% endif %} {% if include.no_scale %}slabby-tactile-card--no-scale{% endif %} {{ include.class }}">
+    {% if include.badge %}<span class="slabby-floating-badge">{{ include.badge }}</span>{% endif %}
+    <div class="slabby-tactile-card__inner">
+        <div class="slabby-tactile-card__row">
+            <div class="slabby-tactile-card__text">
+                <div class="slabby-tactile-card__title">{{ include.title }}</div>
+                {% if include.subtitle %}<div class="slabby-tactile-card__subtitle">{{ include.subtitle }}</div>{% endif %}
+            </div>
+            {% if include.icon %}
+            <div class="slabby-icon-box" {% if include.accent_style %}style="{{ include.accent_style }}"{% endif %}>
+                <i class="{{ include.icon }}" aria-hidden="true"></i>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</a>
+{% else %}
+<div {% if include.id %}id="{{ include.id }}"{% endif %}
+     {% if include.onclick %}onclick="{{ include.onclick }}"{% endif %}
+     class="slabby-tactile-card {% if include.selected %}is-selected{% endif %} {% if include.locked %}is-locked{% endif %} {% if include.no_scale %}slabby-tactile-card--no-scale{% endif %} {{ include.class }}">
+    {% if include.badge %}<span class="slabby-floating-badge">{{ include.badge }}</span>{% endif %}
+    <div class="slabby-tactile-card__inner">
+        <div class="slabby-tactile-card__row">
+            <div class="slabby-tactile-card__text">
+                <div class="slabby-tactile-card__title">{{ include.title }}</div>
+                {% if include.subtitle %}<div class="slabby-tactile-card__subtitle">{{ include.subtitle }}</div>{% endif %}
+            </div>
+            {% if include.icon %}
+            <div class="slabby-icon-box" {% if include.accent_style %}style="{{ include.accent_style }}"{% endif %}>
+                <i class="{{ include.icon }}" aria-hidden="true"></i>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}

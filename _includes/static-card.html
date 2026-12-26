@@ -1,0 +1,19 @@
+<!-- Reusable Slabby StaticCard Component (Informational non-pressable surface with 2px solid bottom bevel) -->
+<div {% if include.id %}id="{{ include.id }}"{% endif %}
+     class="slabby-static-card slabby-static-card--padded {% if include.variant == "primary" %}slabby-static-card--primary{% endif %} {{ include.class }}">
+    {% if include.icon %}
+    <div class="slabby-icon-box mb-3" {% if include.accent_style %}style="{{ include.accent_style }}"{% endif %}>
+        <i class="{{ include.icon }}" aria-hidden="true"></i>
+    </div>
+    {% endif %}
+    {% if include.title %}
+    <h3 class="font-slabby-ui text-[17.5px] font-extrabold leading-snug {% if include.variant == "primary" %}text-white{% else %}text-[#111111] dark:text-[#F8FAFC]{% endif %}">
+        {{ include.title }}
+    </h3>
+    {% endif %}
+    {% if include.subtitle %}
+    <p class="font-slabby-ui text-[12.5px] font-medium leading-relaxed mt-1.5 {% if include.variant == "primary" %}text-white/90{% else %}text-[#3E5479] dark:text-[#CBD5E1]{% endif %}">
+        {{ include.subtitle }}
+    </p>
+    {% endif %}
+</div>

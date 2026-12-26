@@ -1,0 +1,19 @@
+<!-- Reusable App Download CTA Banner (StaticCard container + Dark/Black TactileButton store buttons) -->
+<div class="slabby-static-card p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-7 {{ include.class }}">
+    <div class="space-y-2.5 max-w-xl text-center md:text-left">
+        {% if include.eyebrow %}
+        <span class="font-slabby-ui text-xs font-bold uppercase tracking-wider text-[#4583E2] block">
+            {{ include.eyebrow }}
+        </span>
+        {% endif %}
+        <h3 class="titles text-2xl sm:text-[26px] font-extrabold text-[#111111] dark:text-[#F8FAFC] leading-snug !mt-0 !mb-0">
+            {{ include.title | default: 'Learn 100+ Climbing Terms with Slabby' }}
+        </h3>
+        <p class="font-slabby-ui text-sm sm:text-[15px] text-[#3E5479] dark:text-[#CBD5E1] leading-relaxed !mb-0">
+            {{ include.description | default: 'Test your knowledge before hitting the climbing gym. Study flashcards, hear native English pronunciations, and play interactive terminology quizzes.' }}
+        </p>
+    </div>
+    <div class="flex-shrink-0">
+        {% include store-badge-buttons.html %}
+    </div>
+</div>
