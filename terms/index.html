@@ -85,6 +85,7 @@ permalink: /terms/
             font-family: 'Cherry Bomb One', cursive, sans-serif !important;
         }
     </style>
+    {% include slabby-ui-styles.html %}
 </head>
 <body class="bg-[#F6F6F6] text-[#111827] font-body selection:bg-black selection:text-white antialiased min-h-screen flex flex-col justify-between">
 
@@ -93,8 +94,8 @@ permalink: /terms/
 
     <!-- Content Shell -->
     <main class="max-w-[1050px] mx-auto px-6 py-12 flex-1 w-full">
-        <!-- Unified Terms of Service Card -->
-        <div class="bg-white border border-gray-200 rounded-2xl p-8 sm:p-12 shadow-xs space-y-10 text-gray-700 leading-relaxed text-sm sm:text-base">
+        <!-- Unified Terms of Service Card (StaticCard surface) -->
+        <div class="slabby-static-card p-8 sm:p-12 space-y-10 text-gray-700 leading-relaxed text-sm sm:text-base">
 
             <!-- Page Header Section -->
             <div>
@@ -143,15 +144,15 @@ permalink: /terms/
                     Access to the App requires an active paid subscription. Currently we offer:
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3">
-                    <div class="p-4 bg-gray-50 border border-gray-200 rounded-xl space-y-1">
-                        <div class="font-bold text-black text-lg">Annual Plan</div>
-                        <div class="text-xl font-extrabold text-black">USD $59.99 <span class="text-xs text-gray-500 font-normal">/ year</span></div>
-                        <div class="text-xs text-emerald-700 font-semibold">Includes 3-day free trial</div>
+                    <div class="slabby-static-card p-5 space-y-1">
+                        <div class="font-slabby-ui font-bold text-[#111111] text-lg">Annual Plan</div>
+                        <div class="font-slabby-ui text-xl font-extrabold text-[#111111]">USD $59.99 <span class="text-xs text-[#3E5479] font-normal">/ year</span></div>
+                        <div class="text-xs text-[#22C55E] font-semibold">Includes 3-day free trial</div>
                     </div>
-                    <div class="p-4 bg-gray-50 border border-gray-200 rounded-xl space-y-1">
-                        <div class="font-bold text-black text-lg">Quarterly Plan</div>
-                        <div class="text-xl font-extrabold text-black">USD $29.99 <span class="text-xs text-gray-500 font-normal">/ 3 months</span></div>
-                        <div class="text-xs text-gray-500 font-medium">No free trial</div>
+                    <div class="slabby-static-card p-5 space-y-1">
+                        <div class="font-slabby-ui font-bold text-[#111111] text-lg">Quarterly Plan</div>
+                        <div class="font-slabby-ui text-xl font-extrabold text-[#111111]">USD $29.99 <span class="text-xs text-[#3E5479] font-normal">/ 3 months</span></div>
+                        <div class="text-xs text-[#3E5479] font-medium">No free trial</div>
                     </div>
                 </div>
                 <p class="text-xs text-gray-500">
