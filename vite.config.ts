@@ -99,6 +99,10 @@ function resolveLiquidIncludes(
         }
       }
 
+      if (filename === 'blog-posts-data.html') {
+        return '<script id="slabby-jekyll-posts-data" type="application/json">[]</script>';
+      }
+
       const fileContent = fs.readFileSync(filePath, 'utf-8');
       return resolveLiquidIncludes(fileContent, includesDir, effectiveIsHome, parsedVars, depth + 1);
     }
