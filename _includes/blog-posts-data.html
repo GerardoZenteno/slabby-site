@@ -13,7 +13,7 @@
     {% assign is_html_page = true %}
   {% endif %}
   {% if is_html_page and purl != '/' and purl != '/index.html' and purl != '/blog/' and purl != '/blog/index.html' and purl != '/es/blog/' and purl != '/es/blog/index.html' and purl != '/404.html' %}
-    {% unless purl contains '/terms/' or purl contains '/privacypolicy/' or purl contains '/delete-account/' or purl contains '/reviews/' or purl contains '/assets/' or purl contains '/404' or purl contains '/README' or purl contains '/readme' or p.exclude_from_blog == true or p.is_home == true %}
+    {% unless purl contains '/terms/' or purl contains '/privacypolicy/' or purl contains '/delete-account/' or purl contains '/reviews/' or purl contains '/assets/' or purl contains '/404' or purl contains '/README' or purl contains '/readme' or p.exclude_from_blog == true or p.is_home == true or p.sitemap == false %}
       {% unless slabby_first %},{% endunless %}
       {% assign slabby_first = false %}
       {

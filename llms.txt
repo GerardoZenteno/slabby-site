@@ -7,7 +7,7 @@
 - Google Play: https://play.google.com/store/apps/details?id=com.zega.sloper
 
 ## Resources (English)
-- [Slabby — Learn Climbing Holds, Beta & Gym Terminology](https://slabby.co/): Master rock climbing hold types, grip biomechanics, and gym beta in 5 minutes a day. Interactive flashcards and mini-games for boulderers on iOS & Android.
+- [Slabby](https://slabby.co/)
 - [Privacy Policy | Slabby](https://slabby.co/privacypolicy/)
 - [Reviews — Slabby Climber Testimonials & Community Feedback](https://slabby.co/reviews/): Discover what climbers are saying about Slabby. Read authentic 5-star reviews from App Store and Play Store users learning climbing vocabulary, hold types, and gym beta.
 - [Terms of Service | Slabby](https://slabby.co/terms/)
@@ -17,5 +17,5 @@
 - [Best Indoor Climbing Apps (2025 Review): Training & Terminology](https://slabby.co/compare/best-indoor-climbing-apps/): Discover the best indoor climbing apps for bouldering, training, route tracking, and hold recognition. Compare Crimpd, Kaya, Slabby, and Toplogger.
 
 ## Resources (Español)
-- [10 Tipos de Presas de Escalada: Guía Visual de Agarres | Slabby](https://slabby.co/es/guias/tipos-de-presas-de-escalada/): Domina los 10 tipos de presas de escalada: cazo, regleta, romo, pinza, bidedo, volumen, invertida y gaston. Con flashcards interactivas y fotos reales de rocódromo.
 - [Mejores Apps de Escalada (2025): Guía Definitiva de Rocódromo](https://slabby.co/es/comparativas/mejores-apps-de-escalada/): Descubre las mejores apps de escalada para entrenar, registrar bloques y aprender vocabulario. Comparativa real con pros, contras y precios.
+- [10 Tipos de Presas de Escalada: Guía Visual de Agarres | Slabby](https://slabby.co/es/guias/tipos-de-presas-de-escalada/): Domina los 10 tipos de presas de escalada: cazo, regleta, romo, pinza, bidedo, volumen, invertida y gaston. Con flashcards interactivas y fotos reales de rocódromo.
