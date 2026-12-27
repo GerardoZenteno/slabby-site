@@ -36,8 +36,27 @@
             </div>
             {% endif %}
 
-            <!-- Automatic Language Selector (Shown on Multilingual Blog Posts via hreflang & on Blog Index) -->
-            <div id="slabby-lang-switcher-desktop" class="slabby-lang-switcher hidden" role="group" aria-label="Language selector"></div>
+            <!-- Automatic Language Selector Dropdown (White TactileButton opening TactileCard Popover, identical to Resources) -->
+            <div id="slabby-lang-switcher-desktop" class="relative hidden h-[72px] items-center">
+                <button type="button"
+                        id="slabby-lang-btn-desktop"
+                        class="slabby-tactile-btn slabby-btn-secondary slabby-tactile-btn--compact"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                        aria-label="Language selector">
+                    <i class="fa-solid fa-globe text-xs" aria-hidden="true"></i>
+                    <span class="slabby-lang-current-label">EN</span>
+                    <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" aria-hidden="true"></i>
+                </button>
+                <div id="slabby-lang-menu-desktop" class="hidden absolute right-0 top-full pt-2.5 w-[270px] max-w-[90vw] z-50" role="menu" aria-labelledby="slabby-lang-btn-desktop">
+                    <div class="slabby-resources-popover">
+                        <div class="slabby-card-section">
+                            <div class="slabby-card-section__title slabby-lang-popover-title">Language</div>
+                            <div class="slabby-card-stack slabby-lang-card-stack"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <!-- Download CTA (Reusable TactileButton Primary) -->
             {% include tactile-button.html variant="primary" size="compact" id="desktop-cta-btn" data_target="download" class="nav-btn" icon_left="fa-solid fa-download text-sm" label="Get Started" %}
@@ -45,8 +64,27 @@
 
         <!-- Mobile Controls (Tablet / Mobile) -->
         <div class="flex md:hidden items-center gap-2">
-            <!-- Mobile Automatic Language Selector -->
-            <div id="slabby-lang-switcher-mobile" class="slabby-lang-switcher slabby-lang-switcher--mobile hidden" role="group" aria-label="Language selector"></div>
+            <!-- Mobile Automatic Language Selector Dropdown (White TactileButton opening TactileCard Popover) -->
+            <div id="slabby-lang-switcher-mobile" class="relative hidden h-[72px] items-center">
+                <button type="button"
+                        id="slabby-lang-btn-mobile"
+                        class="slabby-tactile-btn slabby-btn-secondary slabby-tactile-btn--compact !px-3"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                        aria-label="Language selector">
+                    <i class="fa-solid fa-globe text-xs" aria-hidden="true"></i>
+                    <span class="slabby-lang-current-label">EN</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200" aria-hidden="true"></i>
+                </button>
+                <div id="slabby-lang-menu-mobile" class="hidden absolute right-0 top-full pt-2.5 w-[250px] max-w-[85vw] z-50" role="menu" aria-labelledby="slabby-lang-btn-mobile">
+                    <div class="slabby-resources-popover">
+                        <div class="slabby-card-section">
+                            <div class="slabby-card-section__title slabby-lang-popover-title">Language</div>
+                            <div class="slabby-card-stack slabby-lang-card-stack"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <!-- Mobile Download Button (Reusable TactileButton Primary) -->
             {% include tactile-button.html variant="primary" size="compact" id="mobile-header-cta-btn" class="mobile-store-redirect-btn" icon_left="fa-solid fa-download text-xs" label="Descarga" %}
@@ -86,6 +124,9 @@
     var btn = document.getElementById('resources-menu-btn');
     var menu = document.getElementById('resources-dropdown-menu');
 
+    var closeAllLangPopovers = function () {};
+    var closeResourcesPopover = function () {};
+
     if (btn && menu && btn.dataset.slabbyBound !== 'true') {
         btn.dataset.slabbyBound = 'true';
         var chevron = btn.querySelector('.fa-chevron-down');
@@ -99,12 +140,14 @@
             }
         };
 
+        closeResourcesPopover = function () { setOpen(false); };
         setOpen(false);
 
         btn.addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation();
             var isOpen = btn.getAttribute('aria-expanded') === 'true';
+            if (!isOpen) closeAllLangPopovers();
             setOpen(!isOpen);
         });
 
@@ -140,11 +183,30 @@
     });
 
     /* =========================================================================
-       AUTOMATIC MULTILINGUAL HEADER SWITCHER (hreflang Posts & Blog Index)
+       AUTOMATIC MULTILINGUAL HEADER POPOVER (Resources-style TactileCard Menu)
        ========================================================================= */
-    var desktopSlot = document.getElementById('slabby-lang-switcher-desktop');
-    var mobileSlot = document.getElementById('slabby-lang-switcher-mobile');
+    var langControllers = [
+        {
+            wrap: document.getElementById('slabby-lang-switcher-desktop'),
+            btn: document.getElementById('slabby-lang-btn-desktop'),
+            menu: document.getElementById('slabby-lang-menu-desktop')
+        },
+        {
+            wrap: document.getElementById('slabby-lang-switcher-mobile'),
+            btn: document.getElementById('slabby-lang-btn-mobile'),
+            menu: document.getElementById('slabby-lang-menu-mobile')
+        }
+    ];
+
     var LANG_PRIORITY = ['en', 'es', 'fr', 'de', 'pt', 'it'];
+    var LANG_NAMES = {
+        en: 'English',
+        es: 'Español',
+        fr: 'Français',
+        de: 'Deutsch',
+        pt: 'Português',
+        it: 'Italiano'
+    };
 
     function normalizeLang(code) {
         if (!code) return '';
@@ -182,60 +244,154 @@
         }
     }
 
+    function setLangMenuOpen(ctrl, open) {
+        if (!ctrl || !ctrl.btn || !ctrl.menu) return;
+        ctrl.menu.classList.toggle('hidden', !open);
+        ctrl.menu.style.display = open ? 'block' : 'none';
+        ctrl.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var chev = ctrl.btn.querySelector('.fa-chevron-down');
+        if (chev) chev.classList.toggle('rotate-180', open);
+    }
+
+    closeAllLangPopovers = function () {
+        langControllers.forEach(function (ctrl) { setLangMenuOpen(ctrl, false); });
+    };
+
+    langControllers.forEach(function (ctrl) {
+        if (!ctrl.btn || !ctrl.menu || ctrl.btn.dataset.slabbyLangBound === 'true') return;
+        ctrl.btn.dataset.slabbyLangBound = 'true';
+        setLangMenuOpen(ctrl, false);
+
+        ctrl.btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var isOpen = ctrl.btn.getAttribute('aria-expanded') === 'true';
+            closeResourcesPopover();
+            closeAllLangPopovers();
+            setLangMenuOpen(ctrl, !isOpen);
+        });
+
+        document.addEventListener('click', function (e) {
+            if (ctrl.wrap && !ctrl.wrap.contains(e.target)) {
+                setLangMenuOpen(ctrl, false);
+            }
+        });
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeAllLangPopovers();
+        }
+    });
+
     function applyHeaderCopy(lang) {
-        var isEs = lang === 'es';
+        var clean = normalizeLang(lang) || 'en';
+        var isEs = clean === 'es';
+        window.__slabbyCurrentLang = clean;
+
         var resBtnSpan = document.querySelector('#resources-menu-btn > span');
         var mobResSpan = document.querySelector('#mobile-resources-toggle > span');
         var deskCtaSpan = document.querySelector('#desktop-cta-btn > span');
         var mobCtaSpan = document.querySelector('#mobile-header-cta-btn > span');
         var popTitles = document.querySelectorAll('#resources-dropdown-menu .slabby-card-section__title, #mobile-resources-menu .slabby-card-section__title');
+        var langTitles = document.querySelectorAll('.slabby-lang-popover-title');
 
         if (resBtnSpan) resBtnSpan.textContent = isEs ? 'Recursos' : 'Resources';
         if (mobResSpan) mobResSpan.textContent = isEs ? 'Recursos' : 'Resources';
         if (deskCtaSpan) deskCtaSpan.textContent = isEs ? 'Empezar' : 'Get Started';
         if (mobCtaSpan) mobCtaSpan.textContent = isEs ? 'Descarga' : 'Download';
         popTitles.forEach(function (el) { el.textContent = isEs ? 'Recursos' : 'Resources'; });
+        langTitles.forEach(function (el) { el.textContent = isEs ? 'Idioma' : 'Language'; });
+
+        if (window.SlabbyFooterI18n && typeof window.SlabbyFooterI18n.setLanguage === 'function') {
+            window.SlabbyFooterI18n.setLanguage(clean);
+        }
+        try {
+            window.dispatchEvent(new CustomEvent('slabby:langchange', { detail: { lang: clean } }));
+        } catch (err) {}
     }
 
-    function renderIntoSlots(items) {
-        [desktopSlot, mobileSlot].forEach(function (slot) {
-            if (!slot) return;
-            slot.innerHTML = '';
+    function buildLangCard(item) {
+        var isLink = Boolean(item.href && !item.active);
+        var el = document.createElement(item.active ? 'div' : (isLink ? 'a' : 'button'));
+        if (!item.active && !isLink) el.type = 'button';
+        if (isLink) {
+            el.href = item.href;
+            el.setAttribute('hreflang', item.code);
+        }
+        el.className = 'slabby-tactile-card' + (item.active ? ' is-selected' : '');
+        if (item.active) {
+            el.setAttribute('aria-current', 'true');
+            el.style.cursor = 'default';
+            el.style.pointerEvents = 'none';
+        } else {
+            el.setAttribute('role', 'menuitem');
+        }
+
+        var fullName = LANG_NAMES[item.code] || item.code.toUpperCase();
+        var iconBg = item.active ? 'rgba(69, 131, 226, 0.18)' : 'rgba(69, 131, 226, 0.12)';
+        var iconColor = '#4583E2';
+
+        el.innerHTML =
+            '<div class="slabby-tactile-card__inner">' +
+                '<div class="slabby-tactile-card__row">' +
+                    '<div class="slabby-tactile-card__text">' +
+                        '<div class="slabby-tactile-card__title">' + fullName + '</div>' +
+                    '</div>' +
+                    '<div class="slabby-icon-box" style="--icon-color-light: ' + iconColor + '; --icon-bg-light: ' + iconBg + '; --icon-color-dark: #60A5FA; --icon-bg-dark: rgba(96, 165, 250, 0.18); font-family: Lexend, sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.04em;">' +
+                        item.code.toUpperCase() +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+
+        if (!item.active) {
+            el.addEventListener('click', function (e) {
+                try { localStorage.setItem('slabby_blog_lang', item.code); } catch (err) {}
+                if (isLink) {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    el.classList.add('is-pressed');
+                    setTimeout(function () {
+                        el.classList.remove('is-pressed');
+                        window.location.href = item.href;
+                    }, 90);
+                } else {
+                    e.preventDefault();
+                    el.classList.add('is-pressed');
+                    setTimeout(function () {
+                        el.classList.remove('is-pressed');
+                        closeAllLangPopovers();
+                        if (typeof item.onClick === 'function') item.onClick(item.code);
+                    }, 90);
+                }
+            });
+        }
+
+        return el;
+    }
+
+    function renderIntoSlots(items, activeCode) {
+        langControllers.forEach(function (ctrl) {
+            if (!ctrl.wrap || !ctrl.btn || !ctrl.menu) return;
+            var stack = ctrl.menu.querySelector('.slabby-lang-card-stack');
+            var labelEl = ctrl.btn.querySelector('.slabby-lang-current-label');
+            if (!stack) return;
+
+            stack.innerHTML = '';
             if (!items || items.length < 2) {
-                slot.classList.add('hidden');
-                slot.style.display = 'none';
+                ctrl.wrap.classList.add('hidden');
+                ctrl.wrap.style.display = 'none';
+                setLangMenuOpen(ctrl, false);
                 return;
             }
+
+            if (labelEl) labelEl.textContent = (activeCode || 'en').toUpperCase();
             items.forEach(function (item) {
-                var el;
-                if (item.active) {
-                    el = document.createElement('span');
-                    el.className = 'slabby-tactile-btn slabby-btn-primary slabby-lang-btn slabby-lang-btn--active';
-                    el.setAttribute('aria-current', 'true');
-                    el.setAttribute('aria-label', item.code.toUpperCase() + ' (active)');
-                } else if (item.href) {
-                    el = document.createElement('a');
-                    el.href = item.href;
-                    el.className = 'slabby-tactile-btn slabby-btn-secondary slabby-lang-btn';
-                    el.setAttribute('hreflang', item.code);
-                    el.setAttribute('aria-label', 'Switch language to ' + item.code.toUpperCase());
-                    el.addEventListener('click', function () {
-                        try { localStorage.setItem('slabby_blog_lang', item.code); } catch (e) {}
-                    });
-                } else {
-                    el = document.createElement('button');
-                    el.type = 'button';
-                    el.className = 'slabby-tactile-btn slabby-btn-secondary slabby-lang-btn';
-                    el.setAttribute('aria-label', 'Switch language to ' + item.code.toUpperCase());
-                    el.addEventListener('click', function () {
-                        if (typeof item.onClick === 'function') item.onClick(item.code);
-                    });
-                }
-                el.textContent = item.code.toUpperCase();
-                slot.appendChild(el);
+                stack.appendChild(buildLangCard(item));
             });
-            slot.classList.remove('hidden');
-            slot.style.display = 'inline-flex';
+
+            ctrl.wrap.classList.remove('hidden');
+            ctrl.wrap.style.display = 'flex';
         });
     }
 
@@ -254,7 +410,7 @@
                     onClick: onSelect
                 };
             });
-            renderIntoSlots(items);
+            renderIntoSlots(items, active);
         }
     };
 
@@ -289,7 +445,12 @@
                     active: code === currentLang,
                     href: langMap[code]
                 };
-            }));
+            }), currentLang);
+        } else {
+            var fallbackLang = detectLangFromUrl(window.location.pathname);
+            if (fallbackLang === 'es') {
+                applyHeaderCopy('es');
+            }
         }
     }
 })();
