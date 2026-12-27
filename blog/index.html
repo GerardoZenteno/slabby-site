@@ -167,7 +167,7 @@ permalink: /blog/
     {% include header.html %}
 
     <!-- Main Content Container -->
-    <main class="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-16 flex-1 w-full">
+    <main class="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-16 flex-1 w-full" data-slabby-blog-index="true">
         
         <!-- ========================================================
              1. BLOG HEADER & HERO INTRO
@@ -176,19 +176,19 @@ permalink: /blog/
             <!-- Breadcrumbs (Reusable TactileButton Breadcrumbs) -->
             {% include breadcrumbs.html current="Blog" align="center" %}
 
-            <h1 class="titles text-3xl sm:text-5xl text-black font-extrabold tracking-tight leading-tight mb-4">
+            <h1 id="blog-hero-title" class="titles text-3xl sm:text-5xl text-black font-extrabold tracking-tight leading-tight mb-4">
                 Climbing Guides, Beta &amp; Terminology
             </h1>
-            <p class="text-gray-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+            <p id="blog-hero-subtitle" class="text-gray-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
                 Master rock climbing hold types, understand route setting beta effortlessly, and build confidence for your next gym session or crag trip.
             </p>
         </header>
 
         <!-- ========================================================
-             2. FEATURED POST HIGHLIGHT (HERO CARD)
+             2. FEATURED POST HIGHLIGHT (HERO CARD — DYNAMIC BY LANGUAGE)
              ======================================================== -->
         <section id="featured-post-container" class="mb-14 sm:mb-20">
-            <!-- Dynamically populated or Pre-rendered (StaticCard surface) -->
+            <!-- Pre-rendered SEO fallback; dynamically updated to newest post in selected language -->
             <div class="slabby-static-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7 space-y-4">
                     <div class="flex items-center gap-2.5">
@@ -216,7 +216,7 @@ permalink: /blog/
                         <div>
                             <div class="font-bold text-[#111111] text-sm">Slabby Team</div>
                             <div class="text-xs text-[#3E5479] flex items-center gap-1.5">
-                                <time datetime="2026-10-31T12:00:00+00:00">1 day ago</time>
+                                <time datetime="2026-10-31T12:00:00+00:00">Oct 31, 2026</time>
                                 <span>·</span>
                                 <span>8 min read</span>
                             </div>
@@ -242,29 +242,29 @@ permalink: /blog/
         </section>
 
         <!-- ========================================================
-             3. LATEST POSTS FEED (AUTOMATICALLY SORTED BY DATE)
+             3. LATEST POSTS FEED (AUTOMATICALLY DISCOVERED & FILTERED BY LANG)
              ======================================================== -->
         <section>
-            <div class="flex items-center justify-between pb-6 mb-8 border-b border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-gray-200">
                 <div>
-                    <h3 class="titles text-2xl text-black font-extrabold">All Articles &amp; Beta Guides</h3>
-                    <p class="text-sm text-gray-500 mt-1">Sorted by most recent upload</p>
+                    <h3 id="blog-feed-title" class="titles text-2xl text-black font-extrabold">All Articles &amp; Beta Guides</h3>
+                    <p id="blog-feed-subtitle" class="text-sm text-gray-500 mt-1">Sorted by most recent upload</p>
                 </div>
                 <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider" id="posts-count-indicator">
-                    Showing 1 article
+                    Showing articles
                 </div>
             </div>
 
-            <!-- Grid of Cards (Rendered with pure responsive cards) -->
+            <!-- Grid of Cards (Rendered dynamically for selected language) -->
             <div id="blog-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Articles injected automatically or pre-rendered for SEO -->
+                <!-- Articles injected automatically -->
             </div>
         </section>
 
         <!-- ========================================================
              4. BOTTOM SLABBY APP BANNER (Reusable StaticCard + Dark Tactile Store Buttons)
              ======================================================== -->
-        <section class="mt-20 pt-10 border-t border-[#E5E9F0]">
+        <section id="blog-bottom-cta" class="mt-20 pt-10 border-t border-[#E5E9F0]">
             {% include app-download-cta.html eyebrow="Practice On The Go" %}
         </section>
 
@@ -273,100 +273,609 @@ permalink: /blog/
     <!-- Footer (Shared Component) -->
     {% include footer.html %}
 
+    <!-- Automatic Jekyll Build-Time Posts Discovery (Captures /blog/, /compare/, /es/comparativas/, /guides/, /tips/, etc.) -->
+    {% include blog-posts-data.html %}
+
     <!-- ========================================================
-         5. AUTOMATIC POSTS REGISTRY & REAL-TIME SORTING SCRIPT
+         5. MULTILINGUAL AUTO-DISCOVERY, FILTERING & I18N SCRIPT
          ======================================================== -->
     <script>
-        // Centralized Blog Posts Registry: Sorted automatically by recent upload date
-        const BLOG_POSTS = [
-            {
-                id: "climbing-hold-types-guide",
-                title: "Climbing Hold Types: The Ultimate Visual Guide to Every Rock Climbing Grip",
-                slug: "/blog/climbing-hold-types-guide/",
-                date: "2026-10-31T12:00:00Z",
-                dateDisplay: "Oct 31, 2026",
-                timeAgo: "1 day ago",
-                readTime: "8 min read",
-                category: "Hold Types & Grips",
-                categoryColor: "#FF5C4D",
-                excerpt: "Master all 10 rock climbing hold types—from jugs and crimps to slopers, volumes, and gastons. Includes Slabby flashcards, real gym photos, and grip biomechanics.",
-                coverImage: "/assets/blog/climbing-hold-types-cover.webp",
-                fallbackImage: "/assets/holds/hold_types.webp",
-                author: {
-                    name: "Slabby Team",
-                    avatar: "/icon.png"
+        (function () {
+            const BLOG_I18N = {
+                en: {
+                    pageTitle: 'Slabby Blog — Climbing Guides, Hold Types & Beta Tips',
+                    homeCrumb: 'Home',
+                    blogCrumb: 'Blog',
+                    heroTitle: 'Climbing Guides, Beta & Terminology',
+                    heroSubtitle: 'Master rock climbing hold types, understand route setting beta effortlessly, and build confidence for your next gym session or crag trip.',
+                    featuredBadge: 'Featured',
+                    readFull: 'Read Full Article',
+                    feedTitle: 'All Articles & Beta Guides',
+                    feedSubtitle: 'Sorted by most recent upload',
+                    readAction: 'Read',
+                    showingOne: 'Showing 1 article',
+                    showingMany: (n) => `Showing ${n} articles`,
+                    emptyTitle: 'No articles in this language yet',
+                    emptyBody: 'New climbing guides and comparisons are published automatically every week.',
+                    ctaEyebrow: 'Practice On The Go',
+                    ctaTitle: 'Learn 100+ Climbing Terms with Slabby',
+                    ctaDescription: 'Test your knowledge before hitting the climbing gym. Study flashcards, hear native English pronunciations, and play interactive terminology quizzes.',
+                    defaultCategory: 'Climbing Guide',
+                    defaultReadTime: '5 min read',
+                    locale: 'en-US'
                 },
-                tags: ["Holds", "Bouldering", "Gym Beta"]
+                es: {
+                    pageTitle: 'Blog de Slabby — Guías de Escalada, Comparativas y Beta',
+                    homeCrumb: 'Inicio',
+                    blogCrumb: 'Blog',
+                    heroTitle: 'Guías de Escalada, Comparativas y Beta',
+                    heroSubtitle: 'Domina los tipos de presas, compara las mejores apps de rocódromo y gana confianza en cada sesión de escalada.',
+                    featuredBadge: 'Destacado',
+                    readFull: 'Leer artículo completo',
+                    feedTitle: 'Todos los Artículos y Guías',
+                    feedSubtitle: 'Ordenados del más reciente al más antiguo',
+                    readAction: 'Leer',
+                    showingOne: 'Mostrando 1 artículo',
+                    showingMany: (n) => `Mostrando ${n} artículos`,
+                    emptyTitle: 'Aún no hay artículos en este idioma',
+                    emptyBody: 'Publicamos nuevas guías, comparativas y consejos de escalada automáticamente cada semana.',
+                    ctaEyebrow: 'Practica donde quieras',
+                    ctaTitle: 'Aprende más de 100 términos de escalada con Slabby',
+                    ctaDescription: 'Pon a prueba tus conocimientos antes de ir al rocódromo. Estudia con tarjetas interactivas, escucha la pronunciación y juega quizzes.',
+                    defaultCategory: 'Guía de Escalada',
+                    defaultReadTime: '5 min de lectura',
+                    locale: 'es-ES'
+                }
+            };
+
+            // Seed / enrichment metadata for current posts & local preview fallback
+            const SEED_BLOG_POSTS = [
+                {
+                    url: '/compare/best-indoor-climbing-apps/',
+                    lang: 'en',
+                    title: 'Best Indoor Climbing Apps (2025 Review): Training & Terminology',
+                    date: '2026-12-26T12:00:00+00:00',
+                    readTime: '4 min read',
+                    category: 'Comparisons',
+                    categoryColor: '#4583E2',
+                    excerpt: 'Discover the best indoor climbing apps for bouldering, training, route tracking, and hold recognition. Compare Crimpd, Kaya, Slabby, and Toplogger.',
+                    coverImage: '/assets/blog/best-indoor-climbing-apps-cover.webp',
+                    fallbackImage: '/assets/holds/hold_types.webp',
+                    author: { name: 'Slabby Team', avatar: '/icon.png' }
+                },
+                {
+                    url: '/es/comparativas/mejores-apps-de-escalada/',
+                    lang: 'es',
+                    title: 'Mejores Apps de Escalada (2025): Guía Definitiva de Rocódromo',
+                    date: '2026-12-26T12:00:00+00:00',
+                    readTime: '4 min de lectura',
+                    category: 'Comparativas',
+                    categoryColor: '#4583E2',
+                    excerpt: 'Descubre las mejores apps de escalada para entrenar, registrar bloques y aprender vocabulario. Comparativa real con pros, contras y precios.',
+                    coverImage: '/assets/blog/best-indoor-climbing-apps-cover.webp',
+                    fallbackImage: '/assets/holds/hold_types.webp',
+                    author: { name: 'Slabby Team', avatar: '/icon.png' }
+                },
+                {
+                    url: '/blog/climbing-hold-types-guide/',
+                    lang: 'en',
+                    title: 'Climbing Hold Types: The Ultimate Visual Guide to Every Rock Climbing Grip',
+                    date: '2026-10-31T12:00:00+00:00',
+                    readTime: '8 min read',
+                    category: 'Hold Types & Grips',
+                    categoryColor: '#FF5C4D',
+                    excerpt: 'Master all 10 rock climbing hold types—from jugs and crimps to slopers, volumes, and gastons. Includes Slabby flashcards, real gym photos, and grip biomechanics.',
+                    coverImage: '/assets/blog/climbing-hold-types-cover.webp',
+                    fallbackImage: '/assets/holds/hold_types.webp',
+                    author: { name: 'Slabby Team', avatar: '/icon.png' }
+                }
+            ];
+
+            const NON_ARTICLE_PATHS = new Set([
+                '/', '/index.html', '/blog/', '/blog', '/es/blog/', '/es/blog',
+                '/reviews/', '/reviews', '/terms/', '/terms',
+                '/privacypolicy/', '/privacypolicy', '/delete-account/', '/delete-account',
+                '/404.html'
+            ]);
+
+            function normalizePath(rawUrl) {
+                if (!rawUrl) return '';
+                try {
+                    const u = new URL(rawUrl, window.location.origin);
+                    let p = u.pathname;
+                    p = p.replace(/\/index\.html$/i, '/');
+                    if (!p.endsWith('/') && !/\.[a-z0-9]+$/i.test(p)) p += '/';
+                    return p;
+                } catch (e) {
+                    return rawUrl;
+                }
             }
-        ];
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const gridContainer = document.getElementById('blog-posts-grid');
-            const countIndicator = document.getElementById('posts-count-indicator');
-
-            // Automatic sorting by most recent date first (Newest -> Oldest)
-            const sortedPosts = [...BLOG_POSTS].sort((a, b) => new Date(b.date) - new Date(a.date));
-
-            if (countIndicator) {
-                countIndicator.textContent = `Showing ${sortedPosts.length} ${sortedPosts.length === 1 ? 'article' : 'articles'}`;
+            function isArticlePath(pathname) {
+                const p = normalizePath(pathname);
+                if (!p || NON_ARTICLE_PATHS.has(p)) return false;
+                if (/(^|\/)(terms|privacypolicy|delete-account|reviews|assets|404)(\/|$)/i.test(p)) return false;
+                if (/^\/([a-z]{2})\/?$/i.test(p)) return false;
+                if (/^\/([a-z]{2})\/blog\/?$/i.test(p)) return false;
+                if (/\.(xml|txt|json|png|jpe?g|webp|svg|ico|css|js|webmanifest)$/i.test(p)) return false;
+                return true;
             }
 
-            if (gridContainer) {
-                gridContainer.innerHTML = sortedPosts.map(post => `
-                    <article class="slabby-tactile-card slabby-tactile-card--flush flex flex-col justify-between overflow-hidden" onclick="window.location.href='${post.slug}'">
-                        <div class="slabby-tactile-card__inner">
-                            <!-- Cover Thumbnail -->
-                            <a href="${post.slug}" class="block card-cover-container aspect-[16/10] overflow-hidden">
-                                <img 
-                                    src="${post.coverImage}" 
-                                    alt="${post.title}" 
-                                    loading="lazy"
+            // Detect language strictly from URL prefix (no 2-letter prefix => EN; /es/... => ES; future /fr/... => FR)
+            function detectLangFromUrl(pathname, explicitLang) {
+                const p = normalizePath(pathname);
+                const m = p.match(/^\/([a-z]{2})\//i);
+                if (m) return m[1].toLowerCase();
+                if (explicitLang) {
+                    const clean = String(explicitLang).trim().toLowerCase().split(/[-_]/)[0];
+                    if (/^[a-z]{2}$/.test(clean)) return clean;
+                }
+                return 'en';
+            }
+
+            function cleanTitle(rawTitle) {
+                return String(rawTitle || '').replace(/\s*[\|\-—]\s*Slabby\s*$/i, '').trim();
+            }
+
+            function titleFromSlug(pathname) {
+                const segs = normalizePath(pathname).split('/').filter(Boolean);
+                const last = segs[segs.length - 1] || 'Article';
+                return last
+                    .replace(/\.html$/i, '')
+                    .replace(/[-_]+/g, ' ')
+                    .replace(/\b\w/g, (c) => c.toUpperCase());
+            }
+
+            function inferCategory(pathname, lang, explicitCategory) {
+                if (explicitCategory && String(explicitCategory).trim()) {
+                    return { label: String(explicitCategory).trim(), color: '#4583E2' };
+                }
+                const p = normalizePath(pathname).toLowerCase();
+                if (p.includes('/comparativas/') || p.includes('/compare/')) {
+                    return { label: lang === 'es' ? 'Comparativas' : 'Comparisons', color: '#4583E2' };
+                }
+                if (p.includes('/consejos/') || p.includes('/tips/')) {
+                    return { label: lang === 'es' ? 'Consejos' : 'Tips & Beta', color: '#10B981' };
+                }
+                if (p.includes('/guias/') || p.includes('/guides/') || p.includes('guide')) {
+                    return { label: lang === 'es' ? 'Guías' : 'Guides', color: '#FF5C4D' };
+                }
+                if (p.includes('/entrenamiento/') || p.includes('/training/')) {
+                    return { label: lang === 'es' ? 'Entrenamiento' : 'Training', color: '#F59E0B' };
+                }
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+                return { label: t.defaultCategory, color: '#4583E2' };
+            }
+
+            function formatDateDisplay(isoDate, lang) {
+                if (!isoDate) return '';
+                const d = new Date(isoDate);
+                if (Number.isNaN(d.getTime())) return '';
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+                try {
+                    return d.toLocaleDateString(t.locale || 'en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                } catch (e) {
+                    return isoDate.slice(0, 10);
+                }
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function normalizePost(raw) {
+                const url = normalizePath(raw.url || raw.slug);
+                const lang = detectLangFromUrl(url, raw.lang);
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+                const cat = inferCategory(url, lang, raw.category);
+                const authorName = typeof raw.author === 'string'
+                    ? (raw.author || 'Slabby Team')
+                    : (raw.author && raw.author.name ? raw.author.name : 'Slabby Team');
+                const authorAvatar = (raw.author && raw.author.avatar) ? raw.author.avatar : '/icon.png';
+
+                return {
+                    url,
+                    lang,
+                    title: cleanTitle(raw.title) || titleFromSlug(url),
+                    date: raw.date || '',
+                    readTime: raw.readTime || t.defaultReadTime,
+                    category: cat.label,
+                    categoryColor: raw.categoryColor || cat.color,
+                    excerpt: raw.excerpt || raw.description || '',
+                    coverImage: raw.coverImage || '/assets/blog/climbing-hold-types-cover.webp',
+                    hasCustomCover: Boolean(raw.coverImage),
+                    fallbackImage: raw.fallbackImage || '/assets/holds/hold_types.webp',
+                    author: { name: authorName, avatar: authorAvatar },
+                    needsEnrichment: !raw.coverImage || !raw.date || !(raw.excerpt || raw.description) || !cleanTitle(raw.title)
+                };
+            }
+
+            function mergePosts(baseMap, incomingList) {
+                incomingList.forEach((raw) => {
+                    const url = normalizePath(raw.url || raw.slug);
+                    if (!isArticlePath(url)) return;
+                    const normalized = normalizePost(raw);
+                    const existing = baseMap.get(url);
+                    if (!existing) {
+                        baseMap.set(url, normalized);
+                    } else {
+                        baseMap.set(url, {
+                            ...existing,
+                            title: (existing.title && existing.title !== titleFromSlug(url)) ? existing.title : normalized.title,
+                            date: existing.date || normalized.date,
+                            readTime: existing.readTime || normalized.readTime,
+                            category: existing.category || normalized.category,
+                            categoryColor: existing.categoryColor || normalized.categoryColor,
+                            excerpt: existing.excerpt || normalized.excerpt,
+                            coverImage: existing.hasCustomCover ? existing.coverImage : normalized.coverImage,
+                            hasCustomCover: existing.hasCustomCover || normalized.hasCustomCover,
+                            needsEnrichment: existing.needsEnrichment && normalized.needsEnrichment
+                        });
+                    }
+                });
+            }
+
+            function readJekyllPosts() {
+                const el = document.getElementById('slabby-jekyll-posts-data');
+                if (!el) return [];
+                try {
+                    const parsed = JSON.parse(el.textContent || '[]');
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            async function discoverFromSitemap(postsMap) {
+                try {
+                    const res = await fetch('/sitemap.xml', { cache: 'no-cache' });
+                    if (!res.ok) return false;
+                    const xmlText = await res.text();
+                    const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+                    const urlNodes = Array.from(doc.querySelectorAll('url'));
+                    let added = false;
+
+                    urlNodes.forEach((node) => {
+                        const loc = node.querySelector('loc')?.textContent?.trim();
+                        const lastmod = node.querySelector('lastmod')?.textContent?.trim() || '';
+                        if (!loc) return;
+                        const path = normalizePath(loc);
+                        if (!isArticlePath(path)) return;
+                        if (!postsMap.has(path)) {
+                            mergePosts(postsMap, [{ url: path, date: lastmod }]);
+                            added = true;
+                        } else if (lastmod && !postsMap.get(path).date) {
+                            postsMap.get(path).date = lastmod;
+                            added = true;
+                        }
+                    });
+                    return added;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            async function enrichPostMetadata(post) {
+                const cacheKey = 'slabby_post_meta_v1:' + post.url;
+                try {
+                    const cached = sessionStorage.getItem(cacheKey);
+                    if (cached) {
+                        const meta = JSON.parse(cached);
+                        Object.assign(post, meta, { needsEnrichment: false });
+                        return true;
+                    }
+                } catch (e) {}
+
+                try {
+                    const res = await fetch(post.url);
+                    if (!res.ok) return false;
+                    const html = await res.text();
+                    const doc = new DOMParser().parseFromString(html, 'text/html');
+                    const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute('content');
+                    const docTitle = doc.querySelector('title')?.textContent;
+                    const desc = doc.querySelector('meta[name="description"]')?.getAttribute('content')
+                        || doc.querySelector('meta[property="og:description"]')?.getAttribute('content');
+                    const ogImg = doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
+                    const pubTime = doc.querySelector('meta[property="article:published_time"]')?.getAttribute('content')
+                        || doc.querySelector('time[datetime]')?.getAttribute('datetime');
+                    const readMatch = html.match(/<span>\s*(\d+\s+min(?:\s+de\s+lectura|\s+read))\s*<\/span>/i);
+
+                    const updates = {};
+                    const resolvedTitle = cleanTitle(ogTitle || docTitle);
+                    if (resolvedTitle) updates.title = resolvedTitle;
+                    if (desc) updates.excerpt = desc.trim();
+                    if (ogImg) {
+                        try {
+                            const u = new URL(ogImg, window.location.origin);
+                            updates.coverImage = (u.hostname === 'slabby.co' || u.hostname === 'www.slabby.co') ? u.pathname : ogImg;
+                            updates.hasCustomCover = true;
+                        } catch (e) {
+                            updates.coverImage = ogImg;
+                            updates.hasCustomCover = true;
+                        }
+                    }
+                    if (pubTime) updates.date = pubTime;
+                    if (readMatch) updates.readTime = readMatch[1];
+
+                    Object.assign(post, updates, { needsEnrichment: false });
+                    try { sessionStorage.setItem(cacheKey, JSON.stringify(updates)); } catch (e) {}
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function getAvailableLanguages(postsMap) {
+                const langs = ['en', 'es'];
+                postsMap.forEach((post) => {
+                    if (post.lang && !langs.includes(post.lang)) langs.push(post.lang);
+                });
+                return window.SlabbyLangSwitcher
+                    ? window.SlabbyLangSwitcher.sortLangs(langs)
+                    : langs;
+            }
+
+            function getInitialLanguage(availableLangs) {
+                const params = new URLSearchParams(window.location.search);
+                const queryLang = (params.get('lang') || '').trim().toLowerCase();
+                if (queryLang && availableLangs.includes(queryLang)) return queryLang;
+
+                try {
+                    if (document.referrer) {
+                        const refUrl = new URL(document.referrer);
+                        const refLang = detectLangFromUrl(refUrl.pathname);
+                        if (refLang !== 'en' && availableLangs.includes(refLang)) return refLang;
+                    }
+                } catch (e) {}
+
+                try {
+                    const saved = (localStorage.getItem('slabby_blog_lang') || '').trim().toLowerCase();
+                    if (saved && availableLangs.includes(saved)) return saved;
+                } catch (e) {}
+
+                return 'en';
+            }
+
+            function translateBlogPageChrome(lang) {
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+                document.documentElement.lang = lang;
+                document.title = t.pageTitle;
+
+                const heroTitle = document.getElementById('blog-hero-title');
+                const heroSubtitle = document.getElementById('blog-hero-subtitle');
+                const feedTitle = document.getElementById('blog-feed-title');
+                const feedSubtitle = document.getElementById('blog-feed-subtitle');
+                const homeCrumbSpan = document.querySelector('.slabby-breadcrumb-list li:first-child a span');
+
+                if (heroTitle) heroTitle.textContent = t.heroTitle;
+                if (heroSubtitle) heroSubtitle.textContent = t.heroSubtitle;
+                if (feedTitle) feedTitle.textContent = t.feedTitle;
+                if (feedSubtitle) feedSubtitle.textContent = t.feedSubtitle;
+                if (homeCrumbSpan) homeCrumbSpan.textContent = t.homeCrumb;
+
+                const bottomCta = document.getElementById('blog-bottom-cta');
+                if (bottomCta) {
+                    const eyebrowEl = bottomCta.querySelector('span');
+                    const h3El = bottomCta.querySelector('h3');
+                    const pEl = bottomCta.querySelector('p');
+                    if (eyebrowEl) eyebrowEl.textContent = t.ctaEyebrow;
+                    if (h3El) h3El.textContent = t.ctaTitle;
+                    if (pEl) pEl.textContent = t.ctaDescription;
+                }
+            }
+
+            function renderFeaturedPost(post, lang) {
+                const container = document.getElementById('featured-post-container');
+                if (!container) return;
+                if (!post) {
+                    container.classList.add('hidden');
+                    container.innerHTML = '';
+                    return;
+                }
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+                const dateLabel = formatDateDisplay(post.date, lang);
+                container.classList.remove('hidden');
+                container.innerHTML = `
+                    <div class="slabby-static-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF5C4D]">
+                                    <i class="fa-solid fa-fire text-xs"></i>
+                                    ${escapeHtml(t.featuredBadge)}
+                                </span>
+                                <span class="text-xs font-medium text-gray-400">·</span>
+                                <span class="text-xs font-semibold text-[#3E5479] uppercase tracking-wider">${escapeHtml(post.category)}</span>
+                            </div>
+
+                            <h2 class="titles text-2xl sm:text-3xl font-extrabold text-[#111111] leading-snug">
+                                <a href="${escapeHtml(post.url)}" class="hover:text-[#4583E2] transition-colors">
+                                    ${escapeHtml(post.title)}
+                                </a>
+                            </h2>
+
+                            <p class="text-[#3E5479] text-sm sm:text-base leading-relaxed">
+                                ${escapeHtml(post.excerpt)}
+                            </p>
+
+                            <div class="flex items-center gap-3.5 pt-3">
+                                <div class="slabby-circular-btn slabby-circular-btn--static w-12 h-12 flex-shrink-0 p-0">
+                                    <img src="${escapeHtml(post.author.avatar)}" alt="${escapeHtml(post.author.name)}" class="w-full h-full object-cover rounded-full" />
+                                </div>
+                                <div>
+                                    <div class="font-bold text-[#111111] text-sm">${escapeHtml(post.author.name)}</div>
+                                    <div class="text-xs text-[#3E5479] flex items-center gap-1.5">
+                                        ${dateLabel ? `<time datetime="${escapeHtml(post.date)}">${escapeHtml(dateLabel)}</time><span>·</span>` : ''}
+                                        <span>${escapeHtml(post.readTime)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-3">
+                                <a href="${escapeHtml(post.url)}" class="slabby-tactile-btn slabby-btn-primary">
+                                    <span>${escapeHtml(t.readFull)}</span>
+                                    <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 order-first lg:order-last">
+                            <a href="${escapeHtml(post.url)}" class="block rounded-2xl overflow-hidden card-cover-container border border-gray-200/80 aspect-[16/10] group">
+                                <img
+                                    src="${escapeHtml(post.coverImage)}"
+                                    alt="${escapeHtml(post.title)}"
                                     class="w-full h-full object-cover card-cover-img"
-                                    onerror="this.onerror=null; this.src='${post.fallbackImage}'; this.className='w-full h-full object-contain p-6 card-cover-img bg-slate-900';"
+                                    onerror="this.onerror=null; this.src='${escapeHtml(post.fallbackImage)}'; this.className='w-full h-full object-contain p-8 card-cover-img bg-slate-900';"
                                 />
                             </a>
-
-                            <!-- Card Body -->
-                            <div class="p-6">
-                                <div class="flex items-center justify-between gap-2 mb-3">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-[#FF5C4D]">
-                                        ${post.category}
-                                    </span>
-                                    <span class="text-xs text-gray-400 font-medium">
-                                        ${post.readTime}
-                                    </span>
-                                </div>
-
-                                <h3 class="titles text-lg sm:text-xl font-bold text-gray-900 leading-snug mb-2.5">
-                                    <a href="${post.slug}" class="hover:text-[#4583E2] transition-colors">
-                                        ${post.title}
-                                    </a>
-                                </h3>
-
-                                <p class="text-sm text-gray-600 line-clamp-3 leading-relaxed mb-4">
-                                    ${post.excerpt}
-                                </p>
-                            </div>
                         </div>
-
-                        <!-- Card Footer (Author & Date) -->
-                        <div class="px-6 pb-6 pt-0 border-t border-gray-100 flex items-center justify-between mt-auto">
-                            <div class="flex items-center gap-3 pt-4">
-                                <img src="${post.author.avatar}" alt="${post.author.name}" class="w-10 h-10 rounded-full object-cover border-0 p-0 shadow-none" />
-                                <div>
-                                    <div class="text-xs font-bold text-gray-900">${post.author.name}</div>
-                                    <div class="text-xs text-gray-400">${post.timeAgo}</div>
-                                </div>
-                            </div>
-                            <a href="${post.slug}" class="pt-4 text-[#4583E2] hover:text-blue-700 font-bold text-xs inline-flex items-center gap-1" aria-label="Read ${post.title}">
-                                <span>Read</span>
-                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </a>
-                        </div>
-                    </article>
-                `).join('');
+                    </div>
+                `;
             }
-        });
+
+            function renderPostsGrid(posts, lang) {
+                const gridContainer = document.getElementById('blog-posts-grid');
+                const countIndicator = document.getElementById('posts-count-indicator');
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+
+                if (countIndicator) {
+                    countIndicator.textContent = posts.length === 1 ? t.showingOne : t.showingMany(posts.length);
+                }
+
+                if (!gridContainer) return;
+
+                if (!posts.length) {
+                    gridContainer.innerHTML = `
+                        <div class="col-span-full slabby-static-card p-10 text-center">
+                            <h4 class="titles text-xl font-extrabold text-[#111111] mb-2">${escapeHtml(t.emptyTitle)}</h4>
+                            <p class="text-sm text-[#3E5479]">${escapeHtml(t.emptyBody)}</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                gridContainer.innerHTML = posts.map((post) => {
+                    const dateLabel = formatDateDisplay(post.date, lang);
+                    return `
+                        <article class="slabby-tactile-card slabby-tactile-card--flush flex flex-col justify-between overflow-hidden" onclick="window.location.href='${escapeHtml(post.url)}'">
+                            <div class="slabby-tactile-card__inner">
+                                <a href="${escapeHtml(post.url)}" class="block card-cover-container aspect-[16/10] overflow-hidden">
+                                    <img
+                                        src="${escapeHtml(post.coverImage)}"
+                                        alt="${escapeHtml(post.title)}"
+                                        loading="lazy"
+                                        class="w-full h-full object-cover card-cover-img"
+                                        onerror="this.onerror=null; this.src='${escapeHtml(post.fallbackImage)}'; this.className='w-full h-full object-contain p-6 card-cover-img bg-slate-900';"
+                                    />
+                                </a>
+
+                                <div class="p-6">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span class="text-xs font-bold uppercase tracking-wider" style="color: ${escapeHtml(post.categoryColor)}">
+                                            ${escapeHtml(post.category)}
+                                        </span>
+                                        <span class="text-xs text-gray-400 font-medium">
+                                            ${escapeHtml(post.readTime)}
+                                        </span>
+                                    </div>
+
+                                    <h3 class="titles text-lg sm:text-xl font-bold text-gray-900 leading-snug mb-2.5">
+                                        <a href="${escapeHtml(post.url)}" class="hover:text-[#4583E2] transition-colors">
+                                            ${escapeHtml(post.title)}
+                                        </a>
+                                    </h3>
+
+                                    <p class="text-sm text-gray-600 line-clamp-3 leading-relaxed mb-4">
+                                        ${escapeHtml(post.excerpt)}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="px-6 pb-6 pt-0 border-t border-gray-100 flex items-center justify-between mt-auto">
+                                <div class="flex items-center gap-3 pt-4">
+                                    <img src="${escapeHtml(post.author.avatar)}" alt="${escapeHtml(post.author.name)}" class="w-10 h-10 rounded-full object-cover border-0 p-0 shadow-none" />
+                                    <div>
+                                        <div class="text-xs font-bold text-gray-900">${escapeHtml(post.author.name)}</div>
+                                        <div class="text-xs text-gray-400">${escapeHtml(dateLabel || post.readTime)}</div>
+                                    </div>
+                                </div>
+                                <a href="${escapeHtml(post.url)}" class="pt-4 text-[#4583E2] hover:text-blue-700 font-bold text-xs inline-flex items-center gap-1" aria-label="${escapeHtml(t.readAction)} ${escapeHtml(post.title)}">
+                                    <span>${escapeHtml(t.readAction)}</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </a>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            document.addEventListener('DOMContentLoaded', async () => {
+                const postsMap = new Map();
+                // 1. Load Jekyll build-time discovered pages (all articles across any folder/language)
+                mergePosts(postsMap, readJekyllPosts());
+                // 2. Merge seed/enrichment posts (ensures rich metadata & local preview parity)
+                mergePosts(postsMap, SEED_BLOG_POSTS);
+
+                let activeLang = getInitialLanguage(getAvailableLanguages(postsMap));
+
+                function renderAll(updateUrl) {
+                    const availableLangs = getAvailableLanguages(postsMap);
+                    if (!availableLangs.includes(activeLang)) activeLang = availableLangs[0] || 'en';
+
+                    translateBlogPageChrome(activeLang);
+
+                    const filtered = Array.from(postsMap.values())
+                        .filter((post) => post.lang === activeLang)
+                        .sort((a, b) => {
+                            const ta = a.date ? new Date(a.date).getTime() : 0;
+                            const tb = b.date ? new Date(b.date).getTime() : 0;
+                            return (tb || 0) - (ta || 0);
+                        });
+
+                    renderFeaturedPost(filtered[0] || null, activeLang);
+                    renderPostsGrid(filtered, activeLang);
+
+                    if (window.SlabbyLangSwitcher) {
+                        window.SlabbyLangSwitcher.renderBlogMode(availableLangs, activeLang, (nextLang) => {
+                            activeLang = nextLang;
+                            try { localStorage.setItem('slabby_blog_lang', activeLang); } catch (e) {}
+                            renderAll(true);
+                        });
+                    }
+
+                    if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
+                        const url = new URL(window.location.href);
+                        if (activeLang === 'en') {
+                            url.searchParams.delete('lang');
+                        } else {
+                            url.searchParams.set('lang', activeLang);
+                        }
+                        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+                    }
+                }
+
+                renderAll(false);
+
+                // 3. Background discovery via /sitemap.xml (catches any static HTML pages without Jekyll front matter)
+                const discoveredNew = await discoverFromSitemap(postsMap);
+                if (discoveredNew) renderAll(false);
+
+                // 4. Background metadata enrichment for newly auto-generated posts missing coverImage/date/excerpt in front matter
+                const toEnrich = Array.from(postsMap.values()).filter((p) => p.needsEnrichment);
+                if (toEnrich.length > 0) {
+                    await Promise.all(toEnrich.map((p) => enrichPostMetadata(p)));
+                    renderAll(false);
+                }
+            });
+        })();
     </script>
     <script src="/acciones.js"></script>
 </body>
