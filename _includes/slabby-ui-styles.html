@@ -898,6 +898,87 @@
         box-shadow: 0 3px 0 0 #2161C4;
     }
 
+    /* =========================================================================
+       8. TACTILE CATEGORY FILTER BAR (Blog & Editorial Index Filtering)
+       ========================================================================= */
+    .slabby-cat-filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+    .slabby-cat-filter-btn {
+        height: 44px;
+        padding: 0 15px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 700 !important;
+        margin-bottom: 5px;
+        gap: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .slabby-cat-filter-btn.slabby-btn-secondary {
+        box-shadow: 0 4px 0 0 var(--slabby-bevel-btn);
+        color: var(--slabby-text-title) !important;
+    }
+    .slabby-cat-filter-btn.slabby-btn-secondary:hover {
+        color: var(--slabby-primary-accent) !important;
+    }
+    .slabby-cat-filter-btn.slabby-btn-secondary:active {
+        transform: translateY(3px) scale(1);
+        box-shadow: 0 1px 0 0 var(--slabby-bevel-btn);
+    }
+    .slabby-cat-filter-btn.slabby-btn-primary {
+        box-shadow: 0 4px 0 0 #2161C4;
+        color: #FFFFFF !important;
+    }
+    .slabby-cat-filter-btn.slabby-btn-primary:active {
+        transform: translateY(3px) scale(1);
+        box-shadow: 0 1px 0 0 #2161C4;
+    }
+    .slabby-cat-filter-btn i {
+        font-size: 13.5px;
+        line-height: 1;
+    }
+    .slabby-cat-filter-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 6px;
+        border-radius: 7px;
+        font-size: 11.5px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: 0.01em;
+    }
+    .slabby-cat-filter-btn.slabby-btn-secondary .slabby-cat-filter-count {
+        background: #F1F5F9;
+        color: var(--slabby-text-secondary);
+    }
+    html.dark .slabby-cat-filter-btn.slabby-btn-secondary .slabby-cat-filter-count {
+        background: #273244;
+        color: #CBD5E1;
+    }
+    .slabby-cat-filter-btn.slabby-btn-primary .slabby-cat-filter-count {
+        background: rgba(255, 255, 255, 0.22);
+        color: #FFFFFF;
+    }
+    @media (max-width: 640px) {
+        .slabby-cat-filter-bar {
+            gap: 8px;
+        }
+        .slabby-cat-filter-btn {
+            height: 40px;
+            padding: 0 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            gap: 6px;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .slabby-tactile-btn,
         .slabby-tactile-card,
