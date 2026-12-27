@@ -822,6 +822,72 @@
         box-shadow: 0 0.5px 0 0 #2161C4;
     }
 
+    /* =========================================================================
+       7. TACTILE LANGUAGE SWITCHER (Header EN / ES / Future Languages)
+       ========================================================================= */
+    .slabby-lang-switcher {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+    .slabby-lang-switcher.hidden {
+        display: none !important;
+    }
+    .slabby-lang-btn {
+        height: 38px;
+        min-width: 40px;
+        padding: 0 11px;
+        border-radius: 12px;
+        font-size: 12.5px;
+        font-weight: 800 !important;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+        gap: 0;
+        text-decoration: none !important;
+    }
+    .slabby-lang-btn.slabby-btn-secondary {
+        box-shadow: 0 4px 0 0 var(--slabby-bevel-btn);
+        color: var(--slabby-text-title) !important;
+    }
+    .slabby-lang-btn.slabby-btn-secondary:hover {
+        color: var(--slabby-primary-accent) !important;
+    }
+    .slabby-lang-btn.slabby-btn-secondary:active {
+        transform: translateY(3px) scale(1);
+        box-shadow: 0 1px 0 0 var(--slabby-bevel-btn);
+    }
+    .slabby-lang-btn.slabby-btn-primary {
+        box-shadow: 0 4px 0 0 #2161C4;
+        color: #FFFFFF !important;
+    }
+    .slabby-lang-btn--active {
+        cursor: default !important;
+        pointer-events: none;
+    }
+    .slabby-lang-switcher--mobile {
+        gap: 4px;
+    }
+    .slabby-lang-switcher--mobile .slabby-lang-btn {
+        height: 34px;
+        min-width: 34px;
+        padding: 0 8px;
+        border-radius: 10px;
+        font-size: 11.5px;
+        margin-bottom: 3px;
+    }
+    .slabby-lang-switcher--mobile .slabby-lang-btn.slabby-btn-secondary {
+        box-shadow: 0 3px 0 0 var(--slabby-bevel-btn);
+    }
+    .slabby-lang-switcher--mobile .slabby-lang-btn.slabby-btn-secondary:active {
+        transform: translateY(2.5px) scale(1);
+        box-shadow: 0 0.5px 0 0 var(--slabby-bevel-btn);
+    }
+    .slabby-lang-switcher--mobile .slabby-lang-btn.slabby-btn-primary {
+        box-shadow: 0 3px 0 0 #2161C4;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .slabby-tactile-btn,
         .slabby-tactile-card,
