@@ -201,7 +201,7 @@ permalink: /blog/
                     </div>
 
                     <h2 class="titles text-2xl sm:text-3xl font-extrabold text-[#111111] leading-snug">
-                        <a href="/blog/climbing-hold-types-guide/" class="hover:text-[#4583E2] transition-colors">
+                        <a href="/guides/climbing-hold-types/" class="hover:text-[#4583E2] transition-colors">
                             Climbing Hold Types: The Ultimate Visual Guide to Every Rock Climbing Grip
                         </a>
                     </h2>
@@ -224,12 +224,12 @@ permalink: /blog/
                     </div>
 
                     <div class="pt-3">
-                        {% include tactile-button.html variant="primary" href="/blog/climbing-hold-types-guide/" label="Read Full Guide" icon_right="fa-solid fa-arrow-right text-sm" %}
+                        {% include tactile-button.html variant="primary" href="/guides/climbing-hold-types/" label="Read Full Guide" icon_right="fa-solid fa-arrow-right text-sm" %}
                     </div>
                 </div>
 
                 <div class="lg:col-span-5 order-first lg:order-last">
-                    <a href="/blog/climbing-hold-types-guide/" class="block rounded-2xl overflow-hidden card-cover-container border border-gray-200/80 aspect-[16/10] group">
+                    <a href="/guides/climbing-hold-types/" class="block rounded-2xl overflow-hidden card-cover-container border border-gray-200/80 aspect-[16/10] group">
                         <img 
                             src="/assets/blog/climbing-hold-types-cover.webp" 
                             alt="Climbing Hold Types Visual Guide Cover" 
@@ -280,81 +280,24 @@ permalink: /blog/
          5. MULTILINGUAL AUTO-DISCOVERY, FILTERING & I18N SCRIPT
          ======================================================== -->
     <script>
-        (function () {
-            const BLOG_I18N = {
-                en: {
-                    pageTitle: 'Slabby Blog — Climbing Guides, Hold Types & Beta Tips',
-                    homeCrumb: 'Home',
-                    blogCrumb: 'Blog',
-                    heroTitle: 'Climbing Guides, Beta & Terminology',
-                    heroSubtitle: 'Master rock climbing hold types, understand route setting beta effortlessly, and build confidence for your next gym session or crag trip.',
-                    featuredBadge: 'Featured',
-                    readFull: 'Read Full Article',
-                    feedTitle: 'All Articles & Beta Guides',
-                    feedSubtitle: 'Sorted by most recent upload',
-                    readAction: 'Read',
-                    showingOne: 'Showing 1 article',
-                    showingMany: (n) => `Showing ${n} articles`,
-                    emptyTitle: 'No articles in this language yet',
-                    emptyBody: 'New climbing guides and comparisons are published automatically every week.',
-                    ctaEyebrow: 'Practice On The Go',
-                    ctaTitle: 'Learn 100+ Climbing Terms with Slabby',
-                    ctaDescription: 'Test your knowledge before hitting the climbing gym. Study flashcards, hear native English pronunciations, and play interactive terminology quizzes.',
-                    defaultCategory: 'Climbing Guide',
-                    defaultReadTime: '5 min read',
-                    locale: 'en-US'
-                },
-                es: {
-                    pageTitle: 'Blog de Slabby — Guías de Escalada, Comparativas y Beta',
-                    homeCrumb: 'Inicio',
-                    blogCrumb: 'Blog',
-                    heroTitle: 'Guías de Escalada, Comparativas y Beta',
-                    heroSubtitle: 'Domina los tipos de presas, compara las mejores apps de rocódromo y gana confianza en cada sesión de escalada.',
-                    featuredBadge: 'Destacado',
-                    readFull: 'Leer artículo completo',
-                    feedTitle: 'Todos los Artículos y Guías',
-                    feedSubtitle: 'Ordenados del más reciente al más antiguo',
-                    readAction: 'Leer',
-                    showingOne: 'Mostrando 1 artículo',
-                    showingMany: (n) => `Mostrando ${n} artículos`,
-                    emptyTitle: 'Aún no hay artículos en este idioma',
-                    emptyBody: 'Publicamos nuevas guías, comparativas y consejos de escalada automáticamente cada semana.',
-                    ctaEyebrow: 'Practica donde quieras',
-                    ctaTitle: 'Aprende más de 100 términos de escalada con Slabby',
-                    ctaDescription: 'Pon a prueba tus conocimientos antes de ir al rocódromo. Estudia con tarjetas interactivas, escucha la pronunciación y juega quizzes.',
-                    defaultCategory: 'Guía de Escalada',
-                    defaultReadTime: '5 min de lectura',
-                    locale: 'es-ES'
-                }
-            };
-
-            // Seed / enrichment metadata for current posts & local preview fallback
-            const SEED_BLOG_POSTS = [
-                {
-                    url: '/compare/best-indoor-climbing-apps/',
-                    lang: 'en',
-                    title: 'Best Indoor Climbing Apps (2025 Review): Training & Terminology',
-                    date: '2026-12-26T12:00:00+00:00',
-                    readTime: '4 min read',
-                    category: 'Comparisons',
-                    categoryColor: '#4583E2',
-                    excerpt: 'Discover the best indoor climbing apps for bouldering, training, route tracking, and hold recognition. Compare Crimpd, Kaya, Slabby, and Toplogger.',
-                    coverImage: '/assets/blog/best-indoor-climbing-apps-cover.webp',
-                    fallbackImage: '/assets/holds/hold_types.webp',
-                    author: { name: 'Slabby Team', avatar: '/icon.png' }
-                },
-                {
-                    url: '/es/comparativas/mejores-apps-de-escalada/',
-                    lang: 'es',
-                    title: 'Mejores Apps de Escalada (2025): Guía Definitiva de Rocódromo',
-                    date: '2026-12-26T12:00:00+00:00',
-                    readTime: '4 min de lectura',
-                    category: 'Comparativas',
-                    categoryColor: '#4583E2',
-                    excerpt: 'Descubre las mejores apps de escalada para entrenar, registrar bloques y aprender vocabulario. Comparativa real con pros, contras y precios.',
-                    coverImage: '/assets/blog/best-indoor-climbing-apps-cover.webp',
-                    fallbackImage: '/assets/holds/hold_types.webp',
-                    author: { name: 'Slabby Team', avatar: '/icon.png' }
+        // Centralized Blog Posts Registry: Sorted automatically by recent upload date
+        const BLOG_POSTS = [
+            {
+                id: "climbing-hold-types-guide",
+                title: "Climbing Hold Types: The Ultimate Visual Guide to Every Rock Climbing Grip",
+                slug: "/guides/climbing-hold-types/",
+                date: "2026-10-31T12:00:00Z",
+                dateDisplay: "Oct 31, 2026",
+                timeAgo: "1 day ago",
+                readTime: "8 min read",
+                category: "Hold Types & Grips",
+                categoryColor: "#FF5C4D",
+                excerpt: "Master all 10 rock climbing hold types—from jugs and crimps to slopers, volumes, and gastons. Includes Slabby flashcards, real gym photos, and grip biomechanics.",
+                coverImage: "/assets/blog/climbing-hold-types-cover.webp",
+                fallbackImage: "/assets/holds/hold_types.webp",
+                author: {
+                    name: "Slabby Team",
+                    avatar: "/icon.png"
                 },
                 {
                     url: '/blog/climbing-hold-types-guide/',
