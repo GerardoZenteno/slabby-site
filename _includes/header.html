@@ -27,7 +27,7 @@
         </div>
 
         <!-- Desktop Nav Menu (Right side) -->
-        <div class="hidden md:flex items-center gap-8">
+        <div class="hidden md:flex items-center gap-6 lg:gap-8">
             {% if page.is_home %}
             <div class="home-only-nav flex items-center gap-8" data-home-only="true">
                 <button type="button" id="nav-btn-board" data-target="features" class="nav-btn nav-item text-sm font-medium text-gray-600 hover:text-black transition-colors cursor-pointer bg-transparent border-0 p-0 focus:outline-none">Board</button>
@@ -36,12 +36,18 @@
             </div>
             {% endif %}
 
+            <!-- Automatic Language Selector (Shown on Multilingual Blog Posts via hreflang & on Blog Index) -->
+            <div id="slabby-lang-switcher-desktop" class="slabby-lang-switcher hidden" role="group" aria-label="Language selector"></div>
+
             <!-- Download CTA (Reusable TactileButton Primary) -->
             {% include tactile-button.html variant="primary" size="compact" id="desktop-cta-btn" data_target="download" class="nav-btn" icon_left="fa-solid fa-download text-sm" label="Get Started" %}
         </div>
 
         <!-- Mobile Controls (Tablet / Mobile) -->
-        <div class="flex md:hidden items-center gap-2.5">
+        <div class="flex md:hidden items-center gap-2">
+            <!-- Mobile Automatic Language Selector -->
+            <div id="slabby-lang-switcher-mobile" class="slabby-lang-switcher slabby-lang-switcher--mobile hidden" role="group" aria-label="Language selector"></div>
+
             <!-- Mobile Download Button (Reusable TactileButton Primary) -->
             {% include tactile-button.html variant="primary" size="compact" id="mobile-header-cta-btn" class="mobile-store-redirect-btn" icon_left="fa-solid fa-download text-xs" label="Descarga" %}
             
@@ -132,5 +138,159 @@
             }, 90);
         });
     });
+
+    /* =========================================================================
+       AUTOMATIC MULTILINGUAL HEADER SWITCHER (hreflang Posts & Blog Index)
+       ========================================================================= */
+    var desktopSlot = document.getElementById('slabby-lang-switcher-desktop');
+    var mobileSlot = document.getElementById('slabby-lang-switcher-mobile');
+    var LANG_PRIORITY = ['en', 'es', 'fr', 'de', 'pt', 'it'];
+
+    function normalizeLang(code) {
+        if (!code) return '';
+        var clean = String(code).trim().toLowerCase().split(/[-_]/)[0];
+        return /^[a-z]{2}$/.test(clean) ? clean : '';
+    }
+
+    function detectLangFromUrl(pathname) {
+        var p = pathname || window.location.pathname || '/';
+        var m = p.match(/^\/([a-z]{2})(?:\/|$)/i);
+        if (m) return m[1].toLowerCase();
+        return 'en';
+    }
+
+    function sortLangs(codes) {
+        return Array.from(new Set(codes.filter(Boolean))).sort(function (a, b) {
+            var ia = LANG_PRIORITY.indexOf(a);
+            var ib = LANG_PRIORITY.indexOf(b);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            if (ia !== -1) return -1;
+            if (ib !== -1) return 1;
+            return a.localeCompare(b);
+        });
+    }
+
+    function toLocalHref(rawHref) {
+        try {
+            var u = new URL(rawHref, window.location.origin);
+            if (u.hostname === 'slabby.co' || u.hostname === 'www.slabby.co' || u.origin === window.location.origin) {
+                return u.pathname + u.search + u.hash;
+            }
+            return u.href;
+        } catch (err) {
+            return rawHref;
+        }
+    }
+
+    function applyHeaderCopy(lang) {
+        var isEs = lang === 'es';
+        var resBtnSpan = document.querySelector('#resources-menu-btn > span');
+        var mobResSpan = document.querySelector('#mobile-resources-toggle > span');
+        var deskCtaSpan = document.querySelector('#desktop-cta-btn > span');
+        var mobCtaSpan = document.querySelector('#mobile-header-cta-btn > span');
+        var popTitles = document.querySelectorAll('#resources-dropdown-menu .slabby-card-section__title, #mobile-resources-menu .slabby-card-section__title');
+
+        if (resBtnSpan) resBtnSpan.textContent = isEs ? 'Recursos' : 'Resources';
+        if (mobResSpan) mobResSpan.textContent = isEs ? 'Recursos' : 'Resources';
+        if (deskCtaSpan) deskCtaSpan.textContent = isEs ? 'Empezar' : 'Get Started';
+        if (mobCtaSpan) mobCtaSpan.textContent = isEs ? 'Descarga' : 'Download';
+        popTitles.forEach(function (el) { el.textContent = isEs ? 'Recursos' : 'Resources'; });
+    }
+
+    function renderIntoSlots(items) {
+        [desktopSlot, mobileSlot].forEach(function (slot) {
+            if (!slot) return;
+            slot.innerHTML = '';
+            if (!items || items.length < 2) {
+                slot.classList.add('hidden');
+                slot.style.display = 'none';
+                return;
+            }
+            items.forEach(function (item) {
+                var el;
+                if (item.active) {
+                    el = document.createElement('span');
+                    el.className = 'slabby-tactile-btn slabby-btn-primary slabby-lang-btn slabby-lang-btn--active';
+                    el.setAttribute('aria-current', 'true');
+                    el.setAttribute('aria-label', item.code.toUpperCase() + ' (active)');
+                } else if (item.href) {
+                    el = document.createElement('a');
+                    el.href = item.href;
+                    el.className = 'slabby-tactile-btn slabby-btn-secondary slabby-lang-btn';
+                    el.setAttribute('hreflang', item.code);
+                    el.setAttribute('aria-label', 'Switch language to ' + item.code.toUpperCase());
+                    el.addEventListener('click', function () {
+                        try { localStorage.setItem('slabby_blog_lang', item.code); } catch (e) {}
+                    });
+                } else {
+                    el = document.createElement('button');
+                    el.type = 'button';
+                    el.className = 'slabby-tactile-btn slabby-btn-secondary slabby-lang-btn';
+                    el.setAttribute('aria-label', 'Switch language to ' + item.code.toUpperCase());
+                    el.addEventListener('click', function () {
+                        if (typeof item.onClick === 'function') item.onClick(item.code);
+                    });
+                }
+                el.textContent = item.code.toUpperCase();
+                slot.appendChild(el);
+            });
+            slot.classList.remove('hidden');
+            slot.style.display = 'inline-flex';
+        });
+    }
+
+    window.SlabbyLangSwitcher = {
+        detectLangFromUrl: detectLangFromUrl,
+        sortLangs: sortLangs,
+        applyHeaderCopy: applyHeaderCopy,
+        renderBlogMode: function (languages, activeLang, onSelect) {
+            var sorted = sortLangs(languages);
+            var active = normalizeLang(activeLang) || 'en';
+            applyHeaderCopy(active);
+            var items = sorted.map(function (code) {
+                return {
+                    code: code,
+                    active: code === active,
+                    onClick: onSelect
+                };
+            });
+            renderIntoSlots(items);
+        }
+    };
+
+    // Auto-detect multilingual articles via <link rel="alternate" hreflang="...">
+    var pathClean = (window.location.pathname || '/').replace(/\/+$/, '');
+    var isBlogIndex = pathClean === '/blog' || pathClean === '/es/blog' || Boolean(document.querySelector('[data-slabby-blog-index="true"]'));
+
+    if (!isBlogIndex) {
+        var altLinks = document.querySelectorAll('link[rel="alternate"][hreflang]');
+        var langMap = {};
+        altLinks.forEach(function (link) {
+            var rawCode = (link.getAttribute('hreflang') || '').trim().toLowerCase();
+            if (!rawCode || rawCode === 'x-default') return;
+            var code = normalizeLang(rawCode);
+            var href = link.getAttribute('href');
+            if (code && href && !langMap[code]) {
+                langMap[code] = toLocalHref(href);
+            }
+        });
+
+        var detectedCodes = sortLangs(Object.keys(langMap));
+        if (detectedCodes.length >= 2) {
+            var currentLang = detectLangFromUrl(window.location.pathname);
+            if (detectedCodes.indexOf(currentLang) === -1) {
+                var htmlLang = normalizeLang(document.documentElement.lang);
+                currentLang = detectedCodes.indexOf(htmlLang) !== -1 ? htmlLang : detectedCodes[0];
+            }
+            applyHeaderCopy(currentLang);
+            renderIntoSlots(detectedCodes.map(function (code) {
+                return {
+                    code: code,
+                    active: code === currentLang,
+                    href: langMap[code]
+                };
+            }));
+        }
+    }
 })();
 </script>

@@ -1,0 +1,51 @@
+<!-- Automatic Jekyll Build-Time Blog & Content Pages Registry (Works for /blog/, /compare/, /es/comparativas/, /guides/, /tips/, etc.) -->
+<script id="slabby-jekyll-posts-data" type="application/json">
+[
+{% assign slabby_first = true %}
+{% for p in site.pages %}
+  {% assign purl = p.url | default: '' %}
+  {% assign is_html_page = false %}
+  {% if purl contains '.html' %}
+    {% assign is_html_page = true %}
+  {% endif %}
+  {% assign last_char = purl | slice: -1, 1 %}
+  {% if last_char == '/' %}
+    {% assign is_html_page = true %}
+  {% endif %}
+  {% if is_html_page and purl != '/' and purl != '/index.html' and purl != '/blog/' and purl != '/blog/index.html' and purl != '/es/blog/' and purl != '/es/blog/index.html' and purl != '/404.html' %}
+    {% unless purl contains '/terms/' or purl contains '/privacypolicy/' or purl contains '/delete-account/' or purl contains '/reviews/' or purl contains '/assets/' or purl contains '/404' or purl contains '/README' or purl contains '/readme' or p.exclude_from_blog == true or p.is_home == true %}
+      {% unless slabby_first %},{% endunless %}
+      {% assign slabby_first = false %}
+      {
+        "url": {{ purl | jsonify }},
+        "title": {{ p.title | default: '' | jsonify }},
+        "description": {{ p.description | default: '' | jsonify }},
+        "lang": {{ p.lang | default: '' | jsonify }},
+        "date": {{ p.date | default: p.published_time | default: '' | jsonify }},
+        "category": {{ p.category | default: '' | jsonify }},
+        "readTime": {{ p.read_time | default: '' | jsonify }},
+        "coverImage": {{ p.cover_image | default: p.image | default: p.og_image | default: '' | jsonify }},
+        "author": {{ p.author | default: 'Slabby Team' | jsonify }}
+      }
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+{% for p in site.posts %}
+  {% unless p.exclude_from_blog == true %}
+    {% unless slabby_first %},{% endunless %}
+    {% assign slabby_first = false %}
+    {
+      "url": {{ p.url | jsonify }},
+      "title": {{ p.title | default: '' | jsonify }},
+      "description": {{ p.description | default: p.excerpt | strip_html | truncate: 220 | jsonify }},
+      "lang": {{ p.lang | default: '' | jsonify }},
+      "date": {{ p.date | date_to_xmlschema | jsonify }},
+      "category": {{ p.category | default: '' | jsonify }},
+      "readTime": {{ p.read_time | default: '' | jsonify }},
+      "coverImage": {{ p.cover_image | default: p.image | default: p.og_image | default: '' | jsonify }},
+      "author": {{ p.author | default: 'Slabby Team' | jsonify }}
+    }
+  {% endunless %}
+{% endfor %}
+]
+</script>

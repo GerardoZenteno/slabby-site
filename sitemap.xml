@@ -5,7 +5,9 @@
     <loc>https://slabby.co/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/comparativas/mejores-apps-de-escalada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/compare/best-indoor-climbing-apps/"/>
   </url>
   <url>
     <loc>https://slabby.co/privacypolicy/</loc>
