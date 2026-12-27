@@ -1,16 +1,100 @@
 ---
 # Front matter for Jekyll / GitHub Pages Liquid processing
 is_home: true
+lang: en
+translation_group: home
+alt_en: /
+alt_es: /es/
 ---
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     {% include google-analytics.html %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="yOOQZjE8nDoLtipAbgrgL6-SUVaB5cKC2weXthgr2H4" />
-    <title>Slabby</title>
+    <title>Slabby — Learn Climbing Holds, Beta &amp; Gym Terminology</title>
+    <meta name="description" content="Master rock climbing hold types, grip biomechanics, and gym beta in 5 minutes a day. Interactive flashcards and mini-games for boulderers on iOS &amp; Android.">
+    <meta name="robots" content="index, follow">
+    <meta name="slabby-translation-group" content="home">
     <link rel="canonical" href="https://slabby.co/">
+    <link rel="alternate" hreflang="en" href="https://slabby.co/">
+    <link rel="alternate" hreflang="es" href="https://slabby.co/es/">
+    <link rel="alternate" hreflang="x-default" href="https://slabby.co/">
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Slabby">
+    <meta property="og:url" content="https://slabby.co/">
+    <meta property="og:title" content="Slabby — Learn Climbing Holds, Beta &amp; Gym Terminology">
+    <meta property="og:description" content="Master rock climbing hold types, grip biomechanics, and gym beta in 5 minutes a day. Interactive flashcards and mini-games for boulderers on iOS &amp; Android.">
+    <meta property="og:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Slabby — Learn Climbing Holds, Beta &amp; Gym Terminology">
+    <meta name="twitter:description" content="Master rock climbing hold types, grip biomechanics, and gym beta in 5 minutes a day. Interactive flashcards and mini-games for boulderers on iOS &amp; Android.">
+    <meta name="twitter:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "name": "Slabby — Climbing Terms & Gear",
+      "operatingSystem": "iOS, Android",
+      "applicationCategory": "EducationApplication",
+      "inLanguage": "en",
+      "url": "https://slabby.co/",
+      "image": "https://slabby.co/assets/blog/climbing-hold-types-cover.webp",
+      "description": "Educational mobile app with interactive flashcards and mini-games helping rock climbers and boulderers master climbing hold types, grip biomechanics, and gym beta in 5 minutes a day.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "downloadUrl": [
+        "https://apps.apple.com/us/app/slabby-climbing-terms-gear/id6818288177",
+        "https://play.google.com/store/apps/details?id=com.zega.sloper"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Slabby and who is it built for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Slabby is an educational mobile app (iOS & Android) built for beginner and intermediate indoor boulderers and rock climbers who want to master climbing hold types, grip biomechanics, and gym beta in 5 minutes a day using interactive flashcards and mini-games."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Slabby different from Kaya, Crimpd, or Mountain Project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kaya and Toplogger focus on logging gym sends, Crimpd focuses on physical hangboard timers, and Mountain Project is an outdoor crag guidebook. Slabby fills the missing knowledge gap: it is the Duolingo for rock climbing vocabulary, hold recognition, and beta fluency."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which climbing holds and techniques can I learn in Slabby?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You will drill all core indoor and outdoor holds—jugs, crimps, edges, slopers, pinches, pockets, volumes, gastons, underclings, and sidepulls—plus essential footwork and movement terms like flagging, heel hooks, toe hooks, drop knees, mantles, and dynos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Slabby free to download on iOS and Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can download Slabby free on the Apple App Store and Google Play and start learning climbing holds, listening to native pronunciations, and playing daily memory quizzes right away."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -497,7 +581,7 @@ is_home: true
             <div class="hidden lg:grid lg:grid-cols-[auto_1fr] gap-12 xl:gap-14 items-center scroll-reveal">
                 <div class="reveal-item delay-0 flex justify-center lg:justify-start">
                     <div class="phone-frame w-[320px]">
-                        <img src="./mockup_2.png" alt="Detected Items Screen" class="w-full h-auto object-cover">
+                        <img src="/mockup_2.png" alt="Slabby climbing terminology progress board and category mastery screen" class="w-full h-auto object-cover">
                     </div>
                 </div>
                 <div class="space-y-6">
@@ -530,7 +614,7 @@ is_home: true
                 </div>
                 <div class="reveal-item delay-200 relative w-full max-w-[280px] mx-auto">
                     <div class="phone-frame w-full">
-                        <img src="./mockup_2.png" alt="Detected Items Mobile" class="w-full h-auto object-cover">
+                        <img src="/mockup_2.png" alt="Slabby climbing progress board on mobile" class="w-full h-auto object-cover">
                     </div>
                 </div>
             </div>
@@ -558,7 +642,7 @@ is_home: true
                     </div>
                     <div class="reveal-item delay-300 flex justify-center lg:justify-end">
                         <div class="phone-frame w-[320px]">
-                            <img src="./mockup_3.png" alt="Chests & Daily Rewards Screen" class="w-full h-auto object-cover">
+                            <img src="/mockup_3.png" alt="Slabby interactive climbing hold flashcards and level-based route screen" class="w-full h-auto object-cover">
                         </div>
                     </div>
                 </div>
@@ -578,7 +662,7 @@ is_home: true
                     </div>
                     <div class="reveal-item delay-200 relative w-full max-w-[280px] mx-auto">
                         <div class="phone-frame w-full">
-                            <img src="./mockup_3.png" alt="Chests & Daily Rewards Mobile" class="w-full h-auto object-cover">
+                            <img src="/mockup_3.png" alt="Slabby climbing flashcards route on mobile" class="w-full h-auto object-cover">
                         </div>
                     </div>
                 </div>
@@ -593,7 +677,7 @@ is_home: true
             <div class="hidden lg:grid lg:grid-cols-[auto_1fr] gap-12 xl:gap-14 items-center scroll-reveal">
                 <div class="reveal-item delay-0 flex justify-center lg:justify-start">
                     <div class="phone-frame w-[320px]">
-                        <img src="./mockup_4.png" alt="Boost & Leaderboard Screen" class="w-full h-auto object-cover">
+                        <img src="/mockup_4.png" alt="Slabby climbing memory games, rapid-fire quizzes, and leaderboard screen" class="w-full h-auto object-cover">
                     </div>
                 </div>
                 <div class="space-y-6">
@@ -626,9 +710,127 @@ is_home: true
                 </div>
                 <div class="reveal-item delay-200 relative w-full max-w-[280px] mx-auto">
                     <div class="phone-frame w-full">
-                        <img src="./mockup_4.png" alt="Boost Mobile" class="w-full h-auto object-cover">
+                        <img src="/mockup_4.png" alt="Slabby climbing quizzes and mini-games on mobile" class="w-full h-auto object-cover">
                     </div>
                 </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- SEO SUMMARY, COMPARISON, GUIDES & FAQ      -->
+        <!-- ========================================== -->
+        <section id="about-slabby-seo" class="py-20 px-6 bg-white border-t border-gray-200 scroll-reveal">
+            <div class="max-w-[1050px] mx-auto space-y-16">
+
+                <!-- 1. Semantic Summary (TL;DR of the App) -->
+                <div class="max-w-3xl mx-auto text-center space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#4583E2]">BUILT FOR INDOOR BOULDERERS &amp; CLIMBERS</span>
+                    <h2 class="titles text-3xl sm:text-4xl text-[#111111]">
+                        The Fastest Way to Learn Rock Climbing Holds &amp; Gym Beta
+                    </h2>
+                    <p class="text-[#3E5479] text-sm sm:text-base leading-relaxed">
+                        Walking into a bouldering gym shouldn't feel like decoding a secret language. <strong>Slabby</strong> is a dedicated <strong>climbing terminology app</strong> designed for beginner and intermediate climbers (V0–V6 / 4a–7a) who want to recognize every hold on sight—from <strong>jugs, crimps, and slopers</strong> to <strong>pinches, pockets, gastons, and underclings</strong>—and understand the grip biomechanics behind each move.
+                    </p>
+                    <p class="text-[#3E5479] text-sm sm:text-base leading-relaxed">
+                        With 5-minute <strong>spaced-repetition climbing flashcards</strong>, native audio pronunciation, and rapid-fire memory games, Slabby helps you read boulder problems from the mat, protect your fingers, and talk beta confidently with climbing partners and route setters.
+                    </p>
+                </div>
+
+                <!-- 2. Quick Comparison Table (Slabby vs. Other Climbing Apps) -->
+                <div class="space-y-5">
+                    <div class="text-center max-w-2xl mx-auto">
+                        <h3 class="titles text-2xl sm:text-3xl text-[#111111]">How Slabby Compares to Other Climbing Apps</h3>
+                        <p class="text-[#3E5479] text-sm sm:text-base mt-2">
+                            Slabby doesn't replace your gym logbook or hangboard timer—it teaches the visual hold knowledge and climbing vocabulary that makes every session better.
+                        </p>
+                    </div>
+                    <div class="slabby-static-card overflow-x-auto p-2 sm:p-4">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-200 text-[#111111] titles">
+                                    <th class="py-3 px-4">App Category</th>
+                                    <th class="py-3 px-4">Primary Focus</th>
+                                    <th class="py-3 px-4">Best For</th>
+                                    <th class="py-3 px-4">Interactive Hold &amp; Term Drills</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 text-[#3E5479]">
+                                <tr class="bg-[#EEF4FD]/60">
+                                    <td class="py-3.5 px-4 font-bold text-[#111111]">Slabby (iOS &amp; Android)</td>
+                                    <td class="py-3.5 px-4">Climbing holds, beta vocabulary &amp; grip mechanics</td>
+                                    <td class="py-3.5 px-4">Beginner &amp; intermediate gym boulderers</td>
+                                    <td class="py-3.5 px-4 font-bold text-[#059669]">Yes — Flashcards, Audio &amp; Quizzes</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-4 font-semibold text-[#111111]">Gym Logbooks (Kaya, Toplogger)</td>
+                                    <td class="py-3.5 px-4">Logging sends, scorecards &amp; gym beta videos</td>
+                                    <td class="py-3.5 px-4">Tracking indoor circuits &amp; community</td>
+                                    <td class="py-3.5 px-4">No</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-4 font-semibold text-[#111111]">Training Timers (Crimpd)</td>
+                                    <td class="py-3.5 px-4">Hangboard &amp; physical strength protocols</td>
+                                    <td class="py-3.5 px-4">Intermediate to advanced finger training</td>
+                                    <td class="py-3.5 px-4">No</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-4 font-semibold text-[#111111]">Outdoor Guidebooks (Mountain Project)</td>
+                                    <td class="py-3.5 px-4">Crag maps, outdoor route topos &amp; grades</td>
+                                    <td class="py-3.5 px-4">Outdoor sport &amp; trad trip planning</td>
+                                    <td class="py-3.5 px-4">No</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. Featured Free Climbing Guides (Internal Link Equity Hub) -->
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-[#4583E2]">FREE CLIMBING RESOURCES</span>
+                            <h3 class="titles text-2xl sm:text-3xl text-[#111111] mt-1">Start Learning on the Web</h3>
+                        </div>
+                        <a href="/blog/" class="text-sm font-bold text-[#4583E2] hover:underline inline-flex items-center gap-1.5">
+                            Explore all guides <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <a href="/guides/climbing-hold-types/" class="slabby-static-card p-6 hover:border-[#4583E2] transition-colors flex flex-col justify-between gap-4 group">
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#4583E2]">Visual Grip Guide</span>
+                                <h4 class="titles text-xl text-[#111111] group-hover:text-[#4583E2] transition-colors">10 Climbing Hold Types Explained</h4>
+                                <p class="text-sm text-[#3E5479] leading-relaxed">Master jugs, crimps, slopers, pinches, pockets, volumes, gastons, underclings, and sidepulls with interactive Slabby flashcards.</p>
+                            </div>
+                            <span class="text-sm font-bold text-[#4583E2] inline-flex items-center gap-1.5">Read the guide <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                        </a>
+                        <a href="/compare/best-indoor-climbing-apps/" class="slabby-static-card p-6 hover:border-[#4583E2] transition-colors flex flex-col justify-between gap-4 group">
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#4583E2]">App Comparison</span>
+                                <h4 class="titles text-xl text-[#111111] group-hover:text-[#4583E2] transition-colors">Best Indoor Climbing Apps for Boulderers</h4>
+                                <p class="text-sm text-[#3E5479] leading-relaxed">Honest side-by-side comparison of Slabby, Crimpd, Kaya, Toplogger, and Vertical-Life so you pick the right app for your gym goals.</p>
+                            </div>
+                            <span class="text-sm font-bold text-[#4583E2] inline-flex items-center gap-1.5">See the comparison <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. Frequently Asked Questions -->
+                <div class="space-y-6">
+                    <div class="text-center max-w-2xl mx-auto">
+                        <h3 class="titles text-2xl sm:text-3xl text-[#111111]">Frequently Asked Questions</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="slabby-static-card p-6 space-y-2"><h4 class="titles text-base sm:text-lg text-[#111111]">What is Slabby and who is it built for?</h4><p class="text-sm text-[#3E5479] leading-relaxed">Slabby is an educational mobile app (iOS & Android) built for beginner and intermediate indoor boulderers and rock climbers who want to master climbing hold types, grip biomechanics, and gym beta in 5 minutes a day using interactive flashcards and mini-games.</p></div><div class="slabby-static-card p-6 space-y-2"><h4 class="titles text-base sm:text-lg text-[#111111]">How is Slabby different from Kaya, Crimpd, or Mountain Project?</h4><p class="text-sm text-[#3E5479] leading-relaxed">Kaya and Toplogger focus on logging gym sends, Crimpd focuses on physical hangboard timers, and Mountain Project is an outdoor crag guidebook. Slabby fills the missing knowledge gap: it is the Duolingo for rock climbing vocabulary, hold recognition, and beta fluency.</p></div><div class="slabby-static-card p-6 space-y-2"><h4 class="titles text-base sm:text-lg text-[#111111]">Which climbing holds and techniques can I learn in Slabby?</h4><p class="text-sm text-[#3E5479] leading-relaxed">You will drill all core indoor and outdoor holds—jugs, crimps, edges, slopers, pinches, pockets, volumes, gastons, underclings, and sidepulls—plus essential footwork and movement terms like flagging, heel hooks, toe hooks, drop knees, mantles, and dynos.</p></div><div class="slabby-static-card p-6 space-y-2"><h4 class="titles text-base sm:text-lg text-[#111111]">Is Slabby free to download on iOS and Android?</h4><p class="text-sm text-[#3E5479] leading-relaxed">Yes. You can download Slabby free on the Apple App Store and Google Play and start learning climbing holds, listening to native pronunciations, and playing daily memory quizzes right away.</p></div>
+                    </div>
+                </div>
+
+                <!-- 5. Final App Download CTA -->
+                <div>
+                    {% include app-download-cta.html eyebrow="Start in 5 Minutes a Day" title="Ready to Speak Fluent Climbing?" description="Download Slabby free on iOS and Android to drill 100+ climbing holds, grip mechanics, and gym terminology before your next session." %}
+                </div>
+
             </div>
         </section>
 
@@ -870,6 +1072,6 @@ is_home: true
     </script>
 
     <!-- External JavaScript: Micro-Interactions, Smooth Scroll & Scroll Reveal -->
-    <script src="./acciones.js"></script>
+    <script src="/acciones.js"></script>
 </body>
 </html>

@@ -1,0 +1,1079 @@
+---
+# Front matter for Jekyll / GitHub Pages Liquid processing
+is_home: true
+exclude_from_blog: true
+lang: es
+translation_group: home
+alt_en: /
+alt_es: /es/
+permalink: /es/
+---
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    {% include google-analytics.html %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="yOOQZjE8nDoLtipAbgrgL6-SUVaB5cKC2weXthgr2H4" />
+    <title>Slabby — Aprende Presas de Escalada, Beta y Vocabulario</title>
+    <meta name="description" content="Domina los tipos de presas de escalada, la biomecánica de agarre y la beta de rocódromo en 5 min/día. Flashcards interactivas y mini-juegos en iOS y Android.">
+    <meta name="robots" content="index, follow">
+    <meta name="slabby-translation-group" content="home">
+    <link rel="canonical" href="https://slabby.co/es/">
+    <link rel="alternate" hreflang="en" href="https://slabby.co/">
+    <link rel="alternate" hreflang="es" href="https://slabby.co/es/">
+    <link rel="alternate" hreflang="x-default" href="https://slabby.co/">
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Slabby">
+    <meta property="og:url" content="https://slabby.co/es/">
+    <meta property="og:title" content="Slabby — Aprende Presas de Escalada, Beta y Vocabulario">
+    <meta property="og:description" content="Domina los tipos de presas de escalada, la biomecánica de agarre y la beta de rocódromo en 5 min/día. Flashcards interactivas y mini-juegos en iOS y Android.">
+    <meta property="og:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Slabby — Aprende Presas de Escalada, Beta y Vocabulario">
+    <meta name="twitter:description" content="Domina los tipos de presas de escalada, la biomecánica de agarre y la beta de rocódromo en 5 min/día. Flashcards interactivas y mini-juegos en iOS y Android.">
+    <meta name="twitter:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "name": "Slabby — Climbing Terms & Gear",
+      "operatingSystem": "iOS, Android",
+      "applicationCategory": "EducationApplication",
+      "inLanguage": "es",
+      "url": "https://slabby.co/es/",
+      "image": "https://slabby.co/assets/blog/climbing-hold-types-cover.webp",
+      "description": "App móvil educativa con flashcards interactivas y mini-juegos para que escaladores y boulderers dominen los tipos de presas, la biomecánica de agarre y la beta de rocódromo en 5 minutos al día.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "downloadUrl": [
+        "https://apps.apple.com/us/app/slabby-climbing-terms-gear/id6818288177",
+        "https://play.google.com/store/apps/details?id=com.zega.sloper"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es Slabby y para quién está pensada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Slabby es una app móvil educativa (iOS y Android) diseñada para escaladores y boulderers principiantes e intermedios de rocódromo que quieren dominar los tipos de presas, la biomecánica de agarre y la beta en 5 minutos al día con flashcards interactivas y mini-juegos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En qué se diferencia Slabby de Kaya, Crimpd o Mountain Project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kaya y Toplogger sirven para registrar bloques encadenados, Crimpd se centra en temporizadores de tabla multipresa y Mountain Project es una guía de sectores en roca exterior. Slabby cubre lo que ninguna otra app enseña: es el Duolingo del vocabulario de escalada, tipos de presas y lectura de beta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué tipos de presas y movimientos de escalada puedo aprender en Slabby?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Practicarás todas las presas esenciales de rocódromo y roca—cazos (jugs), regletas (crimps), cantos, romos (slopers), pinzas, agujeros/bidedos, volúmenes, gastons, presas invertidas y laterales—además de técnicas de pies y movimiento como taloneos, punteos, banderas (flagging) y lanzamientos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Slabby es gratis en iOS y Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Puedes descargar Slabby gratis en Apple App Store y Google Play para empezar a estudiar flashcards visuales de presas, escuchar pronunciaciones nativas y jugar quizzes diarios desde el primer día."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <!-- Tailwind CSS v3 CDN with Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-deep": "#F6F6F6",
+                        "surface-container": "#FFFFFF",
+                        "surface-container-low": "#FFFFFF",
+                        "surface-container-lowest": "#FFFFFF",
+                        "surface-container-high": "#FFFFFF",
+                        "surface-container-highest": "#E5E7EB",
+                        "surface-elevated": "#FFFFFF",
+                        "primary": "#4583E2",
+                        "primary-blue": "#4583E2",
+                        "accent-gold": "#B45309",
+                        "tertiary": "#059669",
+                        "navy-border": "#E5E7EB",
+                        "on-surface": "#111827",
+                        "on-surface-variant": "#4B5563",
+                        "outline": "#9CA3AF",
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'Roboto', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                        cherrybomb: ['"Cherry Bomb One"', 'cursive', 'sans-serif'],
+                        fredoka: ['"Cherry Bomb One"', 'cursive', 'sans-serif'],
+                        schibsted: ['"Schibsted Grotesk"', 'sans-serif'],
+                        lexend: ['Lexend', 'Ledenx', 'sans-serif'],
+                        ledenx: ['Lexend', 'Ledenx', 'sans-serif'],
+                    }
+                },
+            },
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@700&family=Lexend:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@800&family=Roboto:wght@400;500;700&family=Schibsted+Grotesk:wght@800&family=Grandstander:wght@900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 Free -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    {% include flashcard-styles.html %}
+    {% include slabby-ui-styles.html %}
+    <style>
+        @font-face {
+            font-family: 'Ledenx';
+            src: local('Lexend Bold'), local('Lexend-Bold'), local('Lexend'), url('https://fonts.gstatic.com/s/lexend/v22/wlptgwvFAVdoq2_F94zlCpf5tSkLhA.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .primary {
+            color: #4583E2 !important;
+        }
+        a.primary[href="#download"], button.primary {
+            background-color: #4583E2 !important;
+            color: #FFFFFF !important;
+        }
+        .glass-panel {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .titles, .font-lexend, .font-ledenx {
+            font-family: 'Lexend', 'Ledenx', sans-serif !important;
+            font-weight: 700 !important;
+        }
+        .font-schibsted, .header-cta-btn {
+            font-family: 'Schibsted Grotesk', sans-serif !important;
+            font-weight: 800 !important;
+        }
+        .font-cherry-bomb, .font-fredoka {
+            font-family: 'Cherry Bomb One', cursive, sans-serif !important;
+        }
+        .gradient-text {
+            color: #000000;
+        }
+        .glow-button {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+        .phone-frame {
+            border: 8px solid #272927;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+
+        /* Scroll & Entrance Cascade Animation (Fade + Bottom-to-Top Displacement) */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-item.is-visible,
+        .is-visible .reveal-item,
+        .is-visible.reveal-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cascading Delay Utility Classes */
+        .delay-0 { transition-delay: 0ms; }
+        .delay-100 { transition-delay: 140ms; }
+        .delay-200 { transition-delay: 280ms; }
+        .delay-300 { transition-delay: 420ms; }
+        .delay-400 { transition-delay: 560ms; }
+        .delay-500 { transition-delay: 700ms; }
+        .delay-600 { transition-delay: 840ms; }
+
+        /* Interactive Navigation Buttons Hover Rule */
+        .nav-btn,
+        .nav-item {
+            cursor: pointer;
+        }
+
+        /* Store Badges Bounce & Zoom Reaction (Home Get Started Click - Subtle & Discreet Gray) */
+        @keyframes storeBadgeBounceZoom {
+            0% {
+                transform: scale(1) translateY(0);
+            }
+            20% {
+                transform: scale(1.06) translateY(-4px);
+                filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.16));
+            }
+            45% {
+                transform: scale(0.98) translateY(1px);
+            }
+            70% {
+                transform: scale(1.025) translateY(-2px);
+                filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.10));
+            }
+            85% {
+                transform: scale(0.995) translateY(0);
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                filter: none;
+            }
+        }
+        .store-badge-bounce {
+            animation: storeBadgeBounceZoom 0.85s cubic-bezier(0.28, 0.84, 0.42, 1) !important;
+            will-change: transform;
+        }
+
+        /* Review Cards - Layout companion for StaticCard (border/radius/bevel controlled by slabby-static-card) */
+        .slabby-review-card {
+            padding: 1.75rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+            height: 100%;
+        }
+        @media (min-width: 1024px) {
+            .slabby-review-card {
+                padding: 2rem 2.25rem;
+                gap: 1.35rem;
+            }
+        }
+
+        /* Reviews Coverflow Carousel (Fanned 5-card layout) */
+        .reviews-coverflow-stage {
+            position: relative;
+            width: 100%;
+            min-height: 340px;
+            overflow: visible;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+        .reviews-coverflow-stage.is-dragging {
+            cursor: grabbing;
+        }
+        .reviews-coverflow-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .reviews-coverflow-slide {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            width: calc(100vw - 56px);
+            max-width: 330px;
+            min-height: 268px;
+            transform-origin: center center;
+            transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+        }
+        @media (min-width: 640px) {
+            .reviews-coverflow-slide {
+                width: 390px;
+                max-width: 390px;
+                min-height: 265px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .reviews-coverflow-slide {
+                width: 470px;
+                max-width: 470px;
+                min-height: 270px;
+            }
+        }
+        .reviews-coverflow-slide[data-pos="-1"],
+        .reviews-coverflow-slide[data-pos="1"],
+        .reviews-coverflow-slide[data-pos="-2"],
+        .reviews-coverflow-slide[data-pos="2"] {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-[#F6F6F6] text-[#111827] font-body selection:bg-black selection:text-white antialiased">
+
+    <!-- Top Navigation Bar -->
+    {% include header.html %}
+
+    <!-- Main Content Shell -->
+    <main class="relative overflow-hidden">
+        <!-- Anchor for Download navigation -->
+        <div id="download" class="scroll-mt-24"></div>
+
+        <!-- ========================================== -->
+        <!-- HERO SECTION (CENTERED ALL VIEWPORTS)      -->
+        <!-- ========================================== -->
+        <section class="relative pt-10 sm:pt-12 lg:pt-14 pb-10 sm:pb-14 lg:pb-16 flex flex-col items-center text-center min-h-[calc(100vh-4rem)] justify-center">
+            <div class="absolute top-6 left-1/2 -translate-x-1/2 w-[520px] max-w-[90vw] aspect-square bg-black/[0.03] rounded-full blur-[90px] -z-10 pointer-events-none"></div>
+
+            <!-- Centered Hero Text & Store Badges -->
+            <div class="max-w-3xl mx-auto px-6 flex flex-col items-center">
+                <!-- Clickable Reviews Community Badge (Rectangular White TactileButton Secondary style) -->
+                <button type="button" data-target="reviews-section" onclick="document.getElementById('reviews-section')?.scrollIntoView({behavior:'smooth'});" class="reveal-item hero-reveal delay-0 nav-btn slabby-tactile-btn slabby-btn-secondary slabby-btn-secondary--rect mb-6 max-w-full">
+                    <!-- 5 Stars -->
+                    <div class="flex items-center gap-0.5 sm:gap-1 text-[#F59E0B] flex-shrink-0 text-xs sm:text-sm">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+
+                    <!-- Community Rating Text -->
+                    <div class="ml-1 sm:ml-2 text-xs sm:text-sm leading-tight whitespace-nowrap">
+                        <span class="font-bold text-[#111111] titles">200+</span>
+                        <span class="text-[#3E5479] font-medium ml-0.5">escaladores y entrenadores</span>
+                    </div>
+                </button>
+
+                <!-- Main H1 Title -->
+                <h1 class="reveal-item hero-reveal delay-100 titles text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-black leading-[1.12] mb-4">
+                    Habla escalada con fluidez
+                </h1>
+
+                <!-- Subtitle Paragraph -->
+                <p class="reveal-item hero-reveal delay-200 text-gray-600 text-[12px] sm:text-[14px] lg:text-[16px] leading-relaxed max-w-2xl mx-auto mb-7">
+                    Domina el vocabulario de escalada, entiende la beta del rocódromo al instante y gana confianza real cada vez que te subes al muro.
+                </p>
+
+                <!-- Store Download Buttons (Centered, Dark-Mode Black TactileButton Include) -->
+                <div class="reveal-item hero-reveal delay-300 mb-6 sm:mb-8">
+                    {% include store-badge-buttons.html %}
+                </div>
+            </div>
+
+            <!-- Hold Flashcards Loop Carousel (Bottom of Hero) -->
+            <div class="reveal-item hero-reveal delay-400 w-full max-w-[1440px] mx-auto px-0 sm:px-4">
+                {% include flashcard-carousel.html %}
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- REVIEWS SECTION: Personas reales, escaladores reales. -->
+        <!-- ========================================== -->
+        <section id="reviews-section" class="scroll-mt-16 py-16 sm:py-20 bg-white border-y border-gray-200 scroll-reveal overflow-x-clip">
+            <div class="max-w-[1100px] mx-auto px-6">
+                <!-- Section Header -->
+                <div class="text-center max-w-2xl mx-auto">
+                    <h2 class="reveal-item delay-0 titles text-3xl sm:text-4xl text-black">
+                        Domina la escalada con total confianza
+                    </h2>
+                    <p class="reveal-item delay-100 text-gray-600 text-[12px] sm:text-[14px] lg:text-[16px] leading-relaxed max-w-xl mx-auto mt-4 sm:mt-5">
+                        Personas reales, escaladores reales.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 6 Reviews Fanned Coverflow Carousel -->
+            <div id="reviews-coverflow" class="reveal-item delay-200 reviews-coverflow-stage mt-12 sm:mt-14" aria-label="Carrusel de reseñas de escaladores">
+                <div class="reviews-coverflow-track">
+                    <!-- Review 1 -->
+                    <div class="reviews-coverflow-slide" data-review-index="0">
+                        <div class="slabby-static-card slabby-review-card">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-1.5 text-[#F59E0B]">
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                            </div>
+                            <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                                Aprender los tipos de presas de escalada parecía descifrar otro idioma. Las flashcards visuales y el audio de Slabby hicieron que regletas, gastons e invertidas me salieran naturales antes de mi primer viaje a roca.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3.5 pt-2">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden shadow-xs" style="background-color: #4583E2;">
+                                <img src="/icon_foreground.png" alt="Marcus Vance" class="w-full h-full object-contain scale-125 transform" onerror="this.onerror=null; this.src='/icon.png';" />
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 text-sm sm:text-base titles">Marcus Vance</div>
+                                <div class="text-xs sm:text-sm font-semibold primary" style="color: #4583E2 !important;">App Store</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="reviews-coverflow-slide" data-review-index="1">
+                        <div class="slabby-static-card slabby-review-card">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-1.5 text-[#F59E0B]">
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                            </div>
+                            <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                                Los mini-juegos de The Gym y la ruta con repetición espaciada son geniales. Practicar terminología y presas en el transporte diario convirtió leer la beta del rocódromo en algo súper divertido.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3.5 pt-2">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden shadow-xs" style="background-color: #39B27D;">
+                                <img src="/icon_foreground.png" alt="Elena Rostova" class="w-full h-full object-contain scale-125 transform" onerror="this.onerror=null; this.src='/icon.png';" />
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 text-sm sm:text-base titles">Elena Rostova</div>
+                                <div class="text-xs sm:text-sm font-semibold primary" style="color: #4583E2 !important;">Play Store</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="reviews-coverflow-slide" data-review-index="2">
+                        <div class="slabby-static-card slabby-review-card">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-1.5 text-[#F59E0B]">
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                            </div>
+                            <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                                Slabby me dio seguridad para hablar con los equipadores y compañeros del rocódromo sin sentirme perdido. Los quizzes diarios cortos mantienen mi racha viva todos los días.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3.5 pt-2">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden shadow-xs" style="background-color: #FD8F54;">
+                                <img src="/icon_foreground.png" alt="Jordan Lee" class="w-full h-full object-contain scale-125 transform" onerror="this.onerror=null; this.src='/icon.png';" />
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 text-sm sm:text-base titles">Jordan Lee</div>
+                                <div class="text-xs sm:text-sm font-semibold primary" style="color: #4583E2 !important;">App Store</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 4 -->
+                    <div class="reviews-coverflow-slide" data-review-index="3">
+                        <div class="slabby-static-card slabby-review-card">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-1.5 text-[#F59E0B]">
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                            </div>
+                            <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                                ¡Por fin una app hecha específicamente para escaladores que quieren dominar bien la terminología! El detalle de cada presa y los ejemplos reales me ayudaron a leer bloques y encadenar mi primer V4.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3.5 pt-2">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden shadow-xs" style="background-color: #FE7DB3;">
+                                <img src="/icon_foreground.png" alt="Sophia Martinez" class="w-full h-full object-contain scale-125 transform" onerror="this.onerror=null; this.src='/icon.png';" />
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 text-sm sm:text-base titles">Sophia Martinez</div>
+                                <div class="text-xs sm:text-sm font-semibold primary" style="color: #4583E2 !important;">Play Store</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 5 -->
+                    <div class="reviews-coverflow-slide" data-review-index="4">
+                        <div class="slabby-static-card slabby-review-card">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-1.5 text-[#F59E0B]">
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                            </div>
+                            <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                                La claridad visual y el diseño son de primer nivel. Escuchar la pronunciación nativa de cada término técnico resolvió un montón de dudas con mi grupo en el rocódromo.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3.5 pt-2">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden shadow-xs" style="background-color: #6019D5;">
+                                <img src="/icon_foreground.png" alt="David Chen" class="w-full h-full object-contain scale-125 transform" onerror="this.onerror=null; this.src='/icon.png';" />
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 text-sm sm:text-base titles">David Chen</div>
+                                <div class="text-xs sm:text-sm font-semibold primary" style="color: #4583E2 !important;">App Store</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 6 -->
+                    <div class="reviews-coverflow-slide" data-review-index="5">
+                        <div class="slabby-static-card slabby-review-card">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-1.5 text-[#F59E0B]">
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                                <i class="fa-solid fa-star text-base"></i>
+                            </div>
+                            <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                                Recomiendo Slabby a cada escalador principiante de nuestro rocódromo. Quita el miedo inicial y hace que estudiar vocabulario de escalada y tipos de presas sea realmente adictivo.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3.5 pt-2">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden shadow-xs" style="background-color: #B5E8FA;">
+                                <img src="/icon_foreground.png" alt="Chloe Bennett" class="w-full h-full object-contain scale-125 transform" onerror="this.onerror=null; this.src='/icon.png';" />
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 text-sm sm:text-base titles">Chloe Bennett</div>
+                                <div class="text-xs sm:text-sm font-semibold primary" style="color: #4583E2 !important;">Play Store</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View All Reviews CTA (Reusable White TactileButton.secondary) -->
+            <div class="reveal-item delay-200 text-center mt-8 sm:mt-10 px-6">
+                {% include tactile-button.html variant="secondary" href="/reviews/" label="Ver todas las reseñas" icon_right="fa-solid fa-arrow-right text-sm" %}
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- FEATURE 1: SUBTITLE ONE -->
+        <!-- ========================================== -->
+        <section id="features" class="py-20 px-6 max-w-[1050px] mx-auto">
+            <!-- Desktop Grid -->
+            <div class="hidden lg:grid lg:grid-cols-[auto_1fr] gap-12 xl:gap-14 items-center scroll-reveal">
+                <div class="reveal-item delay-0 flex justify-center lg:justify-start">
+                    <div class="phone-frame w-[320px]">
+                        <img src="/mockup_2.png" alt="Pantalla del tablero de progreso y dominio por categorías de Slabby" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="reveal-item delay-100 slabby-static-card p-6 sm:p-7 space-y-2.5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-[#3E5479]">TABLERO DE PROGRESO</span>
+                        <h2 class="titles text-4xl text-[#111111]">Sigue tu progreso</h2>
+                        <p class="text-[#3E5479] text-base leading-relaxed">
+                            Controla tu curva de aprendizaje con porcentajes en tiempo real por categoría, revisa tus estadísticas y entra directo a sesiones diarias segmentadas a tu nivel.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        {% include static-card.html class="reveal-item delay-200" icon="fa-solid fa-chart-line" title="Dominio por Categoría" subtitle="Sigue tu evolución con porcentajes claros de avance por cada grupo de presas y técnica." %}
+                        {% include static-card.html class="reveal-item delay-300" icon="fa-solid fa-dumbbell" title="Entrenamiento Segmentado" subtitle="Analiza tu rendimiento y lanza sesiones diarias enfocadas en lo que más te cuesta." %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Layout -->
+            <div class="lg:hidden max-w-md mx-auto text-center space-y-8 scroll-reveal">
+                <div class="reveal-item delay-0 slabby-static-card p-6 space-y-3">
+                    <div class="flex justify-center">
+                        <div class="slabby-icon-box">
+                            <i class="fa-solid fa-grip"></i>
+                        </div>
+                    </div>
+                    <h2 class="titles text-2xl text-[#111111]">Sigue tu progreso</h2>
+                    <p class="text-[#3E5479] text-sm leading-relaxed">
+                        Sigue tu evolución en cada categoría, revisa tus tablas de rendimiento y empieza sesiones diarias segmentadas cuando quieras.
+                    </p>
+                </div>
+                <div class="reveal-item delay-200 relative w-full max-w-[280px] mx-auto">
+                    <div class="phone-frame w-full">
+                        <img src="/mockup_2.png" alt="Tablero de progreso de Slabby en móvil" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- FEATURE 2: SUBTITLE TWO (ROUTE) -->
+        <!-- ========================================== -->
+        <section id="chests" class="py-20 px-6 bg-white border-y border-gray-200">
+            <div class="max-w-[1050px] mx-auto">
+                <!-- Desktop Grid -->
+                <div class="hidden lg:grid lg:grid-cols-[1fr_auto] gap-12 xl:gap-14 items-center scroll-reveal">
+                    <div class="space-y-6">
+                        <div class="reveal-item delay-0 slabby-static-card p-6 sm:p-7 space-y-2.5">
+                            <span class="text-xs font-bold uppercase tracking-widest text-[#3E5479]">RUTA DE APRENDIZAJE</span>
+                            <h2 class="titles text-4xl text-[#111111]">Ruta de escalada por niveles</h2>
+                            <p class="text-[#3E5479] text-base leading-relaxed">
+                                Avanza paso a paso por niveles de dificultad. Repasa cada presa y término con flashcards visuales, definiciones claras, consejos de beta, frases de ejemplo y pronunciación nativa.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            {% include static-card.html class="reveal-item delay-100" icon="fa-solid fa-layer-group" title="Flashcards Interactivas" subtitle="Definiciones, consejos de beta, frases de ejemplo y pronunciación en audio al instante." %}
+                            {% include static-card.html class="reveal-item delay-200" icon="fa-solid fa-map-location-dot" title="Progresión por Niveles" subtitle="Supera niveles estructurados a medida que dominas cada conjunto de presas y movimientos." %}
+                        </div>
+                    </div>
+                    <div class="reveal-item delay-300 flex justify-center lg:justify-end">
+                        <div class="phone-frame w-[320px]">
+                            <img src="/mockup_3.png" alt="Pantalla de flashcards interactivas de presas y ruta por niveles de Slabby" class="w-full h-auto object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Layout -->
+                <div class="lg:hidden max-w-md mx-auto text-center space-y-8 scroll-reveal">
+                    <div class="reveal-item delay-0 slabby-static-card p-6 space-y-3">
+                        <div class="flex justify-center">
+                            <div class="slabby-icon-box">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                        </div>
+                        <h2 class="titles text-2xl text-[#111111]">Ruta de escalada por niveles</h2>
+                        <p class="text-[#3E5479] text-sm leading-relaxed">
+                            Avanza por rutas organizadas por nivel. Domina términos de escalada con flashcards interactivas, ejemplos reales y audio nativo.
+                        </p>
+                    </div>
+                    <div class="reveal-item delay-200 relative w-full max-w-[280px] mx-auto">
+                        <div class="phone-frame w-full">
+                            <img src="/mockup_3.png" alt="Ruta de flashcards de escalada de Slabby en móvil" class="w-full h-auto object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- FEATURE 3: SUBTITLE THREE (GYM) -->
+        <!-- ========================================== -->
+        <section id="boost" class="py-20 px-6 max-w-[1050px] mx-auto">
+            <!-- Desktop Grid -->
+            <div class="hidden lg:grid lg:grid-cols-[auto_1fr] gap-12 xl:gap-14 items-center scroll-reveal">
+                <div class="reveal-item delay-0 flex justify-center lg:justify-start">
+                    <div class="phone-frame w-[320px]">
+                        <img src="/mockup_4.png" alt="Pantalla de juegos de memoria, quizzes rápidos y ranking de Slabby" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="reveal-item delay-100 slabby-static-card p-6 sm:p-7 space-y-2.5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-[#3E5479]">GIMNASIO DE PRÁCTICA</span>
+                        <h2 class="titles text-4xl text-[#111111]">Memoria y quizzes de escalada</h2>
+                        <p class="text-[#3E5479] text-base leading-relaxed">
+                            Refuerza tu conocimiento con juegos de memoria interactivos y quizzes rápidos. Convierte el estudio del vocabulario en un reto entretenido, mide tu precisión y sube en el ranking.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        {% include static-card.html class="reveal-item delay-200" icon="fa-solid fa-brain" title="Memoria y Quizzes" subtitle="Aumenta tu retención con juegos de parejas y pruebas rápidas de vocabulario." %}
+                        {% include static-card.html class="reveal-item delay-300" icon="fa-solid fa-trophy" title="Récords y Puntuaciones" subtitle="Registra tus marcas personales y porcentaje de acierto en cada mini-juego." %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Layout -->
+            <div class="lg:hidden max-w-md mx-auto text-center space-y-8 scroll-reveal">
+                <div class="reveal-item delay-0 slabby-static-card p-6 space-y-3">
+                    <div class="flex justify-center">
+                        <div class="slabby-icon-box">
+                            <i class="fa-solid fa-dumbbell"></i>
+                        </div>
+                    </div>
+                    <h2 class="titles text-2xl text-[#111111]">Memoria y quizzes de escalada</h2>
+                    <p class="text-[#3E5479] text-sm leading-relaxed">
+                        Fija cada presa y término con juegos de memoria, quizzes rápidos y seguimiento de tu precisión.
+                    </p>
+                </div>
+                <div class="reveal-item delay-200 relative w-full max-w-[280px] mx-auto">
+                    <div class="phone-frame w-full">
+                        <img src="/mockup_4.png" alt="Quizzes y mini-juegos de escalada de Slabby en móvil" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- RESUMEN SEO, COMPARATIVA, GUÍAS Y FAQ (ES) -->
+        <!-- ========================================== -->
+        <section id="about-slabby-seo" class="py-20 px-6 bg-white border-t border-gray-200 scroll-reveal">
+            <div class="max-w-[1050px] mx-auto space-y-16">
+
+                <!-- 1. Resumen Semántico de la App -->
+                <div class="max-w-3xl mx-auto text-center space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#4583E2]">DISEÑADA PARA ESCALADORES Y BOULDERERS DE ROCÓDROMO</span>
+                    <h2 class="titles text-3xl sm:text-4xl text-[#111111]">
+                        La forma más rápida de aprender presas de escalada y beta
+                    </h2>
+                    <p class="text-[#3E5479] text-sm sm:text-base leading-relaxed">
+                        Entrar a un rocódromo no debería sentirse como descifrar otro idioma. <strong>Slabby</strong> es una <strong>app educativa de vocabulario y presas de escalada</strong> creada para escaladores principiantes e intermedios (V0–V6 / 4a–7a) que quieren reconocer cada agarre al instante—desde <strong>cazos, regletas y romos</strong> hasta <strong>pinzas, bidedos, gastons e invertidas</strong>—y entender la biomecánica detrás de cada movimiento.
+                    </p>
+                    <p class="text-[#3E5479] text-sm sm:text-base leading-relaxed">
+                        Con <strong>flashcards de escalada con repetición espaciada</strong> de 5 minutos al día, pronunciación nativa y mini-juegos rápidos, Slabby te ayuda a leer bloques desde la colchoneta, cuidar tus dedos y hablar <em>beta</em> con total seguridad con tus compañeros y equipadores.
+                    </p>
+                </div>
+
+                <!-- 2. Tabla Comparativa Rápida -->
+                <div class="space-y-5">
+                    <div class="text-center max-w-2xl mx-auto">
+                        <h3 class="titles text-2xl sm:text-3xl text-[#111111]">Cómo se compara Slabby con otras apps de escalada</h3>
+                        <p class="text-[#3E5479] text-sm sm:text-base mt-2">
+                            Slabby no reemplaza tu diario de bloques ni tu temporizador de suspensiones: enseña el conocimiento visual de presas y vocabulario que mejora cada sesión.
+                        </p>
+                    </div>
+                    <div class="slabby-static-card overflow-x-auto p-2 sm:p-4">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-200 text-[#111111] titles">
+                                    <th class="py-3 px-4">Categoría de App</th>
+                                    <th class="py-3 px-4">Enfoque principal</th>
+                                    <th class="py-3 px-4">Ideal para</th>
+                                    <th class="py-3 px-4">Práctica interactiva de presas</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 text-[#3E5479]">
+                                <tr class="bg-[#EEF4FD]/60">
+                                    <td class="py-3.5 px-4 font-bold text-[#111111]">Slabby (iOS y Android)</td>
+                                    <td class="py-3.5 px-4">Tipos de presas, vocabulario de beta y biomecánica</td>
+                                    <td class="py-3.5 px-4">Boulderers principiantes e intermedios de rocódromo</td>
+                                    <td class="py-3.5 px-4 font-bold text-[#059669]">Sí — Flashcards, Audio y Quizzes</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-4 font-semibold text-[#111111]">Diarios de rocódromo (Kaya, Toplogger)</td>
+                                    <td class="py-3.5 px-4">Registrar encadenes, scorecards y vídeos de beta</td>
+                                    <td class="py-3.5 px-4">Seguimiento de circuitos indoor y comunidad</td>
+                                    <td class="py-3.5 px-4">No</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-4 font-semibold text-[#111111]">Temporizadores (Crimpd)</td>
+                                    <td class="py-3.5 px-4">Protocolos físicos de tabla multipresa y fuerza</td>
+                                    <td class="py-3.5 px-4">Entrenamiento de dedos intermedio/avanzado</td>
+                                    <td class="py-3.5 px-4">No</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-4 font-semibold text-[#111111]">Guías de roca (Mountain Project)</td>
+                                    <td class="py-3.5 px-4">Mapas de sectores, croquis y vías exteriores</td>
+                                    <td class="py-3.5 px-4">Planificar salidas a roca deportiva y clásica</td>
+                                    <td class="py-3.5 px-4">No</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. Guías Gratuitas en Español (Enlazado Interno) -->
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-[#4583E2]">RECURSOS GRATUITOS DE ESCALADA</span>
+                            <h3 class="titles text-2xl sm:text-3xl text-[#111111] mt-1">Empieza a aprender desde la web</h3>
+                        </div>
+                        <a href="/blog/" class="text-sm font-bold text-[#4583E2] hover:underline inline-flex items-center gap-1.5">
+                            Ver todas las guías <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <a href="/es/guias/tipos-de-presas-de-escalada/" class="slabby-static-card p-6 hover:border-[#4583E2] transition-colors flex flex-col justify-between gap-4 group">
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#4583E2]">Guía Visual de Agarres</span>
+                                <h4 class="titles text-xl text-[#111111] group-hover:text-[#4583E2] transition-colors">10 Tipos de Presas de Escalada Explicados</h4>
+                                <p class="text-sm text-[#3E5479] leading-relaxed">Domina cazos, regletas, romos, pinzas, bidedos, volúmenes, gastons, invertidas y laterales con flashcards interactivas de Slabby.</p>
+                            </div>
+                            <span class="text-sm font-bold text-[#4583E2] inline-flex items-center gap-1.5">Leer guía completa <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                        </a>
+                        <a href="/es/comparativas/mejores-apps-de-escalada/" class="slabby-static-card p-6 hover:border-[#4583E2] transition-colors flex flex-col justify-between gap-4 group">
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#4583E2]">Comparativa de Apps</span>
+                                <h4 class="titles text-xl text-[#111111] group-hover:text-[#4583E2] transition-colors">Mejores Apps de Escalada y Boulder</h4>
+                                <p class="text-sm text-[#3E5479] leading-relaxed">Comparativa honesta entre Slabby, Crimpd, Kaya, Toplogger y Mountain Project para elegir la mejor app según tu nivel en el rocódromo.</p>
+                            </div>
+                            <span class="text-sm font-bold text-[#4583E2] inline-flex items-center gap-1.5">Ver comparativa <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. Preguntas Frecuentes -->
+                <div class="space-y-6">
+                    <div class="text-center max-w-2xl mx-auto">
+                        <h3 class="titles text-2xl sm:text-3xl text-[#111111]">Preguntas frecuentes</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="slabby-static-card p-6 space-y-2"><h4 class="titles text-base sm:text-lg text-[#111111]">¿Qué es Slabby y para quién está pensada?</h4><p class="text-sm text-[#3E5479] leading-relaxed">Slabby es una app móvil educativa (iOS y Android) diseñada para escaladores y boulderers principiantes e intermedios de rocódromo que quieren dominar los tipos de presas, la biomecánica de agarre y la beta en 5 minutos al día con flashcards interactivas y mini-juegos.</p></div><div class="slabby-static-card p-6 space-y-2"><h4 class="titles text-base sm:text-lg text-[#111111]">¿En qué se diferencia Slabby de Kaya, Crimpd o Mountain Project?</h4><p class="text-sm text-[#3E5479] leading-relaxed">Kaya y Toplogger sirven para registrar bloques encadenados, Crimpd se centra en temporizadores de tabla multipresa y Mountain Project es una guía de sectores en roca exterior. Slabby cubre lo que ninguna otra app enseña: es el Duolingo del vocabulario de escalada, tipos de presas y lectura de beta.</p></div><div class="slabby-static-card p-6 space-y-2"><h4 class="titles text-base sm:text-lg text-[#111111]">¿Qué tipos de presas y movimientos de escalada puedo aprender en Slabby?</h4><p class="text-sm text-[#3E5479] leading-relaxed">Practicarás todas las presas esenciales de rocódromo y roca—cazos (jugs), regletas (crimps), cantos, romos (slopers), pinzas, agujeros/bidedos, volúmenes, gastons, presas invertidas y laterales—además de técnicas de pies y movimiento como taloneos, punteos, banderas (flagging) y lanzamientos.</p></div><div class="slabby-static-card p-6 space-y-2"><h4 class="titles text-base sm:text-lg text-[#111111]">¿Slabby es gratis en iOS y Android?</h4><p class="text-sm text-[#3E5479] leading-relaxed">Sí. Puedes descargar Slabby gratis en Apple App Store y Google Play para empezar a estudiar flashcards visuales de presas, escuchar pronunciaciones nativas y jugar quizzes diarios desde el primer día.</p></div>
+                    </div>
+                </div>
+
+                <!-- 5. CTA Final de Descarga -->
+                <div>
+                    {% include app-download-cta.html eyebrow="Empieza en 5 minutos al día" title="¿Listo para hablar escalada con fluidez?" description="Descarga Slabby gratis en iOS y Android para practicar más de 100 tipos de presas, biomecánica de agarre y vocabulario de rocódromo antes de tu próxima sesión." %}
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    {% include footer.html %}
+
+    <!-- Mobile Fixed Bottom Navigation Bar (Exclusive to Home) -->
+    {% include bottom-nav.html %}
+
+    <!-- Reviews Fanned Coverflow Carousel Script -->
+    <script>
+        (function() {
+            function initReviewsCoverflow() {
+                var stage = document.getElementById('reviews-coverflow');
+                if (!stage || stage.dataset.coverflowInit === 'true') return;
+                stage.dataset.coverflowInit = 'true';
+
+                var slides = Array.prototype.slice.call(stage.querySelectorAll('.reviews-coverflow-slide'));
+                var total = slides.length;
+                if (total === 0) return;
+
+                var activeIndex = 0;
+                var prevDiffs = new Array(total);
+                var isDragging = false;
+                var startX = 0;
+                var dragOffset = 0;
+                var dragMoved = false;
+                var isHovered = false;
+                var autoTimer = null;
+
+                function getCyclicDiff(index, center) {
+                    var diff = index - center;
+                    var half = total / 2;
+                    while (diff > half) diff -= total;
+                    while (diff <= -half) diff += total;
+                    return diff;
+                }
+
+                function computeTransformForDiff(diff, cardWidth, dragShift) {
+                    var absDiff = Math.abs(diff);
+                    var x, y, rot, scale, opacity, z;
+
+                    if (absDiff <= 0.001) {
+                        x = dragShift;
+                        y = 0;
+                        rot = dragShift * 0.015;
+                        scale = 1;
+                        opacity = 1;
+                        z = 30;
+                    } else if (absDiff <= 1.001) {
+                        var dir1 = diff > 0 ? 1 : -1;
+                        x = dir1 * cardWidth * 0.90 + dragShift * 0.92;
+                        y = 14;
+                        rot = dir1 * 5.2;
+                        scale = 0.92;
+                        opacity = 0.92;
+                        z = 20;
+                    } else if (absDiff <= 2.001) {
+                        var dir2 = diff > 0 ? 1 : -1;
+                        x = dir2 * cardWidth * 1.72 + dragShift * 0.84;
+                        y = 38;
+                        rot = dir2 * 9.5;
+                        scale = 0.84;
+                        opacity = 0.52;
+                        z = 10;
+                    } else {
+                        var dir3 = diff >= 0 ? 1 : -1;
+                        x = dir3 * cardWidth * 2.48 + dragShift * 0.76;
+                        y = 64;
+                        rot = dir3 * 13;
+                        scale = 0.76;
+                        opacity = 0;
+                        z = 1;
+                    }
+
+                    return {
+                        transform: 'translate3d(calc(-50% + ' + x.toFixed(1) + 'px), ' + y.toFixed(1) + 'px, 0) rotate(' + rot.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')',
+                        opacity: opacity,
+                        zIndex: z
+                    };
+                }
+
+                function syncStageHeight() {
+                    var maxH = 0;
+                    slides.forEach(function(slide) {
+                        slide.style.height = '';
+                    });
+                    slides.forEach(function(slide) {
+                        var h = slide.offsetHeight;
+                        if (h > maxH) maxH = h;
+                    });
+                    if (maxH > 0) {
+                        slides.forEach(function(slide) {
+                            slide.style.height = maxH + 'px';
+                        });
+                        stage.style.height = (maxH + 62) + 'px';
+                    }
+                }
+
+                function updateSlides(instant, dragShift) {
+                    var cardWidth = slides[0].offsetWidth || 470;
+                    var shift = dragShift || 0;
+
+                    for (var i = 0; i < total; i++) {
+                        var slide = slides[i];
+                        var diff = getCyclicDiff(i, activeIndex);
+                        var prev = prevDiffs[i];
+
+                        // Avoid crossing the center when wrapping at the ±3 seam
+                        if (!instant && prev !== undefined && Math.abs(diff - prev) > 2) {
+                            var entryDir = diff > 0 ? 3 : -3;
+                            var entryStyle = computeTransformForDiff(entryDir, cardWidth, 0);
+                            slide.style.transition = 'none';
+                            slide.style.transform = entryStyle.transform;
+                            slide.style.opacity = String(entryStyle.opacity);
+                            slide.style.zIndex = String(entryStyle.zIndex);
+                            void slide.offsetWidth;
+                        }
+
+                        var targetStyle = computeTransformForDiff(diff, cardWidth, shift);
+                        slide.style.transition = instant ? 'none' : '';
+                        slide.style.transform = targetStyle.transform;
+                        slide.style.opacity = String(targetStyle.opacity);
+                        slide.style.zIndex = String(targetStyle.zIndex);
+                        slide.setAttribute('data-pos', String(diff));
+                        slide.style.pointerEvents = Math.abs(diff) <= 2 ? 'auto' : 'none';
+                        slide.setAttribute('aria-hidden', Math.abs(diff) > 2 ? 'true' : 'false');
+
+                        prevDiffs[i] = diff;
+                    }
+                }
+
+                function goTo(index) {
+                    activeIndex = ((index % total) + total) % total;
+                    updateSlides(false, 0);
+                }
+
+                function step(delta) {
+                    goTo(activeIndex + delta);
+                }
+
+                function startAutoPlay() {
+                    stopAutoPlay();
+                    autoTimer = setInterval(function() {
+                        if (!isDragging && !isHovered) {
+                            step(1);
+                        }
+                    }, 5200);
+                }
+
+                function stopAutoPlay() {
+                    if (autoTimer) {
+                        clearInterval(autoTimer);
+                        autoTimer = null;
+                    }
+                }
+
+                slides.forEach(function(slide, idx) {
+                    slide.addEventListener('click', function() {
+                        if (dragMoved) return;
+                        var pos = Number(slide.getAttribute('data-pos'));
+                        if (pos !== 0) {
+                            goTo(idx);
+                            startAutoPlay();
+                        }
+                    });
+                });
+
+                stage.addEventListener('pointerdown', function(e) {
+                    if (e.button !== 0 && e.pointerType === 'mouse') return;
+                    isDragging = true;
+                    dragMoved = false;
+                    startX = e.clientX;
+                    dragOffset = 0;
+                    stage.classList.add('is-dragging');
+                });
+
+                window.addEventListener('pointermove', function(e) {
+                    if (!isDragging) return;
+                    var dx = e.clientX - startX;
+                    if (Math.abs(dx) > 6) {
+                        dragMoved = true;
+                    }
+                    dragOffset = Math.max(-160, Math.min(160, dx));
+                    updateSlides(true, dragOffset);
+                });
+
+                function finishDrag() {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    stage.classList.remove('is-dragging');
+                    if (dragOffset <= -48) {
+                        step(1);
+                    } else if (dragOffset >= 48) {
+                        step(-1);
+                    } else {
+                        updateSlides(false, 0);
+                    }
+                    dragOffset = 0;
+                    setTimeout(function() {
+                        dragMoved = false;
+                    }, 40);
+                    startAutoPlay();
+                }
+
+                window.addEventListener('pointerup', finishDrag);
+                window.addEventListener('pointercancel', finishDrag);
+                stage.addEventListener('dragstart', function(e) {
+                    e.preventDefault();
+                });
+
+                stage.addEventListener('mouseenter', function() {
+                    isHovered = true;
+                });
+                stage.addEventListener('mouseleave', function() {
+                    isHovered = false;
+                });
+
+                window.addEventListener('resize', function() {
+                    syncStageHeight();
+                    updateSlides(true, 0);
+                });
+
+                requestAnimationFrame(function() {
+                    syncStageHeight();
+                    updateSlides(true, 0);
+                    startAutoPlay();
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initReviewsCoverflow);
+            } else {
+                initReviewsCoverflow();
+            }
+        })();
+    </script>
+
+    <!-- External JavaScript: Micro-Interactions, Smooth Scroll & Scroll Reveal -->
+    <script src="/acciones.js"></script>
+</body>
+</html>
