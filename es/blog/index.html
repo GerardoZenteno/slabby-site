@@ -1,0 +1,1161 @@
+---
+layout: null
+is_home: false
+exclude_from_blog: true
+lang: es
+translation_group: blog
+alt_en: /blog/
+alt_es: /es/blog/
+title: "Blog de Slabby — Guías de Escalada, Presas y Beta"
+description: "Guías prácticas de escalada y boulder en español: tipos de presas, biomecánica de agarre, vocabulario de rocódromo y comparativas de apps."
+permalink: /es/blog/
+---
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    {% include google-analytics.html %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Slabby — Guías de Escalada, Presas y Beta</title>
+    <meta name="description" content="Guías prácticas de escalada y boulder en español: tipos de presas, biomecánica de agarre, vocabulario de rocódromo y comparativas de apps.">
+    <meta name="robots" content="index, follow">
+    <meta name="slabby-translation-group" content="blog">
+    <link rel="canonical" href="https://slabby.co/es/blog/">
+    <link rel="alternate" hreflang="en" href="https://slabby.co/blog/">
+    <link rel="alternate" hreflang="es" href="https://slabby.co/es/blog/">
+    <link rel="alternate" hreflang="x-default" href="https://slabby.co/blog/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://slabby.co/es/blog/">
+    <meta property="og:title" content="Blog de Slabby — Guías de Escalada, Presas y Beta">
+    <meta property="og:description" content="Guías prácticas de escalada y boulder en español: tipos de presas, biomecánica de agarre, vocabulario de rocódromo y comparativas de apps.">
+    <meta property="og:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://slabby.co/es/blog/">
+    <meta property="twitter:title" content="Blog de Slabby — Guías de Escalada, Presas y Beta">
+    <meta property="twitter:description" content="Guías prácticas de escalada y boulder en español: tipos de presas, biomecánica de agarre, vocabulario de rocódromo y comparativas de apps.">
+    <meta property="twitter:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Tailwind CSS v3 CDN with Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4583E2",
+                        "primary-blue": "#4583E2",
+                        "on-surface": "#111827",
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'Roboto', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                        cherrybomb: ['"Cherry Bomb One"', 'cursive', 'sans-serif'],
+                        lexend: ['Lexend', 'Ledenx', 'sans-serif'],
+                    }
+                },
+            },
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@700&family=Lexend:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Schibsted+Grotesk:wght@800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Free -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Schema.org JSON-LD (CollectionPage & Blog Structured Data) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "@id": "https://slabby.co/es/blog/#blog",
+      "name": "Blog de Escalada Slabby",
+      "inLanguage": "es",
+      "url": "https://slabby.co/es/blog/",
+      "description": "Guías de escalada y boulder en español: tipos de presas, biomecánica de agarre, vocabulario de rocódromo y comparativas de apps.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Slabby",
+        "url": "https://slabby.co",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://slabby.co/icon.png"
+        }
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://slabby.co/es/blog/#webpage",
+      "url": "https://slabby.co/es/blog/",
+      "name": "Blog de Escalada Slabby",
+      "inLanguage": "es",
+      "description": "Guías de escalada y boulder en español: tipos de presas, biomecánica de agarre, vocabulario de rocódromo y comparativas de apps.",
+      "isPartOf": {
+        "@id": "https://slabby.co/#website"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "10 Tipos de Presas de Escalada: Guía Visual de Agarres",
+            "url": "https://slabby.co/es/guias/tipos-de-presas-de-escalada/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Mejores Apps de Escalada y Boulder (Comparativa)",
+            "url": "https://slabby.co/es/comparativas/mejores-apps-de-escalada/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué temas cubre el Blog de Escalada de Slabby?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Publicamos guías prácticas de escalador a escalador sobre tipos de presas de escalada (cazos, regletas, romos, pinzas, bidedos, volúmenes, gastons, invertidas y laterales), vocabulario de rocódromo, lectura de beta y comparativas honestas de apps de escalada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Sirven estas guías si soy principiante en boulder indoor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Cada guía empieza con un resumen rápido (TL;DR) de 10 segundos, explica cada término sin relleno y ofrece consejos claros de agarre y colocación de pies pensados para escaladores de V0 a V6 (4 a 7a)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo practicar los términos del blog de forma interactiva?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "¡Sí! Todas las presas y técnicas que explicamos en el blog están disponibles como flashcards con repetición espaciada, audio nativo y quizzes rápidos dentro de la app gratuita de Slabby en iOS y Android."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <style>
+        .primary {
+            color: #4583E2 !important;
+        }
+        button.primary, a.primary {
+            background-color: #4583E2 !important;
+            color: #FFFFFF !important;
+        }
+        .titles, .font-lexend {
+            font-family: 'Lexend', sans-serif !important;
+        }
+        .font-schibsted, .header-cta-btn {
+            font-family: 'Schibsted Grotesk', sans-serif !important;
+            font-weight: 800 !important;
+        }
+        .font-cherry-bomb {
+            font-family: 'Cherry Bomb One', cursive, sans-serif !important;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Slabby Elevation Card Shadow */
+        .slabby-blog-card {
+            background-color: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.85);
+            border-radius: 1.5rem;
+            box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.03);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .slabby-blog-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(69, 131, 226, 0.35);
+            box-shadow: 0 20px 42px -10px rgba(69, 131, 226, 0.12), 0 6px 16px rgba(15, 23, 42, 0.04);
+        }
+
+
+        /* Cover Image Aspect Ratio & Shimmer */
+        .card-cover-container {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        }
+        .card-cover-img {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .slabby-blog-card:hover .card-cover-img {
+            transform: scale(1.03);
+        }
+    </style>
+    {% include slabby-ui-styles.html %}
+</head>
+<body class="bg-[#F6F6F6] text-[#111827] font-body selection:bg-black selection:text-white antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Bar (Shared Component) -->
+    {% include header.html %}
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-16 flex-1 w-full" data-slabby-blog-index="true">
+        
+        <!-- ========================================================
+             1. BLOG HEADER & HERO INTRO
+             ======================================================== -->
+        <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <!-- Breadcrumbs (Reusable TactileButton Breadcrumbs) -->
+            {% include breadcrumbs.html home_label="Inicio" home_href="/es/" current="Blog" align="center" %}
+
+            <h1 id="blog-hero-title" class="titles text-3xl sm:text-5xl text-black font-extrabold tracking-tight leading-tight mb-4">
+                Guías de Escalada, Presas y Beta
+            </h1>
+            <p id="blog-hero-subtitle" class="text-gray-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+                Domina los tipos de presas, compara las mejores apps de rocódromo y gana confianza real en cada sesión de escalada y boulder.
+            </p>
+        </header>
+
+        <!-- ========================================================
+             2. FEATURED POST HIGHLIGHT (HERO CARD — DYNAMIC BY LANGUAGE)
+             ======================================================== -->
+        <section id="featured-post-container" class="mb-14 sm:mb-20">
+            <!-- Pre-rendered SEO fallback; dynamically updated to newest post in selected language -->
+            <div class="slabby-static-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF5C4D]">
+                            <i class="fa-solid fa-fire text-xs"></i>
+                            Featured Guide
+                        </span>
+                        <span class="text-xs font-medium text-gray-400">·</span>
+                        <span class="text-xs font-semibold text-[#3E5479] uppercase tracking-wider">Hold Types &amp; Grips</span>
+                    </div>
+
+                    <h2 class="titles text-2xl sm:text-3xl font-extrabold text-[#111111] leading-snug">
+                        <a href="/es/guias/tipos-de-presas-de-escalada/" class="hover:text-[#4583E2] transition-colors">
+                            10 Tipos de Presas de Escalada: Guía Visual de Agarres
+                        </a>
+                    </h2>
+
+                    <p class="text-[#3E5479] text-sm sm:text-base leading-relaxed">
+                        Master all 10 rock climbing hold types—from jugs and crimps to slopers, volumes, and gastons. Includes Slabby interactive 3D flashcards, real gym photos, and grip biomechanics.
+                    </p>
+
+                    <!-- Author & Read Time -->
+                    <div class="flex items-center gap-3.5 pt-3">
+                        <img src="/icon.png" alt="Slabby Team" class="w-12 h-12 rounded-full object-cover border-0 p-0 shadow-none flex-shrink-0" />
+                        <div>
+                            <div class="font-bold text-[#111111] text-sm">Slabby Team</div>
+                            <div class="text-xs text-[#3E5479] flex items-center gap-1.5">
+                                <time datetime="2026-10-31T12:00:00+00:00">Oct 31, 2026</time>
+                                <span>·</span>
+                                <span>8 min read</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3">
+                        {% include tactile-button.html variant="primary" href="/es/guias/tipos-de-presas-de-escalada/" label="Leer guía completa" icon_right="fa-solid fa-arrow-right text-sm" %}
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 order-first lg:order-last">
+                    <a href="/es/guias/tipos-de-presas-de-escalada/" class="block rounded-2xl overflow-hidden card-cover-container border border-gray-200/80 aspect-[16/10] group">
+                        <img 
+                            src="/assets/blog/climbing-hold-types-cover.webp" 
+                            alt="Climbing Hold Types Visual Guide Cover" 
+                            class="w-full h-full object-cover card-cover-img"
+                            onerror="this.onerror=null; this.src='/assets/holds/hold_types.webp'; this.className='w-full h-full object-contain p-8 card-cover-img bg-slate-900';"
+                        />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             3. LATEST POSTS FEED (AUTOMATICALLY DISCOVERED & FILTERED BY LANG)
+             ======================================================== -->
+        <section>
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-gray-200">
+                <div>
+                    <h3 id="blog-feed-title" class="titles text-2xl text-black font-extrabold">Todos los Artículos y Guías</h3>
+                    <p id="blog-feed-subtitle" class="text-sm text-gray-500 mt-1">Ordenados del más reciente al más antiguo</p>
+                </div>
+                <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider" id="posts-count-indicator">
+                    Showing articles
+                </div>
+            </div>
+
+            <!-- Canonical Category Filter Buttons (TactileButton Design — EN / ES / Future Languages) -->
+            <div id="blog-category-filters" class="slabby-cat-filter-bar mb-8" role="group" aria-label="Filter articles by category">
+                <!-- Category tactile buttons injected automatically -->
+            </div>
+
+            <!-- Grid of Cards (Rendered dynamically for selected language & category) -->
+            <div id="blog-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Articles injected automatically -->
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             3B. RESUMEN SEO DEL HUB, ENLACES ESTÁTICOS Y FAQ (ES)
+             ======================================================== -->
+        <section id="blog-seo-hub" class="mt-20 pt-12 border-t border-[#E5E9F0] space-y-12">
+            <div class="max-w-3xl mx-auto text-center space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#4583E2]">HUB DE CONOCIMIENTO DE ESCALADA</span>
+                <h2 class="titles text-2xl sm:text-3xl font-extrabold text-[#111111]">
+                    Guías prácticas sobre presas de escalada, beta y apps de boulder
+                </h2>
+                <p class="text-sm sm:text-base text-[#3E5479] leading-relaxed">
+                    Tanto si estás empezando en el rocódromo con tus primeros bloques como si buscas mejorar tu técnica en desplomes y placas, dominar los <strong>tipos de presas de escalada</strong>, la <strong>biomecánica de agarre</strong> y el <strong>vocabulario de boulder</strong> te permite leer secuencias más rápido y evitar lesiones. Todas las guías de Slabby van directo al grano con consejos aplicables hoy mismo en el muro.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="/es/guias/tipos-de-presas-de-escalada/" class="slabby-static-card p-6 hover:border-[#4583E2] transition-colors space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#4583E2]">Guía Principal</span>
+                    <h3 class="titles text-lg font-extrabold text-[#111111]">10 Tipos de Presas de Escalada: Guía Visual de Agarres</h3>
+                    <p class="text-sm text-[#3E5479]">Tabla resumen TL;DR + 10 flashcards interactivas de cazos, regletas, cantos, romos, pinzas, bidedos, volúmenes, gastons, invertidas y laterales.</p>
+                </a>
+                <a href="/es/comparativas/mejores-apps-de-escalada/" class="slabby-static-card p-6 hover:border-[#4583E2] transition-colors space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#4583E2]">Comparativa de Apps</span>
+                    <h3 class="titles text-lg font-extrabold text-[#111111]">Mejores Apps de Escalada y Boulder</h3>
+                    <p class="text-sm text-[#3E5479]">Análisis honesto cara a cara entre Slabby, Crimpd, Kaya, Toplogger y Mountain Project con ventajas, desventajas e ideal para cada perfil.</p>
+                </a>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="titles text-xl sm:text-2xl font-extrabold text-[#111111] text-center">Preguntas frecuentes del Blog</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="slabby-static-card p-5 space-y-2"><h4 class="titles text-base font-bold text-[#111111]">¿Qué temas cubre el Blog de Escalada de Slabby?</h4><p class="text-sm text-[#3E5479] leading-relaxed">Publicamos guías prácticas de escalador a escalador sobre tipos de presas de escalada (cazos, regletas, romos, pinzas, bidedos, volúmenes, gastons, invertidas y laterales), vocabulario de rocódromo, lectura de beta y comparativas honestas de apps de escalada.</p></div><div class="slabby-static-card p-5 space-y-2"><h4 class="titles text-base font-bold text-[#111111]">¿Sirven estas guías si soy principiante en boulder indoor?</h4><p class="text-sm text-[#3E5479] leading-relaxed">Sí. Cada guía empieza con un resumen rápido (TL;DR) de 10 segundos, explica cada término sin relleno y ofrece consejos claros de agarre y colocación de pies pensados para escaladores de V0 a V6 (4 a 7a).</p></div><div class="slabby-static-card p-5 space-y-2"><h4 class="titles text-base font-bold text-[#111111]">¿Puedo practicar los términos del blog de forma interactiva?</h4><p class="text-sm text-[#3E5479] leading-relaxed">¡Sí! Todas las presas y técnicas que explicamos en el blog están disponibles como flashcards con repetición espaciada, audio nativo y quizzes rápidos dentro de la app gratuita de Slabby en iOS y Android.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             4. BOTTOM SLABBY APP BANNER (Reusable StaticCard + Dark Tactile Store Buttons)
+             ======================================================== -->
+        <section id="blog-bottom-cta" class="mt-20 pt-10 border-t border-[#E5E9F0]">
+            {% include app-download-cta.html eyebrow="Practica en 5 min/día" title="Aprende 100+ términos de escalada con Slabby" description="Pon a prueba tus conocimientos antes de ir al rocódromo. Estudia flashcards de presas, escucha pronunciaciones nativas y juega quizzes interactivos." %}
+        </section>
+
+    </main>
+
+    <!-- Footer (Shared Component) -->
+    {% include footer.html %}
+
+    <!-- Automatic Jekyll Build-Time Posts Discovery (Captures /blog/, /compare/, /es/comparativas/, /guides/, /tips/, etc.) -->
+    {% include blog-posts-data.html %}
+
+    <!-- ========================================================
+         5. MULTILINGUAL AUTO-DISCOVERY, FILTERING & I18N SCRIPT
+         ======================================================== -->
+    <script>
+        (function () {
+            const BLOG_I18N = {
+                en: {
+                    pageTitle: 'Slabby Blog — Climbing Guides, Hold Types & Beta Tips',
+                    homeCrumb: 'Home',
+                    blogCrumb: 'Blog',
+                    heroTitle: 'Climbing Guides, Beta & Terminology',
+                    heroSubtitle: 'Domina los tipos de presas, compara las mejores apps de rocódromo y gana confianza real en cada sesión de escalada y boulder.',
+                    featuredBadge: 'Featured',
+                    readFull: 'Read Full Article',
+                    feedTitle: 'All Articles & Beta Guides',
+                    feedSubtitle: 'Ordenados del más reciente al más antiguo',
+                    readAction: 'Read',
+                    showingOne: 'Showing 1 article',
+                    showingMany: (n) => `Showing ${n} articles`,
+                    emptyTitle: 'No articles in this language yet',
+                    emptyBody: 'New climbing guides and comparisons are published automatically every week.',
+                    emptyCategoryTitle: (catLabel) => `No articles in ${catLabel} yet`,
+                    emptyCategoryBody: 'We are preparing new climbing content for this section. Meanwhile, explore all available articles.',
+                    viewAllArticles: 'View all articles',
+                    filterAriaLabel: 'Filter articles by category',
+                    ctaEyebrow: 'Practice On The Go',
+                    ctaTitle: 'Learn 100+ Climbing Terms with Slabby',
+                    ctaDescription: 'Test your knowledge before hitting the climbing gym. Study flashcards, hear native English pronunciations, and play interactive terminology quizzes.',
+                    defaultCategory: 'Climbing Guide',
+                    defaultReadTime: '5 min read',
+                    locale: 'en-US'
+                },
+                es: {
+                    pageTitle: 'Blog de Slabby — Guías de Escalada, Comparativas y Beta',
+                    homeCrumb: 'Inicio',
+                    blogCrumb: 'Blog',
+                    heroTitle: 'Guías de Escalada, Comparativas y Beta',
+                    heroSubtitle: 'Domina los tipos de presas, compara las mejores apps de rocódromo y gana confianza en cada sesión de escalada.',
+                    featuredBadge: 'Destacado',
+                    readFull: 'Leer artículo completo',
+                    feedTitle: 'Todos los Artículos y Guías',
+                    feedSubtitle: 'Ordenados del más reciente al más antiguo',
+                    readAction: 'Leer',
+                    showingOne: 'Mostrando 1 artículo',
+                    showingMany: (n) => `Mostrando ${n} artículos`,
+                    emptyTitle: 'Aún no hay artículos en este idioma',
+                    emptyBody: 'Publicamos nuevas guías, comparativas y consejos de escalada automáticamente cada semana.',
+                    emptyCategoryTitle: (catLabel) => `Aún no hay artículos en ${catLabel}`,
+                    emptyCategoryBody: 'Estamos preparando nuevos contenidos de escalada para esta categoría. Mientras tanto, explora todos los artículos disponibles.',
+                    viewAllArticles: 'Ver todos los artículos',
+                    filterAriaLabel: 'Filtrar artículos por categoría',
+                    ctaEyebrow: 'Practica donde quieras',
+                    ctaTitle: 'Aprende más de 100 términos de escalada con Slabby',
+                    ctaDescription: 'Pon a prueba tus conocimientos antes de ir al rocódromo. Estudia con tarjetas interactivas, escucha la pronunciación y juega quizzes.',
+                    defaultCategory: 'Guía de Escalada',
+                    defaultReadTime: '5 min de lectura',
+                    locale: 'es-ES'
+                }
+            };
+
+            // Canonical Site Architecture Categories (EN root folders, ES /es/* folders, & future /fr/, /de/, /pt/... languages)
+            const BLOG_CATEGORIES = [
+                {
+                    key: 'all',
+                    icon: 'fa-solid fa-layer-group',
+                    color: '#4583E2',
+                    labels: { en: 'All', es: 'Todos', fr: 'Tous', de: 'Alle', pt: 'Todos' }
+                },
+                {
+                    key: 'guides',
+                    icon: 'fa-solid fa-book-open',
+                    color: '#FF5C4D',
+                    labels: { en: 'Guides', es: 'Guías', fr: 'Guides', de: 'Guides', pt: 'Guias' }
+                },
+                {
+                    key: 'compare',
+                    icon: 'fa-solid fa-scale-balanced',
+                    color: '#4583E2',
+                    labels: { en: 'Compare', es: 'Comparativas', fr: 'Comparatifs', de: 'Vergleiche', pt: 'Comparativos' }
+                },
+                {
+                    key: 'tools',
+                    icon: 'fa-solid fa-screwdriver-wrench',
+                    color: '#10B981',
+                    labels: { en: 'Tools', es: 'Herramientas', fr: 'Outils', de: 'Tools', pt: 'Ferramentas' }
+                },
+                {
+                    key: 'glossary',
+                    icon: 'fa-solid fa-spell-check',
+                    color: '#924FC9',
+                    labels: { en: 'Glossary', es: 'Glosario', fr: 'Glossaire', de: 'Glossar', pt: 'Glossário' }
+                },
+                {
+                    key: 'features',
+                    icon: 'fa-solid fa-bolt',
+                    color: '#F59E0B',
+                    labels: { en: 'Features', es: 'Funciones', fr: 'Fonctionnalités', de: 'Funktionen', pt: 'Recursos' }
+                }
+            ];
+
+            const VALID_CATEGORY_KEYS = new Set(BLOG_CATEGORIES.map((c) => c.key));
+
+            function getCategoryDef(key) {
+                return BLOG_CATEGORIES.find((c) => c.key === key) || BLOG_CATEGORIES[0];
+            }
+
+            function getCategoryLabel(key, lang) {
+                const def = getCategoryDef(key);
+                return (def.labels && (def.labels[lang] || def.labels.en)) || key;
+            }
+
+            // Seed / enrichment metadata for current posts & local preview fallback
+            const SEED_BLOG_POSTS = [
+                {
+                    url: '/compare/best-indoor-climbing-apps/',
+                    lang: 'en',
+                    title: 'Best Indoor Climbing Apps (2025 Review): Training & Terminology',
+                    date: '2026-12-26T12:00:00+00:00',
+                    readTime: '4 min read',
+                    category: 'Comparisons',
+                    categoryColor: '#4583E2',
+                    excerpt: 'Discover the best indoor climbing apps for bouldering, training, route tracking, and hold recognition. Compare Crimpd, Kaya, Slabby, and Toplogger.',
+                    coverImage: '/assets/blog/best-indoor-climbing-apps-cover.webp',
+                    fallbackImage: '/assets/holds/hold_types.webp',
+                    author: { name: 'Slabby Team', avatar: '/icon.png' }
+                },
+                {
+                    url: '/es/comparativas/mejores-apps-de-escalada/',
+                    lang: 'es',
+                    title: 'Mejores Apps de Escalada (2025): Guía Definitiva de Rocódromo',
+                    date: '2026-12-26T12:00:00+00:00',
+                    readTime: '4 min de lectura',
+                    category: 'Comparativas',
+                    categoryColor: '#4583E2',
+                    excerpt: 'Descubre las mejores apps de escalada para entrenar, registrar bloques y aprender vocabulario. Comparativa real con pros, contras y precios.',
+                    coverImage: '/assets/blog/best-indoor-climbing-apps-cover.webp',
+                    fallbackImage: '/assets/holds/hold_types.webp',
+                    author: { name: 'Slabby Team', avatar: '/icon.png' }
+                },
+                {
+                    url: '/guides/climbing-hold-types/',
+                    lang: 'en',
+                    title: '10 Tipos de Presas de Escalada: Guía Visual de Agarres',
+                    date: '2026-10-31T12:00:00+00:00',
+                    readTime: '8 min read',
+                    category: 'Hold Types & Grips',
+                    categoryColor: '#FF5C4D',
+                    excerpt: 'Master all 10 rock climbing hold types—from jugs and crimps to slopers, volumes, and gastons. Includes Slabby flashcards, real gym photos, and grip biomechanics.',
+                    coverImage: '/assets/blog/climbing-hold-types-cover.webp',
+                    fallbackImage: '/assets/holds/hold_types.webp',
+                    author: { name: 'Slabby Team', avatar: '/icon.png' }
+                }
+            ];
+
+            const NON_ARTICLE_PATHS = new Set([
+                '/', '/index.html', '/blog/', '/blog', '/es/blog/', '/es/blog',
+                '/reviews/', '/reviews', '/terms/', '/terms',
+                '/privacypolicy/', '/privacypolicy', '/delete-account/', '/delete-account',
+                '/404.html'
+            ]);
+
+            function normalizePath(rawUrl) {
+                if (!rawUrl) return '';
+                try {
+                    const u = new URL(rawUrl, window.location.origin);
+                    let p = u.pathname;
+                    p = p.replace(/\/index\.html$/i, '/');
+                    if (!p.endsWith('/') && !/\.[a-z0-9]+$/i.test(p)) p += '/';
+                    return p;
+                } catch (e) {
+                    return rawUrl;
+                }
+            }
+
+            function isArticlePath(pathname) {
+                const p = normalizePath(pathname);
+                if (!p || NON_ARTICLE_PATHS.has(p)) return false;
+                if (/(^|\/)(terms|privacypolicy|delete-account|reviews|assets|404)(\/|$)/i.test(p)) return false;
+                if (/^\/([a-z]{2})\/?$/i.test(p)) return false;
+                if (/^\/([a-z]{2})\/blog\/?$/i.test(p)) return false;
+                if (/\.(xml|txt|json|png|jpe?g|webp|svg|ico|css|js|webmanifest)$/i.test(p)) return false;
+                return true;
+            }
+
+            // Detect language strictly from URL prefix (no 2-letter prefix => EN; /es/... => ES; future /fr/... => FR)
+            function detectLangFromUrl(pathname, explicitLang) {
+                const p = normalizePath(pathname);
+                const m = p.match(/^\/([a-z]{2})\//i);
+                if (m) return m[1].toLowerCase();
+                if (explicitLang) {
+                    const clean = String(explicitLang).trim().toLowerCase().split(/[-_]/)[0];
+                    if (/^[a-z]{2}$/.test(clean)) return clean;
+                }
+                return 'en';
+            }
+
+            function cleanTitle(rawTitle) {
+                return String(rawTitle || '').replace(/\s*[\|\-—]\s*Slabby\s*$/i, '').trim();
+            }
+
+            function titleFromSlug(pathname) {
+                const segs = normalizePath(pathname).split('/').filter(Boolean);
+                const last = segs[segs.length - 1] || 'Article';
+                return last
+                    .replace(/\.html$/i, '')
+                    .replace(/[-_]+/g, ' ')
+                    .replace(/\b\w/g, (c) => c.toUpperCase());
+            }
+
+            // Map any URL (EN root folders, /es/* folders, future /{lang}/* folders, or legacy /blog/*) to its canonical category key
+            function detectCategoryKey(pathname, explicitCategory) {
+                const p = normalizePath(pathname).toLowerCase();
+                // Strip leading 2-letter language folder (/es/, /fr/, /de/, /pt/, etc.)
+                const withoutLang = p.replace(/^\/[a-z]{2}\//, '/');
+                const segs = withoutLang.split('/').filter(Boolean);
+                const folder = segs[0] || '';
+
+                if (/^(compare|comparativas?|comparisons?|comparatifs?|comparativos?|vergleiche?)$/.test(folder)) return 'compare';
+                if (/^(guides?|guias?|ratgeber|tips?|consejos?|training|entrenamiento)$/.test(folder)) return 'guides';
+                if (/^(tools?|herramientas?|outils?|werkzeuge?|ferramentas?)$/.test(folder)) return 'tools';
+                if (/^(glossary|glosario|glossaire|glossar|vocabulario|terminology)$/.test(folder)) return 'glossary';
+                if (/^(features?|funciones?|funcion|fonctionnalites?|funktionen|recursos?)$/.test(folder)) return 'features';
+
+                const hint = `${withoutLang} ${String(explicitCategory || '').toLowerCase()}`;
+                if (/(compar|vs-|best-.*-apps|mejores-apps)/.test(hint)) return 'compare';
+                if (/(tool|herramienta|calculator|calculadora|converter|conversor|outil|werkzeug|ferramenta)/.test(hint)) return 'tools';
+                if (/(glossar|glosario|glossaire|dictionary|diccionario|terminolog|vocabular)/.test(hint)) return 'glossary';
+                if (/(feature|funcion|fonctionnalit|funktion|recurso)/.test(hint)) return 'features';
+                if (/(guide|guia|hold-types|beta|tip|consejo)/.test(hint)) return 'guides';
+
+                return 'guides';
+            }
+
+            function inferCategory(pathname, lang, explicitCategory) {
+                const categoryKey = detectCategoryKey(pathname, explicitCategory);
+                const def = getCategoryDef(categoryKey);
+                if (explicitCategory && String(explicitCategory).trim()) {
+                    return { key: categoryKey, label: String(explicitCategory).trim(), color: def.color };
+                }
+                return { key: categoryKey, label: getCategoryLabel(categoryKey, lang), color: def.color };
+            }
+
+            function formatDateDisplay(isoDate, lang) {
+                if (!isoDate) return '';
+                const d = new Date(isoDate);
+                if (Number.isNaN(d.getTime())) return '';
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+                try {
+                    return d.toLocaleDateString(t.locale || 'en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                } catch (e) {
+                    return isoDate.slice(0, 10);
+                }
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function normalizePost(raw) {
+                const url = normalizePath(raw.url || raw.slug);
+                const lang = detectLangFromUrl(url, raw.lang);
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+                const cat = inferCategory(url, lang, raw.category);
+                const authorName = typeof raw.author === 'string'
+                    ? (raw.author || 'Slabby Team')
+                    : (raw.author && raw.author.name ? raw.author.name : 'Slabby Team');
+                const authorAvatar = (raw.author && raw.author.avatar) ? raw.author.avatar : '/icon.png';
+
+                return {
+                    url,
+                    lang,
+                    title: cleanTitle(raw.title) || titleFromSlug(url),
+                    date: raw.date || '',
+                    readTime: raw.readTime || t.defaultReadTime,
+                    categoryKey: raw.categoryKey || cat.key,
+                    category: cat.label,
+                    categoryColor: raw.categoryColor || cat.color,
+                    excerpt: raw.excerpt || raw.description || '',
+                    coverImage: raw.coverImage || '/assets/blog/climbing-hold-types-cover.webp',
+                    hasCustomCover: Boolean(raw.coverImage),
+                    fallbackImage: raw.fallbackImage || '/assets/holds/hold_types.webp',
+                    author: { name: authorName, avatar: authorAvatar },
+                    needsEnrichment: !raw.coverImage || !raw.date || !(raw.excerpt || raw.description) || !cleanTitle(raw.title)
+                };
+            }
+
+            function mergePosts(baseMap, incomingList) {
+                incomingList.forEach((raw) => {
+                    const url = normalizePath(raw.url || raw.slug);
+                    if (!isArticlePath(url)) return;
+                    const normalized = normalizePost(raw);
+                    const existing = baseMap.get(url);
+                    if (!existing) {
+                        baseMap.set(url, normalized);
+                    } else {
+                        baseMap.set(url, {
+                            ...existing,
+                            title: (existing.title && existing.title !== titleFromSlug(url)) ? existing.title : normalized.title,
+                            date: existing.date || normalized.date,
+                            readTime: existing.readTime || normalized.readTime,
+                            categoryKey: existing.categoryKey || normalized.categoryKey,
+                            category: existing.category || normalized.category,
+                            categoryColor: existing.categoryColor || normalized.categoryColor,
+                            excerpt: existing.excerpt || normalized.excerpt,
+                            coverImage: existing.hasCustomCover ? existing.coverImage : normalized.coverImage,
+                            hasCustomCover: existing.hasCustomCover || normalized.hasCustomCover,
+                            needsEnrichment: existing.needsEnrichment && normalized.needsEnrichment
+                        });
+                    }
+                });
+            }
+
+            function readJekyllPosts() {
+                const el = document.getElementById('slabby-jekyll-posts-data');
+                if (!el) return [];
+                try {
+                    const parsed = JSON.parse(el.textContent || '[]');
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            async function discoverFromSitemap(postsMap) {
+                try {
+                    const res = await fetch('/sitemap.xml', { cache: 'no-cache' });
+                    if (!res.ok) return false;
+                    const xmlText = await res.text();
+                    const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+                    const urlNodes = Array.from(doc.querySelectorAll('url'));
+                    let added = false;
+
+                    urlNodes.forEach((node) => {
+                        const loc = node.querySelector('loc')?.textContent?.trim();
+                        const lastmod = node.querySelector('lastmod')?.textContent?.trim() || '';
+                        if (!loc) return;
+                        const path = normalizePath(loc);
+                        if (!isArticlePath(path)) return;
+                        if (!postsMap.has(path)) {
+                            mergePosts(postsMap, [{ url: path, date: lastmod }]);
+                            added = true;
+                        } else if (lastmod && !postsMap.get(path).date) {
+                            postsMap.get(path).date = lastmod;
+                            added = true;
+                        }
+                    });
+                    return added;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            async function enrichPostMetadata(post) {
+                const cacheKey = 'slabby_post_meta_v1:' + post.url;
+                try {
+                    const cached = sessionStorage.getItem(cacheKey);
+                    if (cached) {
+                        const meta = JSON.parse(cached);
+                        Object.assign(post, meta, { needsEnrichment: false });
+                        return true;
+                    }
+                } catch (e) {}
+
+                try {
+                    const res = await fetch(post.url);
+                    if (!res.ok) return false;
+                    const html = await res.text();
+                    const doc = new DOMParser().parseFromString(html, 'text/html');
+                    const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute('content');
+                    const docTitle = doc.querySelector('title')?.textContent;
+                    const desc = doc.querySelector('meta[name="description"]')?.getAttribute('content')
+                        || doc.querySelector('meta[property="og:description"]')?.getAttribute('content');
+                    const ogImg = doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
+                    const pubTime = doc.querySelector('meta[property="article:published_time"]')?.getAttribute('content')
+                        || doc.querySelector('time[datetime]')?.getAttribute('datetime');
+                    const readMatch = html.match(/<span>\s*(\d+\s+min(?:\s+de\s+lectura|\s+read))\s*<\/span>/i);
+
+                    const updates = {};
+                    const resolvedTitle = cleanTitle(ogTitle || docTitle);
+                    if (resolvedTitle) updates.title = resolvedTitle;
+                    if (desc) updates.excerpt = desc.trim();
+                    if (ogImg) {
+                        try {
+                            const u = new URL(ogImg, window.location.origin);
+                            updates.coverImage = (u.hostname === 'slabby.co' || u.hostname === 'www.slabby.co') ? u.pathname : ogImg;
+                            updates.hasCustomCover = true;
+                        } catch (e) {
+                            updates.coverImage = ogImg;
+                            updates.hasCustomCover = true;
+                        }
+                    }
+                    if (pubTime) updates.date = pubTime;
+                    if (readMatch) updates.readTime = readMatch[1];
+
+                    Object.assign(post, updates, { needsEnrichment: false });
+                    try { sessionStorage.setItem(cacheKey, JSON.stringify(updates)); } catch (e) {}
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function getAvailableLanguages(postsMap) {
+                const langs = ['en', 'es'];
+                postsMap.forEach((post) => {
+                    if (post.lang && !langs.includes(post.lang)) langs.push(post.lang);
+                });
+                return window.SlabbyLangSwitcher
+                    ? window.SlabbyLangSwitcher.sortLangs(langs)
+                    : langs;
+            }
+
+            function getInitialLanguage(availableLangs) {
+                const params = new URLSearchParams(window.location.search);
+                const queryLang = (params.get('lang') || '').trim().toLowerCase();
+                if (queryLang && availableLangs.includes(queryLang)) return queryLang;
+
+                try {
+                    if (document.referrer) {
+                        const refUrl = new URL(document.referrer);
+                        const refLang = detectLangFromUrl(refUrl.pathname);
+                        if (refLang !== 'en' && availableLangs.includes(refLang)) return refLang;
+                    }
+                } catch (e) {}
+
+                try {
+                    const saved = (localStorage.getItem('slabby_blog_lang') || '').trim().toLowerCase();
+                    if (saved && availableLangs.includes(saved)) return saved;
+                } catch (e) {}
+
+                return 'en';
+            }
+
+            function translateBlogPageChrome(lang) {
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+                document.documentElement.lang = lang;
+                document.title = t.pageTitle;
+
+                const heroTitle = document.getElementById('blog-hero-title');
+                const heroSubtitle = document.getElementById('blog-hero-subtitle');
+                const feedTitle = document.getElementById('blog-feed-title');
+                const feedSubtitle = document.getElementById('blog-feed-subtitle');
+                const homeCrumbSpan = document.querySelector('.slabby-breadcrumb-list li:first-child a span');
+
+                if (heroTitle) heroTitle.textContent = t.heroTitle;
+                if (heroSubtitle) heroSubtitle.textContent = t.heroSubtitle;
+                if (feedTitle) feedTitle.textContent = t.feedTitle;
+                if (feedSubtitle) feedSubtitle.textContent = t.feedSubtitle;
+                if (homeCrumbSpan) homeCrumbSpan.textContent = t.homeCrumb;
+
+                const bottomCta = document.getElementById('blog-bottom-cta');
+                if (bottomCta) {
+                    const eyebrowEl = bottomCta.querySelector('span');
+                    const h3El = bottomCta.querySelector('h3');
+                    const pEl = bottomCta.querySelector('p');
+                    if (eyebrowEl) eyebrowEl.textContent = t.ctaEyebrow;
+                    if (h3El) h3El.textContent = t.ctaTitle;
+                    if (pEl) pEl.textContent = t.ctaDescription;
+                }
+            }
+
+            function renderFeaturedPost(post, lang) {
+                const container = document.getElementById('featured-post-container');
+                if (!container) return;
+                if (!post) {
+                    container.classList.add('hidden');
+                    container.innerHTML = '';
+                    return;
+                }
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+                const dateLabel = formatDateDisplay(post.date, lang);
+                container.classList.remove('hidden');
+                container.innerHTML = `
+                    <div class="slabby-static-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF5C4D]">
+                                    <i class="fa-solid fa-fire text-xs"></i>
+                                    ${escapeHtml(t.featuredBadge)}
+                                </span>
+                                <span class="text-xs font-medium text-gray-400">·</span>
+                                <span class="text-xs font-semibold text-[#3E5479] uppercase tracking-wider">${escapeHtml(post.category)}</span>
+                            </div>
+
+                            <h2 class="titles text-2xl sm:text-3xl font-extrabold text-[#111111] leading-snug">
+                                <a href="${escapeHtml(post.url)}" class="hover:text-[#4583E2] transition-colors">
+                                    ${escapeHtml(post.title)}
+                                </a>
+                            </h2>
+
+                            <p class="text-[#3E5479] text-sm sm:text-base leading-relaxed">
+                                ${escapeHtml(post.excerpt)}
+                            </p>
+
+                            <div class="flex items-center gap-3.5 pt-3">
+                                <div class="slabby-circular-btn slabby-circular-btn--static w-12 h-12 flex-shrink-0 p-0">
+                                    <img src="${escapeHtml(post.author.avatar)}" alt="${escapeHtml(post.author.name)}" class="w-full h-full object-cover rounded-full" />
+                                </div>
+                                <div>
+                                    <div class="font-bold text-[#111111] text-sm">${escapeHtml(post.author.name)}</div>
+                                    <div class="text-xs text-[#3E5479] flex items-center gap-1.5">
+                                        ${dateLabel ? `<time datetime="${escapeHtml(post.date)}">${escapeHtml(dateLabel)}</time><span>·</span>` : ''}
+                                        <span>${escapeHtml(post.readTime)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-3">
+                                <a href="${escapeHtml(post.url)}" class="slabby-tactile-btn slabby-btn-primary">
+                                    <span>${escapeHtml(t.readFull)}</span>
+                                    <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 order-first lg:order-last">
+                            <a href="${escapeHtml(post.url)}" class="block rounded-2xl overflow-hidden card-cover-container border border-gray-200/80 aspect-[16/10] group">
+                                <img
+                                    src="${escapeHtml(post.coverImage)}"
+                                    alt="${escapeHtml(post.title)}"
+                                    class="w-full h-full object-cover card-cover-img"
+                                    onerror="this.onerror=null; this.src='${escapeHtml(post.fallbackImage)}'; this.className='w-full h-full object-contain p-8 card-cover-img bg-slate-900';"
+                                />
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function getInitialCategory() {
+                const params = new URLSearchParams(window.location.search);
+                const queryCat = (params.get('cat') || '').trim().toLowerCase();
+                if (queryCat && VALID_CATEGORY_KEYS.has(queryCat)) return queryCat;
+                return 'all';
+            }
+
+            function renderCategoryFilters(langPosts, lang, activeCategory, onSelectCategory) {
+                const container = document.getElementById('blog-category-filters');
+                if (!container) return;
+
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+                container.setAttribute('aria-label', t.filterAriaLabel);
+
+                const counts = { all: langPosts.length };
+                BLOG_CATEGORIES.forEach((cat) => {
+                    if (cat.key !== 'all') counts[cat.key] = 0;
+                });
+                langPosts.forEach((post) => {
+                    const key = VALID_CATEGORY_KEYS.has(post.categoryKey) ? post.categoryKey : detectCategoryKey(post.url, post.category);
+                    counts[key] = (counts[key] || 0) + 1;
+                });
+
+                container.innerHTML = BLOG_CATEGORIES.map((cat) => {
+                    const isActive = cat.key === activeCategory;
+                    const variantClass = isActive ? 'slabby-btn-primary' : 'slabby-btn-secondary';
+                    const label = getCategoryLabel(cat.key, lang);
+                    const count = counts[cat.key] || 0;
+                    const iconStyle = isActive ? '' : ` style="color: ${escapeHtml(cat.color)};"`;
+
+                    return `
+                        <button
+                            type="button"
+                            class="slabby-tactile-btn ${variantClass} slabby-cat-filter-btn"
+                            data-category-key="${escapeHtml(cat.key)}"
+                            aria-pressed="${isActive ? 'true' : 'false'}"
+                        >
+                            <i class="${escapeHtml(cat.icon)}" aria-hidden="true"${iconStyle}></i>
+                            <span>${escapeHtml(label)}</span>
+                            <span class="slabby-cat-filter-count">${count}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('button[data-category-key]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const nextCat = btn.getAttribute('data-category-key') || 'all';
+                        if (nextCat !== activeCategory) {
+                            onSelectCategory(nextCat);
+                        }
+                    });
+                });
+            }
+
+            function renderPostsGrid(posts, lang, activeCategory, onResetCategory) {
+                const gridContainer = document.getElementById('blog-posts-grid');
+                const countIndicator = document.getElementById('posts-count-indicator');
+                const t = BLOG_I18N[lang] || BLOG_I18N.en;
+
+                if (countIndicator) {
+                    countIndicator.textContent = posts.length === 1 ? t.showingOne : t.showingMany(posts.length);
+                }
+
+                if (!gridContainer) return;
+
+                if (!posts.length) {
+                    const isCategoryFiltered = activeCategory && activeCategory !== 'all';
+                    const catLabel = getCategoryLabel(activeCategory, lang);
+                    const heading = isCategoryFiltered ? t.emptyCategoryTitle(catLabel) : t.emptyTitle;
+                    const body = isCategoryFiltered ? t.emptyCategoryBody : t.emptyBody;
+
+                    gridContainer.innerHTML = `
+                        <div class="col-span-full slabby-static-card p-10 text-center">
+                            <h4 class="titles text-xl font-extrabold text-[#111111] mb-2">${escapeHtml(heading)}</h4>
+                            <p class="text-sm text-[#3E5479] max-w-md mx-auto">${escapeHtml(body)}</p>
+                            ${isCategoryFiltered ? `
+                                <div class="mt-6">
+                                    <button type="button" id="slabby-reset-category-btn" class="slabby-tactile-btn slabby-btn-primary">
+                                        <i class="fa-solid fa-layer-group text-sm" aria-hidden="true"></i>
+                                        <span>${escapeHtml(t.viewAllArticles)}</span>
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+
+                    if (isCategoryFiltered && typeof onResetCategory === 'function') {
+                        const resetBtn = document.getElementById('slabby-reset-category-btn');
+                        if (resetBtn) {
+                            resetBtn.addEventListener('click', () => onResetCategory());
+                        }
+                    }
+                    return;
+                }
+
+                gridContainer.innerHTML = posts.map((post) => {
+                    const dateLabel = formatDateDisplay(post.date, lang);
+                    return `
+                        <article class="slabby-tactile-card slabby-tactile-card--flush flex flex-col justify-between overflow-hidden" onclick="window.location.href='${escapeHtml(post.url)}'">
+                            <div class="slabby-tactile-card__inner">
+                                <a href="${escapeHtml(post.url)}" class="block card-cover-container aspect-[16/10] overflow-hidden">
+                                    <img
+                                        src="${escapeHtml(post.coverImage)}"
+                                        alt="${escapeHtml(post.title)}"
+                                        loading="lazy"
+                                        class="w-full h-full object-cover card-cover-img"
+                                        onerror="this.onerror=null; this.src='${escapeHtml(post.fallbackImage)}'; this.className='w-full h-full object-contain p-6 card-cover-img bg-slate-900';"
+                                    />
+                                </a>
+
+                                <div class="p-6">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span class="text-xs font-bold uppercase tracking-wider" style="color: ${escapeHtml(post.categoryColor)}">
+                                            ${escapeHtml(post.category)}
+                                        </span>
+                                        <span class="text-xs text-gray-400 font-medium">
+                                            ${escapeHtml(post.readTime)}
+                                        </span>
+                                    </div>
+
+                                    <h3 class="titles text-lg sm:text-xl font-bold text-gray-900 leading-snug mb-2.5">
+                                        <a href="${escapeHtml(post.url)}" class="hover:text-[#4583E2] transition-colors">
+                                            ${escapeHtml(post.title)}
+                                        </a>
+                                    </h3>
+
+                                    <p class="text-sm text-gray-600 line-clamp-3 leading-relaxed mb-4">
+                                        ${escapeHtml(post.excerpt)}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="px-6 pb-6 pt-0 border-t border-gray-100 flex items-center justify-between mt-auto">
+                                <div class="flex items-center gap-3 pt-4">
+                                    <img src="${escapeHtml(post.author.avatar)}" alt="${escapeHtml(post.author.name)}" class="w-10 h-10 rounded-full object-cover border-0 p-0 shadow-none" />
+                                    <div>
+                                        <div class="text-xs font-bold text-gray-900">${escapeHtml(post.author.name)}</div>
+                                        <div class="text-xs text-gray-400">${escapeHtml(dateLabel || post.readTime)}</div>
+                                    </div>
+                                </div>
+                                <a href="${escapeHtml(post.url)}" class="pt-4 text-[#4583E2] hover:text-blue-700 font-bold text-xs inline-flex items-center gap-1" aria-label="${escapeHtml(t.readAction)} ${escapeHtml(post.title)}">
+                                    <span>${escapeHtml(t.readAction)}</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </a>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            document.addEventListener('DOMContentLoaded', async () => {
+                const postsMap = new Map();
+                // 1. Load Jekyll build-time discovered pages (all articles across any folder/language)
+                mergePosts(postsMap, readJekyllPosts());
+                // 2. Merge seed/enrichment posts (ensures rich metadata & local preview parity)
+                mergePosts(postsMap, SEED_BLOG_POSTS);
+
+                // SEO clean URL routing: redirect legacy /blog/?lang=es -> /es/blog/
+                const initParams = new URLSearchParams(window.location.search);
+                const legacyLangParam = (initParams.get('lang') || '').trim().toLowerCase();
+                if ('es' === 'en' && legacyLangParam === 'es') {
+                    const catKeep = initParams.get('cat');
+                    const dest = '/es/blog/' + (catKeep ? ('?cat=' + encodeURIComponent(catKeep)) : '');
+                    window.location.replace(dest);
+                    return;
+                }
+                let activeLang = 'es';
+                let activeCategory = getInitialCategory();
+
+                function renderAll(updateUrl) {
+                    const availableLangs = getAvailableLanguages(postsMap);
+                    if (!availableLangs.includes(activeLang)) activeLang = availableLangs[0] || 'en';
+                    if (!VALID_CATEGORY_KEYS.has(activeCategory)) activeCategory = 'all';
+
+                    translateBlogPageChrome(activeLang);
+
+                    const langPosts = Array.from(postsMap.values())
+                        .filter((post) => post.lang === activeLang)
+                        .sort((a, b) => {
+                            const ta = a.date ? new Date(a.date).getTime() : 0;
+                            const tb = b.date ? new Date(b.date).getTime() : 0;
+                            return (tb || 0) - (ta || 0);
+                        });
+
+                    const visiblePosts = activeCategory === 'all'
+                        ? langPosts
+                        : langPosts.filter((post) => {
+                            const key = VALID_CATEGORY_KEYS.has(post.categoryKey)
+                                ? post.categoryKey
+                                : detectCategoryKey(post.url, post.category);
+                            return key === activeCategory;
+                        });
+
+                    renderFeaturedPost(langPosts[0] || null, activeLang);
+                    renderCategoryFilters(langPosts, activeLang, activeCategory, (nextCategory) => {
+                        activeCategory = nextCategory;
+                        renderAll(true);
+                    });
+                    renderPostsGrid(visiblePosts, activeLang, activeCategory, () => {
+                        activeCategory = 'all';
+                        renderAll(true);
+                    });
+
+                    if (window.SlabbyLangSwitcher) {
+                        window.SlabbyLangSwitcher.renderBlogMode(availableLangs, activeLang, (nextLang) => {
+                            if (nextLang === activeLang) return;
+                            try { localStorage.setItem('slabby_blog_lang', nextLang); } catch (e) {}
+                            const catSuffix = (activeCategory && activeCategory !== 'all')
+                                ? ('?cat=' + encodeURIComponent(activeCategory))
+                                : '';
+                            if (nextLang === 'en') {
+                                window.location.href = '/blog/' + catSuffix;
+                                return;
+                            }
+                            if (nextLang === 'es') {
+                                window.location.href = '/es/blog/' + catSuffix;
+                                return;
+                            }
+                            activeLang = nextLang;
+                            renderAll(true);
+                        });
+                    }
+
+                    if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
+                        const url = new URL(window.location.href);
+                        url.searchParams.delete('lang');
+                        if (activeCategory === 'all') {
+                            url.searchParams.delete('cat');
+                        } else {
+                            url.searchParams.set('cat', activeCategory);
+                        }
+                        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+                    }
+                }
+
+                renderAll(false);
+
+                // 3. Background discovery via /sitemap.xml (catches any static HTML pages without Jekyll front matter)
+                const discoveredNew = await discoverFromSitemap(postsMap);
+                if (discoveredNew) renderAll(false);
+
+                // 4. Background metadata enrichment for newly auto-generated posts missing coverImage/date/excerpt in front matter
+                const toEnrich = Array.from(postsMap.values()).filter((p) => p.needsEnrichment);
+                if (toEnrich.length > 0) {
+                    await Promise.all(toEnrich.map((p) => enrichPostMetadata(p)));
+                    renderAll(false);
+                }
+            });
+        })();
+    </script>
+    <script src="/acciones.js"></script>
+</body>
+</html>

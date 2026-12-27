@@ -6,6 +6,8 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/blog/"/>
   </url>
   <url>
     <loc>https://slabby.co/delete-account/</loc>
@@ -78,5 +80,13 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/"/>
+  </url>
+  <url>
+    <loc>https://slabby.co/es/blog/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/blog/"/>
   </url>
 </urlset>

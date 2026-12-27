@@ -1,8 +1,12 @@
 ---
 layout: null
 is_home: false
-title: "Slabby Blog — Climbing Guides, Beta, Terminology & Gym Tips"
-description: "Explore the official Slabby climbing blog. Master rock climbing hold types, grip biomechanics, gym vocabulary, interactive flashcards, and beta to crush your climbing projects."
+lang: en
+translation_group: blog
+alt_en: /blog/
+alt_es: /es/blog/
+title: "Slabby Blog — Climbing Guides, Hold Types & Beta Tips"
+description: "Explore practical climbing guides, rock climbing hold types, bouldering terminology, gym beta tips, and honest climbing app comparisons from Slabby."
 permalink: /blog/
 ---
 <!DOCTYPE html>
@@ -11,9 +15,14 @@ permalink: /blog/
     {% include google-analytics.html %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slabby Blog — Climbing Guides, Beta, Terminology & Gym Tips</title>
+    <title>Slabby Blog — Climbing Guides, Hold Types &amp; Beta Tips</title>
     <meta name="description" content="Explore the official Slabby climbing blog. Master rock climbing hold types, grip biomechanics, gym vocabulary, interactive flashcards, and beta to crush your climbing projects.">
+    <meta name="robots" content="index, follow">
+    <meta name="slabby-translation-group" content="blog">
     <link rel="canonical" href="https://slabby.co/blog/">
+    <link rel="alternate" hreflang="en" href="https://slabby.co/blog/">
+    <link rel="alternate" hreflang="es" href="https://slabby.co/es/blog/">
+    <link rel="alternate" hreflang="x-default" href="https://slabby.co/blog/">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -69,44 +78,85 @@ permalink: /blog/
 
     <!-- Schema.org JSON-LD (CollectionPage & Blog Structured Data) -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Blog",
+      "@id": "https://slabby.co/blog/#blog",
+      "name": "Slabby Climbing Blog",
+      "inLanguage": "en",
+      "url": "https://slabby.co/blog/",
+      "description": "Practical rock climbing and bouldering guides covering hold types, grip biomechanics, gym terminology, beta tips, and climbing app comparisons.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Slabby",
+        "url": "https://slabby.co",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://slabby.co/icon.png"
+        }
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://slabby.co/blog/#webpage",
+      "url": "https://slabby.co/blog/",
+      "name": "Slabby Climbing Blog",
+      "inLanguage": "en",
+      "description": "Practical rock climbing and bouldering guides covering hold types, grip biomechanics, gym terminology, beta tips, and climbing app comparisons.",
+      "isPartOf": {
+        "@id": "https://slabby.co/#website"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "10 Climbing Hold Types Explained (Visual Grip Guide)",
+            "url": "https://slabby.co/guides/climbing-hold-types/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Best Indoor Climbing Apps for Boulderers",
+            "url": "https://slabby.co/compare/best-indoor-climbing-apps/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-          "@type": "Blog",
-          "@id": "https://slabby.co/blog/#blog",
-          "name": "Slabby Climbing Blog",
-          "url": "https://slabby.co/blog/",
-          "description": "Master climbing vocabulary, hold types, gym beta, and climbing flashcards with Slabby.",
-          "publisher": {
-            "@type": "Organization",
-            "name": "Slabby",
-            "url": "https://slabby.co",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://slabby.co/icon.png"
-            }
+          "@type": "Question",
+          "name": "What topics does the Slabby Climbing Blog cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We publish practical, climber-to-climber guides on rock climbing hold types (jugs, crimps, slopers, pinches, pockets, volumes, gastons, underclings, sidepulls), bouldering terminology, gym beta reading, and honest climbing app comparisons."
           }
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://slabby.co/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Blog",
-              "item": "https://slabby.co/blog/"
-            }
-          ]
+          "@type": "Question",
+          "name": "Are these guides good for beginner indoor boulderers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every guide starts with a 10-second Quick Summary (TL;DR), avoids unnecessary jargon, and focuses on actionable body-position and grip cues you can apply on V0–V6 indoor boulders immediately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I practice the terms from the blog interactively?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Every hold and movement concept covered in our guides is available as spaced-repetition flashcards with native audio and quick memory quizzes inside the free Slabby mobile app (iOS & Android)."
+          }
         }
       ]
     }
+  ]
+}
     </script>
 
     <style>
@@ -263,6 +313,42 @@ permalink: /blog/
             <!-- Grid of Cards (Rendered dynamically for selected language & category) -->
             <div id="blog-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Articles injected automatically -->
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             3B. SEO HUB SUMMARY, STATIC GUIDE LINKS & FAQ (EN)
+             ======================================================== -->
+        <section id="blog-seo-hub" class="mt-20 pt-12 border-t border-[#E5E9F0] space-y-12">
+            <div class="max-w-3xl mx-auto text-center space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#4583E2]">CLIMBING KNOWLEDGE HUB</span>
+                <h2 class="titles text-2xl sm:text-3xl font-extrabold text-[#111111]">
+                    Practical Guides to Climbing Holds, Gym Beta &amp; Bouldering Apps
+                </h2>
+                <p class="text-sm sm:text-base text-[#3E5479] leading-relaxed">
+                    Whether you are working your first V1 at an indoor bouldering gym or dialing in technique on V5 overhangs, understanding <strong>climbing hold types</strong>, <strong>grip biomechanics</strong>, and <strong>gym terminology</strong> removes the guesswork from reading routes. Every article in the Slabby Climbing Blog pairs plain-English explanations with actionable on-the-wall cues.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="/guides/climbing-hold-types/" class="slabby-static-card p-6 hover:border-[#4583E2] transition-colors space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#4583E2]">Pillar Guide</span>
+                    <h3 class="titles text-lg font-extrabold text-[#111111]">10 Climbing Hold Types Explained (Visual Grip Guide)</h3>
+                    <p class="text-sm text-[#3E5479]">Quick TL;DR cheat sheet + interactive flashcards covering jugs, crimps, edges, slopers, pinches, pockets, volumes, gastons, underclings, and sidepulls.</p>
+                </a>
+                <a href="/compare/best-indoor-climbing-apps/" class="slabby-static-card p-6 hover:border-[#4583E2] transition-colors space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#4583E2]">App Comparison</span>
+                    <h3 class="titles text-lg font-extrabold text-[#111111]">Best Indoor Climbing Apps for Boulderers</h3>
+                    <p class="text-sm text-[#3E5479]">Side-by-side breakdown of Slabby, Crimpd, Kaya, Toplogger, and Vertical-Life with honest pros, cons, and best-for recommendations.</p>
+                </a>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="titles text-xl sm:text-2xl font-extrabold text-[#111111] text-center">Blog FAQs</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="slabby-static-card p-5 space-y-2"><h4 class="titles text-base font-bold text-[#111111]">What topics does the Slabby Climbing Blog cover?</h4><p class="text-sm text-[#3E5479] leading-relaxed">We publish practical, climber-to-climber guides on rock climbing hold types (jugs, crimps, slopers, pinches, pockets, volumes, gastons, underclings, sidepulls), bouldering terminology, gym beta reading, and honest climbing app comparisons.</p></div><div class="slabby-static-card p-5 space-y-2"><h4 class="titles text-base font-bold text-[#111111]">Are these guides good for beginner indoor boulderers?</h4><p class="text-sm text-[#3E5479] leading-relaxed">Yes. Every guide starts with a 10-second Quick Summary (TL;DR), avoids unnecessary jargon, and focuses on actionable body-position and grip cues you can apply on V0–V6 indoor boulders immediately.</p></div><div class="slabby-static-card p-5 space-y-2"><h4 class="titles text-base font-bold text-[#111111]">Can I practice the terms from the blog interactively?</h4><p class="text-sm text-[#3E5479] leading-relaxed">Yes! Every hold and movement concept covered in our guides is available as spaced-repetition flashcards with native audio and quick memory quizzes inside the free Slabby mobile app (iOS & Android).</p></div>
+                </div>
             </div>
         </section>
 
@@ -976,7 +1062,16 @@ permalink: /blog/
                 // 2. Merge seed/enrichment posts (ensures rich metadata & local preview parity)
                 mergePosts(postsMap, SEED_BLOG_POSTS);
 
-                let activeLang = getInitialLanguage(getAvailableLanguages(postsMap));
+                // SEO clean URL routing: redirect legacy /blog/?lang=es -> /es/blog/
+                const initParams = new URLSearchParams(window.location.search);
+                const legacyLangParam = (initParams.get('lang') || '').trim().toLowerCase();
+                if ('en' === 'en' && legacyLangParam === 'es') {
+                    const catKeep = initParams.get('cat');
+                    const dest = '/es/blog/' + (catKeep ? ('?cat=' + encodeURIComponent(catKeep)) : '');
+                    window.location.replace(dest);
+                    return;
+                }
+                let activeLang = 'en';
                 let activeCategory = getInitialCategory();
 
                 function renderAll(updateUrl) {
@@ -1015,19 +1110,27 @@ permalink: /blog/
 
                     if (window.SlabbyLangSwitcher) {
                         window.SlabbyLangSwitcher.renderBlogMode(availableLangs, activeLang, (nextLang) => {
+                            if (nextLang === activeLang) return;
+                            try { localStorage.setItem('slabby_blog_lang', nextLang); } catch (e) {}
+                            const catSuffix = (activeCategory && activeCategory !== 'all')
+                                ? ('?cat=' + encodeURIComponent(activeCategory))
+                                : '';
+                            if (nextLang === 'en') {
+                                window.location.href = '/blog/' + catSuffix;
+                                return;
+                            }
+                            if (nextLang === 'es') {
+                                window.location.href = '/es/blog/' + catSuffix;
+                                return;
+                            }
                             activeLang = nextLang;
-                            try { localStorage.setItem('slabby_blog_lang', activeLang); } catch (e) {}
                             renderAll(true);
                         });
                     }
 
                     if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
                         const url = new URL(window.location.href);
-                        if (activeLang === 'en') {
-                            url.searchParams.delete('lang');
-                        } else {
-                            url.searchParams.set('lang', activeLang);
-                        }
+                        url.searchParams.delete('lang');
                         if (activeCategory === 'all') {
                             url.searchParams.delete('cat');
                         } else {

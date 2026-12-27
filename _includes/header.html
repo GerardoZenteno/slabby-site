@@ -297,6 +297,8 @@
         var langTitles = document.querySelectorAll('.slabby-lang-popover-title');
 
         if (resBtnSpan) resBtnSpan.textContent = isEs ? 'Recursos' : 'Resources';
+        document.querySelectorAll('a[href="/blog/"], a[href="/es/blog/"]').forEach(function (a) { a.setAttribute('href', isEs ? '/es/blog/' : '/blog/'); });
+        var brandLogo = document.querySelector('nav a.font-cherry-bomb'); if (brandLogo) brandLogo.setAttribute('href', isEs ? '/es/' : '/');
         if (mobResSpan) mobResSpan.textContent = isEs ? 'Recursos' : 'Resources';
         if (deskCtaSpan) deskCtaSpan.textContent = isEs ? 'Empezar' : 'Get Started';
         if (mobCtaSpan) mobCtaSpan.textContent = isEs ? 'Descarga' : 'Download';
