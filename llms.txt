@@ -15,11 +15,13 @@
 - [Reviews — Slabby Climber Testimonials & Community Feedback](https://slabby.co/reviews/): Discover what climbers are saying about Slabby. Read authentic 5-star reviews from App Store and Play Store users learning climbing vocabulary, hold types, and gym beta.
 - [Terms of Service | Slabby](https://slabby.co/terms/)
 - [Best Indoor Climbing Apps (2025 Review): Training & Terminology](https://slabby.co/compare/best-indoor-climbing-apps/): Discover the best indoor climbing apps for bouldering, training, route tracking, and hold recognition. Compare Crimpd, Kaya, Slabby, and Toplogger.
+- [Bouldering Grades: V-Scale vs Font Conversion Chart & Guide](https://slabby.co/compare/bouldering-grades-v-scale-vs-font/): Convert bouldering grades instantly between the V-Scale (Hueco) and Font (Fontainebleau) systems. Includes interactive converter, full chart, and hold tips.
 - [10 Climbing Hold Types Explained (Visual Grip Guide) | Slabby](https://slabby.co/guides/climbing-hold-types/): Master all 10 rock climbing hold types—from jugs and crimps to slopers, volumes, and gastons. Includes Slabby flashcards, real gym photos, and grip biomechanics.
 
 ## Resources (Español)
 - [Acerca de Slabby — Nuestra App, Misión y Atribuciones](https://slabby.co/es/about/): Conoce qué es Slabby, cómo funciona nuestra app de vocabulario de escalada en iOS y Android, y consulta las atribuciones de sonidos, emojis e iconos.
 - [Mejores Apps de Escalada (2025): Guía Definitiva de Rocódromo](https://slabby.co/es/comparativas/mejores-apps-de-escalada/): Descubre las mejores apps de escalada para entrenar, registrar bloques y aprender vocabulario. Comparativa real con pros, contras y precios.
+- [Grados de Boulder: Escala V vs Font (Tabla y Conversor)](https://slabby.co/es/comparativas/grados-boulder-escala-v-vs-font/): Convierte grados de boulder al instante entre la escala V (Hueco) y la escala Font (Fontainebleau). Incluye conversor interactivo, tabla completa y consejos.
 - [10 Tipos de Presas de Escalada: Guía Visual de Agarres | Slabby](https://slabby.co/es/guias/tipos-de-presas-de-escalada/): Domina los 10 tipos de presas de escalada: cazo, regleta, romo, pinza, bidedo, volumen, invertida y gaston. Con flashcards interactivas y fotos reales de rocódromo.
 - [Slabby — Aprende Presas de Escalada, Beta y Vocabulario](https://slabby.co/es/): Domina los tipos de presas de escalada, la biomecánica de agarre y la beta de rocódromo en 5 min/día. Flashcards interactivas y mini-juegos en iOS y Android.
 - [Blog de Slabby — Guías de Escalada, Presas y Beta](https://slabby.co/es/blog/): Guías prácticas de escalada y boulder en español: tipos de presas, biomecánica de agarre, vocabulario de rocódromo y comparativas de apps.

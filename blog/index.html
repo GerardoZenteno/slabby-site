@@ -122,6 +122,12 @@ permalink: /blog/
             "position": 2,
             "name": "Best Indoor Climbing Apps for Boulderers",
             "url": "https://slabby.co/compare/best-indoor-climbing-apps/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Bouldering Grades: V-Scale vs Font Conversion Chart & Guide",
+            "url": "https://slabby.co/compare/bouldering-grades-v-scale-vs-font/"
           }
         ]
       }
@@ -523,7 +529,7 @@ permalink: /blog/
 
             const NON_ARTICLE_PATHS = new Set([
                 '/', '/index.html', '/blog/', '/blog', '/es/blog/', '/es/blog',
-                '/reviews/', '/reviews', '/terms/', '/terms',
+                '/reviews/', '/reviews', '/about/', '/about', '/es/about/', '/es/about', '/terms/', '/terms',
                 '/privacypolicy/', '/privacypolicy', '/delete-account/', '/delete-account',
                 '/404.html'
             ]);
@@ -544,7 +550,7 @@ permalink: /blog/
             function isArticlePath(pathname) {
                 const p = normalizePath(pathname);
                 if (!p || NON_ARTICLE_PATHS.has(p)) return false;
-                if (/(^|\/)(terms|privacypolicy|delete-account|reviews|assets|404)(\/|$)/i.test(p)) return false;
+                if (/(^|\/)(terms|privacypolicy|delete-account|reviews|about|assets|404)(\/|$)/i.test(p)) return false;
                 if (/^\/([a-z]{2})\/?$/i.test(p)) return false;
                 if (/^\/([a-z]{2})\/blog\/?$/i.test(p)) return false;
                 if (/\.(xml|txt|json|png|jpe?g|webp|svg|ico|css|js|webmanifest)$/i.test(p)) return false;

@@ -123,6 +123,12 @@ permalink: /es/blog/
             "position": 2,
             "name": "Mejores Apps de Escalada y Boulder (Comparativa)",
             "url": "https://slabby.co/es/comparativas/mejores-apps-de-escalada/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Grados de Boulder: Escala V vs Font (Tabla y Conversor)",
+            "url": "https://slabby.co/es/comparativas/grados-boulder-escala-v-vs-font/"
           }
         ]
       }
@@ -524,7 +530,7 @@ permalink: /es/blog/
 
             const NON_ARTICLE_PATHS = new Set([
                 '/', '/index.html', '/blog/', '/blog', '/es/blog/', '/es/blog',
-                '/reviews/', '/reviews', '/terms/', '/terms',
+                '/reviews/', '/reviews', '/about/', '/about', '/es/about/', '/es/about', '/terms/', '/terms',
                 '/privacypolicy/', '/privacypolicy', '/delete-account/', '/delete-account',
                 '/404.html'
             ]);
@@ -545,7 +551,7 @@ permalink: /es/blog/
             function isArticlePath(pathname) {
                 const p = normalizePath(pathname);
                 if (!p || NON_ARTICLE_PATHS.has(p)) return false;
-                if (/(^|\/)(terms|privacypolicy|delete-account|reviews|assets|404)(\/|$)/i.test(p)) return false;
+                if (/(^|\/)(terms|privacypolicy|delete-account|reviews|about|assets|404)(\/|$)/i.test(p)) return false;
                 if (/^\/([a-z]{2})\/?$/i.test(p)) return false;
                 if (/^\/([a-z]{2})\/blog\/?$/i.test(p)) return false;
                 if (/\.(xml|txt|json|png|jpe?g|webp|svg|ico|css|js|webmanifest)$/i.test(p)) return false;

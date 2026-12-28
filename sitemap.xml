@@ -105,4 +105,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/about/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/about/"/>
   </url>
+  <url>
+    <loc>https://slabby.co/compare/bouldering-grades-v-scale-vs-font/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/compare/bouldering-grades-v-scale-vs-font/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/comparativas/grados-boulder-escala-v-vs-font/"/>
+  </url>
+  <url>
+    <loc>https://slabby.co/es/comparativas/grados-boulder-escala-v-vs-font/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/compare/bouldering-grades-v-scale-vs-font/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/comparativas/grados-boulder-escala-v-vs-font/"/>
+  </url>
 </urlset>
