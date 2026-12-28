@@ -89,4 +89,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/blog/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/blog/"/>
   </url>
+  <url>
+    <loc>https://slabby.co/about/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/about/"/>
+  </url>
+  <url>
+    <loc>https://slabby.co/es/about/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/about/"/>
+  </url>
 </urlset>

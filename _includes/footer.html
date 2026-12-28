@@ -49,6 +49,14 @@
                     </h4>
                     <ul class="space-y-3 text-xs sm:text-[13px] font-medium text-gray-600 flex flex-col items-center sm:items-start">
                         <li>
+                            <a href="/about/" class="inline-flex items-center gap-2.5 hover:text-black transition-colors group">
+                                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105" style="background-color: rgba(69, 131, 226, 0.14);">
+                                    <i class="fa-solid fa-circle-info text-xs sm:text-sm text-[#4583E2]"></i>
+                                </div>
+                                <span data-footer-i18n="linkAbout">About</span>
+                            </a>
+                        </li>
+                        <li>
                             <a href="/reviews/" rel="nofollow" class="inline-flex items-center gap-2.5 hover:text-black transition-colors group">
                                 <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105" style="background-color: rgba(69, 131, 226, 0.14);">
                                     <i class="fa-solid fa-star text-xs sm:text-sm text-[#4583E2]"></i>
@@ -215,6 +223,7 @@
             tagline: 'Making Better Climbers Since 2026',
             description: 'Master gym beta effortlessly, learn rock climbing terminology with native pronunciation, and build confidence on every wall.',
             colResources: 'Resources',
+            linkAbout: 'About',
             linkReviews: 'Reviews',
             linkBlog: 'Blog',
             linkPrivacy: 'Privacy Policy',
@@ -240,6 +249,7 @@
             tagline: 'Formando Mejores Escaladores Desde 2026',
             description: 'Domina la beta del rocódromo sin esfuerzo, aprende terminología de escalada con pronunciación nativa y gana confianza en cada muro.',
             colResources: 'Recursos',
+            linkAbout: 'Acerca de',
             linkReviews: 'Reseñas',
             linkBlog: 'Blog',
             linkPrivacy: 'Política de Privacidad',
@@ -290,6 +300,10 @@
             if (key && copy[key]) {
                 el.textContent = copy[key];
             }
+        });
+
+        document.querySelectorAll('footer a[href="/about/"], footer a[href="/es/about/"]').forEach(function (a) {
+            a.setAttribute('href', activeLang === 'es' ? '/es/about/' : '/about/');
         });
 
         var container = document.getElementById('slabby-mascot-container');

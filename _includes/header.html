@@ -19,6 +19,7 @@
                             <div class="slabby-card-stack">
                                 {% include tactile-card.html href="/blog/" rel="nofollow" title="Blog" icon="fa-solid fa-newspaper" accent_style="--icon-color-light: #4583E2; --icon-bg-light: rgba(69, 131, 226, 0.14); --icon-color-dark: #60A5FA; --icon-bg-dark: rgba(96, 165, 250, 0.18);" %}
                                 {% include tactile-card.html href="/reviews/" rel="nofollow" title="Reviews" icon="fa-solid fa-star" accent_style="--icon-color-light: #F59E0B; --icon-bg-light: rgba(245, 158, 11, 0.14); --icon-color-dark: #FBBF24; --icon-bg-dark: rgba(251, 191, 36, 0.18);" %}
+                                {% include tactile-card.html href="/about/" title="About" icon="fa-solid fa-circle-info" accent_style="--icon-color-light: #16A34A; --icon-bg-light: rgba(34, 197, 94, 0.14); --icon-color-dark: #4ADE80; --icon-bg-dark: rgba(74, 222, 128, 0.18);" %}
                             </div>
                         </div>
                     </div>
@@ -104,6 +105,7 @@
                 <div class="slabby-card-stack">
                     {% include tactile-card.html href="/blog/" rel="nofollow" title="Blog" icon="fa-solid fa-newspaper" accent_style="--icon-color-light: #4583E2; --icon-bg-light: rgba(69, 131, 226, 0.14); --icon-color-dark: #60A5FA; --icon-bg-dark: rgba(96, 165, 250, 0.18);" %}
                     {% include tactile-card.html href="/reviews/" rel="nofollow" title="Reviews" icon="fa-solid fa-star" accent_style="--icon-color-light: #F59E0B; --icon-bg-light: rgba(245, 158, 11, 0.14); --icon-color-dark: #FBBF24; --icon-bg-dark: rgba(251, 191, 36, 0.18);" %}
+                    {% include tactile-card.html href="/about/" title="About" icon="fa-solid fa-circle-info" accent_style="--icon-color-light: #16A34A; --icon-bg-light: rgba(34, 197, 94, 0.14); --icon-color-dark: #4ADE80; --icon-bg-dark: rgba(74, 222, 128, 0.18);" %}
                 </div>
             </div>
         </div>
@@ -298,6 +300,11 @@
 
         if (resBtnSpan) resBtnSpan.textContent = isEs ? 'Recursos' : 'Resources';
         document.querySelectorAll('a[href="/blog/"], a[href="/es/blog/"]').forEach(function (a) { a.setAttribute('href', isEs ? '/es/blog/' : '/blog/'); });
+        document.querySelectorAll('a[href="/about/"], a[href="/es/about/"]').forEach(function (a) {
+            a.setAttribute('href', isEs ? '/es/about/' : '/about/');
+            var cardTitle = a.querySelector('.slabby-tactile-card__title');
+            if (cardTitle) cardTitle.textContent = isEs ? 'Acerca de' : 'About';
+        });
         var brandLogo = document.querySelector('nav a.font-cherry-bomb'); if (brandLogo) brandLogo.setAttribute('href', isEs ? '/es/' : '/');
         if (mobResSpan) mobResSpan.textContent = isEs ? 'Recursos' : 'Resources';
         if (deskCtaSpan) deskCtaSpan.textContent = isEs ? 'Empezar' : 'Get Started';
