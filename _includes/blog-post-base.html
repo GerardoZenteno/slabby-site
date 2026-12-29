@@ -303,6 +303,7 @@
     .slabby-blog-post .slabby-toc-list li a {
         display: inline-flex;
         align-items: center;
+        gap: 0.55rem;
         text-decoration: none;
         color: var(--slabby-text-secondary);
         font-family: 'Lexend', sans-serif;
@@ -465,5 +466,76 @@
     .faq-answer p {
         color: var(--slabby-text-secondary);
         margin-bottom: 0;
+    }
+
+    /* =========================================================================
+       APP ICONS (Squircle Container for Headings, Comparison Tables & TOC)
+       ========================================================================= */
+    .slabby-app-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+        background-color: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        vertical-align: middle;
+    }
+    .slabby-app-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .slabby-app-icon--crimpd img {
+        transform: scale(1.14);
+    }
+    .slabby-app-icon--fallback {
+        background-color: var(--slabby-surface-muted);
+        color: var(--slabby-primary-accent);
+    }
+    .slabby-app-icon--toc {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        font-size: 0.7rem;
+    }
+    .slabby-app-icon--table {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+    }
+    .slabby-app-icon--heading {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        font-size: 1.05rem;
+    }
+    @media (min-width: 640px) {
+        .slabby-app-icon--heading {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            font-size: 1.15rem;
+        }
+    }
+    .slabby-heading-with-icon {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .slabby-app-cell {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        white-space: nowrap;
+    }
+    .slabby-app-cell-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45rem;
     }
 </style>
