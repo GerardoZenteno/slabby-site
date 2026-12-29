@@ -114,6 +114,12 @@ function resolveLiquidIncludes(
 function jekyllIncludesPlugin(): Plugin {
   return {
     name: 'vite-plugin-jekyll-includes',
+    resolveId(id: string) {
+      if (id.startsWith('/assets/js/') && !fs.existsSync(path.resolve(__dirname, id.slice(1)))) {
+        return { id, external: true };
+      }
+      return null;
+    },
     transformIndexHtml(html: string, ctx) {
       const isRootIndex = ctx?.filename ? path.resolve(ctx.filename) === path.resolve(__dirname, 'index.html') : true;
       const fmMatch = html.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
@@ -174,6 +180,8 @@ export default defineConfig(() => {
           blogClimbingHolds: path.resolve(__dirname, 'blog/climbing-hold-types-guide/index.html'),
           blog: path.resolve(__dirname, 'blog/index.html'),
           reviews: path.resolve(__dirname, 'reviews/index.html'),
+          esDetectorPresas: path.resolve(__dirname, 'es/herramientas/detector-presas-escalada/index.html'),
+          esBuenasApps: path.resolve(__dirname, 'es/funciones/buenas-apps-escalada/index.html'),
         },
       },
     },
