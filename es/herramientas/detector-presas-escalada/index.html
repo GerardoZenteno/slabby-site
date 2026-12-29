@@ -1,0 +1,327 @@
+---
+layout: null
+is_home: false
+lang: es
+translation_group: climbing-hold-detector
+alt_en: /tools/climbing-hold-detector/
+alt_es: /es/herramientas/detector-presas-escalada/
+title: "Detector de Presas de Escalada Gratis (Cámara AR y Foto Offline) | Slabby"
+description: "Identifica presas de escalada al instante con el detector YOLO11n 100% offline de Slabby. Usa tu cámara AR o sube una foto para reconocer cazos, regletas, romos, pinzas y más."
+date: "2026-12-28"
+category: "Herramientas"
+read_time: "Herramienta interactiva"
+cover_image: "/assets/blog/climbing-hold-types-cover.webp"
+permalink: /es/herramientas/detector-presas-escalada/
+---
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    {% include google-analytics.html %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de Presas de Escalada Gratis (Cámara AR y Foto Offline) | Slabby</title>
+    <meta name="description" content="Identifica presas de escalada al instante con el detector YOLO11n 100% offline de Slabby. Usa tu cámara AR o sube una foto para reconocer cazos, regletas, romos, pinzas y más.">
+    <meta name="robots" content="index, follow">
+    <meta name="slabby-translation-group" content="climbing-hold-detector">
+    <link rel="canonical" href="https://slabby.co/es/herramientas/detector-presas-escalada/">
+    <link rel="alternate" hreflang="en" href="https://slabby.co/tools/climbing-hold-detector/">
+    <link rel="alternate" hreflang="es" href="https://slabby.co/es/herramientas/detector-presas-escalada/">
+    <link rel="alternate" hreflang="x-default" href="https://slabby.co/tools/climbing-hold-detector/">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Slabby">
+    <meta property="og:title" content="Detector de Presas de Escalada Gratis (Cámara AR y Foto Offline) | Slabby">
+    <meta property="og:description" content="Detecta hasta 12 presas a la vez con cámara AR en vivo o foto del rocódromo. Corre 100% offline en tu navegador: sin subir fotos ni crear cuenta.">
+    <meta property="og:url" content="https://slabby.co/es/herramientas/detector-presas-escalada/">
+    <meta property="og:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+    <meta name="twitter:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Detector de Presas de Escalada Gratis (Cámara AR y Foto Offline) | Slabby">
+    <meta name="twitter:description" content="Reconoce cazos, regletas, romos, pinzas, bidedos y más 100% offline directo en tu navegador.">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4583E2",
+                        "primary-blue": "#4583E2",
+                        "on-surface": "#111827",
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'Roboto', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                        cherrybomb: ['"Cherry Bomb One"', 'cursive', 'sans-serif'],
+                        lexend: ['Lexend', 'Ledenx', 'sans-serif'],
+                    }
+                },
+            },
+        }
+    </script>
+
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@700&family=Lexend:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@800&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Schibsted+Grotesk:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Unified Slabby Design System (Zero custom CSS) -->
+    {% include blog-post-base.html %}
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Detector de Presas de Escalada Offline de Slabby",
+      "url": "https://slabby.co/es/herramientas/detector-presas-escalada/",
+      "description": "Detector gratuito YOLO11n de presas de escalada 100% offline en navegador, compatible con fotos de rocódromo y cámara AR multi-presa en vivo.",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Any (Navegador moderno en iOS, Android o escritorio)",
+      "inLanguage": "es",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Detección multi-presa YOLO11n 100% local (de 2 a 12+ presas simultáneas)",
+        "Cámara AR en vivo con seguimiento estable entre cuadros",
+        "Análisis de fotos de muros con tipo de agarre y consejo técnico",
+        "Privacidad total: ninguna foto sale de tu dispositivo"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Slabby",
+        "url": "https://slabby.co"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Slabby", "item": "https://slabby.co/es/"},
+        {"@type": "ListItem", "position": 2, "name": "Detector de Presas", "item": "https://slabby.co/es/herramientas/detector-presas-escalada/"}
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Se suben mis fotos del rocódromo a algún servidor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nunca. El modelo YOLO11n de Slabby corre 100% en tu propio navegador usando WebGPU o WebAssembly. Tus fotos y el vídeo de tu cámara jamás salen de tu dispositivo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué tipos de presas reconoce el detector?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La versión 1 identifica 10 tipos de presas simultáneamente: Cazo, Regleta, Romo, Pinza, Bidedo/Agujero, Volumen, Pie (Foothold), Lateral (Sidepull), Invertido (Undercling) y Gaston, con agarre recomendado y consejo técnico."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Funciona la cámara AR en vivo en iPhone y Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Abre esta página en Safari (iOS) o Chrome (Android), toca Iniciar Cámara AR y apunta al bloque. También puedes pausar el cuadro para leer cada consejo con calma."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-[#F6F6F6] text-on-surface antialiased min-h-screen flex flex-col">
+    {% include header.html %}
+
+    <main class="slabby-blog-shell">
+        <article class="slabby-blog-post slabby-static-card">
+            {% include breadcrumbs.html size="sm" align="left" home_label="Inicio" home_href="/es/" current="Detector de Presas" %}
+
+            <h1>Detector de Presas de Escalada (Cámara AR y Foto 100% Offline)</h1>
+
+            <p class="font-slabby-ui text-base sm:text-lg text-[#3E5479] !mb-5">
+                Apunta tu cámara al muro o sube la foto de un bloque para identificar hasta 12 presas a la vez, con tipo de agarre y consejo en el muro. Funciona <strong>100% offline dentro de tu navegador</strong>: tus fotos nunca salen de tu dispositivo.
+            </p>
+
+            <!-- TL;DR Privacy & Speed Pills -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <span class="font-slabby-ui text-xs font-bold px-3 py-1.5 rounded-full bg-[#F0F6FF] border border-[#4583E2]/30 text-[#4583E2]">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> 100% Privado (Sin Subir Fotos)
+                </span>
+                <span class="font-slabby-ui text-xs font-bold px-3 py-1.5 rounded-full bg-[#F1F5F9] border border-[#E5E9F0] text-[#3E5479]">
+                    <i class="fa-solid fa-bolt mr-1"></i> YOLO11n Local (WebGPU / WASM)
+                </span>
+                <span class="font-slabby-ui text-xs font-bold px-3 py-1.5 rounded-full bg-[#F1F5F9] border border-[#E5E9F0] text-[#3E5479]">
+                    <i class="fa-solid fa-layer-group mr-1"></i> Detección Multi-Presa (10 Clases)
+                </span>
+            </div>
+
+            <!-- Interactive Offline Detector Workbench (Slabby StaticCard + TactileButtons) -->
+            <section id="slabby-hold-detector-app" class="slabby-static-card p-5 sm:p-6 my-6 bg-[#F8FAFC]" aria-label="Detector Offline de Presas de Escalada">
+                <!-- Controls Row -->
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <button type="button" id="hd-camera-btn" class="slabby-tactile-btn slabby-btn-primary" data-slabby-cta="hold-detector-camera" data-cta-location="tool_es">
+                        <i class="fa-solid fa-video"></i>
+                        <span id="hd-camera-btn-label">Iniciar Cámara AR</span>
+                    </button>
+
+                    <button type="button" id="hd-upload-btn" class="slabby-tactile-btn slabby-btn-secondary" data-slabby-cta="hold-detector-upload" data-cta-location="tool_es">
+                        <i class="fa-solid fa-image"></i>
+                        <span>Subir Foto del Muro</span>
+                    </button>
+                    <input id="hd-file-input" type="file" accept="image/*" class="hidden" aria-label="Subir foto de muro de escalada">
+
+                    <button type="button" id="hd-freeze-btn" class="hidden slabby-tactile-btn slabby-btn-secondary slabby-tactile-btn--compact">
+                        <i class="fa-solid fa-pause"></i>
+                        <span id="hd-freeze-btn-label">Pausar Cuadro</span>
+                    </button>
+
+                    <button type="button" id="hd-flip-btn" class="hidden slabby-tactile-btn slabby-btn-secondary slabby-tactile-btn--compact" aria-label="Cambiar cámara">
+                        <i class="fa-solid fa-camera-rotate"></i>
+                        <span>Voltear</span>
+                    </button>
+
+                    <button type="button" id="hd-clear-btn" class="hidden slabby-tactile-btn slabby-btn-secondary slabby-btn-secondary--neutral slabby-tactile-btn--compact">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Reiniciar</span>
+                    </button>
+                </div>
+
+                <!-- Status & Confidence Bar -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div id="hd-status-badge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#E5E9F0] font-slabby-ui text-xs sm:text-sm font-semibold text-[#3E5479]">
+                        <i id="hd-spinner" class="hidden fa-solid fa-spinner fa-spin text-[#4583E2]"></i>
+                        <span id="hd-status-text">Modelo listo para cargar bajo demanda (~10.6 MB, 100% offline en tu navegador).</span>
+                    </div>
+
+                    <label class="inline-flex items-center gap-2.5 font-slabby-ui text-xs font-bold text-[#3E5479] bg-white border border-[#E5E9F0] rounded-xl px-3.5 py-2 flex-shrink-0">
+                        <span>Confianza</span>
+                        <input id="hd-confidence-range" type="range" min="15" max="75" step="5" value="30" class="w-24 accent-[#4583E2] cursor-pointer">
+                        <span id="hd-confidence-value" class="w-9 text-right text-[#4583E2]">30%</span>
+                    </label>
+                </div>
+
+                <!-- Visual Stage (Photo Canvas / Live AR Video + Overlay Canvas) -->
+                <div id="hd-stage-wrap" class="relative w-full min-h-[280px] sm:min-h-[360px] rounded-2xl border-2 border-dashed border-[#CBD5E1] bg-white overflow-hidden flex items-center justify-center transition-all">
+                    <div id="hd-placeholder" class="p-8 text-center max-w-md">
+                        <div class="slabby-icon-box mx-auto mb-4" style="--icon-color-light: #4583E2; --icon-bg-light: rgba(69, 131, 226, 0.14);">
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                        <p class="font-slabby-ui text-base font-bold text-[#111111] !mb-1">
+                            Arrastra la foto de un bloque aquí, pega una imagen o inicia la Cámara AR
+                        </p>
+                        <p class="font-slabby-ui text-xs text-[#475569] !mb-0">
+                            El modelo de IA se descarga solo al interactuar para que la página cargue al instante. Ninguna foto se envía a servidores.
+                        </p>
+                    </div>
+
+                    <video id="hd-video" class="hidden w-full h-auto max-h-[600px] object-contain block bg-black" playsinline autoplay muted></video>
+                    <canvas id="hd-canvas" class="hidden w-full h-auto max-h-[600px] object-contain block cursor-pointer"></canvas>
+                </div>
+
+                <!-- Detected Holds Interactive Cards -->
+                <div id="hd-results-wrap" class="hidden mt-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="!mt-0 !mb-0 !pb-0 !border-0 !text-lg">
+                            Presas detectadas (<span id="hd-results-count">0</span>)
+                        </h2>
+                        <span class="font-slabby-ui text-xs text-[#475569]">Toca una tarjeta o caja para resaltarla</span>
+                    </div>
+                    <div id="hd-results-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+            </section>
+
+            <!-- Mid-page Contextual Conversion CTA -->
+            <div class="slabby-cta-box">
+                <h3>¿Quieres Reconocer las 10 Presas a Primera Vista Sin Sacar el Móvil?</h3>
+                <p>Entrena tipos de presas, biomecánica de agarre y beta de rocódromo en 5 minutos al día con las flashcards y mini-juegos de Slabby.</p>
+                <div class="slabby-cta-actions">
+                    {% include store-badge-buttons.html %}
+                </div>
+            </div>
+
+            <h2 id="presas-compatibles">10 Tipos de Presas que Detecta Offline</h2>
+            <p>Cada presa detectada muestra su agarre recomendado y un consejo práctico tomado directamente de la base de datos compartida de Slabby:</p>
+
+            <!-- Dynamically hydrated from holds_db.json when loaded (with instant static SEO fallback!) -->
+            <div id="hd-legend-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-6">
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#22C55E;"></span><strong class="font-slabby-ui text-sm sm:text-base">Cazo (Jug)</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Agarre completo positivo</p><p class="text-xs text-[#475569] !mb-0">Estira los brazos, relaja el agarre y aprovecha para recuperar.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#EF4444;"></span><strong class="font-slabby-ui text-sm sm:text-base">Regleta (Crimp)</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Semiarqueo / mano abierta</p><p class="text-xs text-[#475569] !mb-0">Prioriza el semiarqueo (sin montar el pulgar) y pega la cadera al muro.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#F59E0B;"></span><strong class="font-slabby-ui text-sm sm:text-base">Romo (Sloper)</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Mano abierta con máxima fricción</p><p class="text-xs text-[#475569] !mb-0">Coloca tu centro de gravedad justo debajo del romo y apoya toda la piel.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#A855F7;"></span><strong class="font-slabby-ui text-sm sm:text-base">Pinza (Pinch)</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Pinza (pulgar en oposición)</p><p class="text-xs text-[#475569] !mb-0">Activa el pulgar en oposición real y aprieta desde los hombros.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#EC4899;"></span><strong class="font-slabby-ui text-sm sm:text-base">Bidedo / Agujero (Pocket)</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Mano abierta en bidedo/tridedo</p><p class="text-xs text-[#475569] !mb-0">Usa corazón + anular en bidedos y evita arquear bruscamente.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#38BDF8;"></span><strong class="font-slabby-ui text-sm sm:text-base">Volumen (Volume)</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Compresión / apoyo amplio</p><p class="text-xs text-[#475569] !mb-0">Aprovecha las aristas para comprimir con palmas y pies en adherencia.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#94A3B8;"></span><strong class="font-slabby-ui text-sm sm:text-base">Pie / Foothold</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Solo pies — punteo de precisión</p><p class="text-xs text-[#475569] !mb-0">Pisa exacto con la punta interna del pie de gato sin girar el pie al cargar.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#14B8A6;"></span><strong class="font-slabby-ui text-sm sm:text-base">Lateral (Sidepull)</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Tracción lateral en oposición</p><p class="text-xs text-[#475569] !mb-0">Coloca los pies en oposición y carga lateralmente con tensión corporal.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#F97316;"></span><strong class="font-slabby-ui text-sm sm:text-base">Invertido (Undercling)</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Palma hacia arriba</p><p class="text-xs text-[#475569] !mb-0">Sube bien los pies para comprimir; cuanto más altos, mejor funciona.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#EAB308;"></span><strong class="font-slabby-ui text-sm sm:text-base">Gaston</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Pulgar hacia abajo empujando hacia fuera</p><p class="text-xs text-[#475569] !mb-0">Piensa en abrir puertas de ascensor: codo alto y hombros activos.</p></div>
+            </div>
+
+            <h2 id="mejores-resultados">Cómo Conseguir Escaneos Más Precisos en el Rocódromo</h2>
+            <ul>
+                <li><strong>Encuadra de 3 a 8 presas claras:</strong> Colócate a 1–2 metros del muro para que se distinga bien el ángulo y relieve de cada canto.</li>
+                <li><strong>Usa Pausar Cuadro en cámara AR:</strong> Congela el encuadre cuando aparezcan las cajas para leer el consejo de cada presa con calma.</li>
+                <li><strong>Ajusta la confianza:</strong> Bájala al 20–25% para romos con mucho magnesio o pies diminutos; súbela a 45%+ para ver solo detecciones muy seguras.</li>
+            </ul>
+
+            <section class="slabby-faq-section" id="article-faq">
+                <h2>Preguntas frecuentes</h2>
+                <div class="faq-item">
+                    <h3 class="faq-question">¿Se suben mis fotos del rocódromo a algún servidor?</h3>
+                    <div class="faq-answer">
+                        <p>Nunca. El modelo YOLO11n de Slabby corre 100% en tu propio navegador usando WebGPU o WebAssembly. Tus fotos y el vídeo de tu cámara jamás salen de tu dispositivo.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">¿Qué tipos de presas reconoce el detector?</h3>
+                    <div class="faq-answer">
+                        <p>La versión 1 identifica 10 tipos de presas simultáneamente: Cazo, Regleta, Romo, Pinza, Bidedo/Agujero, Volumen, Pie (Foothold), Lateral (Sidepull), Invertido (Undercling) y Gaston, con agarre recomendado y consejo técnico.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">¿Funciona la cámara AR en vivo en iPhone y Android?</h3>
+                    <div class="faq-answer">
+                        <p>Sí. Abre esta página en Safari (iOS) o Chrome (Android), toca Iniciar Cámara AR y apunta al bloque. También puedes pausar el cuadro para leer cada consejo con calma.</p>
+                    </div>
+                </div>
+            </section>
+
+            <h2>Sigue aprendiendo en Slabby</h2>
+            <ul>
+                <li><a href="/es/guias/tipos-de-presas-de-escalada/">Tipos de Presas de Escalada: Guía de Agarres y Técnica</a></li>
+                <li><a href="/es/funciones/buenas-apps-escalada/">Buenas Apps de Escalada y Boulder (Guía 2026)</a></li>
+                <li><a href="/es/comparativas/mejores-apps-de-escalada/">Las Mejores Apps de Escalada (Comparativa Completa)</a></li>
+            </ul>
+
+            <div class="mt-10">
+                {% include app-download-cta.html eyebrow="Entrena tu Ojo de Escalador" title="Domina Cada Tipo de Presa en 5 Minutos al Día" description="Descarga Slabby en iOS o Android para practicar flashcards visuales, pronunciación nativa y quizzes diarios de rocódromo." %}
+            </div>
+        </article>
+    </main>
+
+    {% include footer.html %}
+    <script src="/acciones.js"></script>
+    <script type="module" src="/assets/js/slabby-hold-detector-page.js"></script>
+</body>
+</html>

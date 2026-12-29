@@ -1,0 +1,327 @@
+---
+layout: null
+is_home: false
+lang: en
+translation_group: climbing-hold-detector
+alt_en: /tools/climbing-hold-detector/
+alt_es: /es/herramientas/detector-presas-escalada/
+title: "Free Climbing Hold Detector (Offline AR Camera & Photo) | Slabby"
+description: "Identify climbing holds instantly with Slabby's 100% offline YOLO11n detector. Point your AR camera or upload a wall photo to spot jugs, crimps, slopers, pinches, and more."
+date: "2026-12-28"
+category: "Tools"
+read_time: "Interactive Tool"
+cover_image: "/assets/blog/climbing-hold-types-cover.webp"
+permalink: /tools/climbing-hold-detector/
+---
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    {% include google-analytics.html %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Climbing Hold Detector (Offline AR Camera &amp; Photo) | Slabby</title>
+    <meta name="description" content="Identify climbing holds instantly with Slabby's 100% offline YOLO11n detector. Point your AR camera or upload a wall photo to spot jugs, crimps, slopers, pinches, and more.">
+    <meta name="robots" content="index, follow">
+    <meta name="slabby-translation-group" content="climbing-hold-detector">
+    <link rel="canonical" href="https://slabby.co/tools/climbing-hold-detector/">
+    <link rel="alternate" hreflang="en" href="https://slabby.co/tools/climbing-hold-detector/">
+    <link rel="alternate" hreflang="es" href="https://slabby.co/es/herramientas/detector-presas-escalada/">
+    <link rel="alternate" hreflang="x-default" href="https://slabby.co/tools/climbing-hold-detector/">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Slabby">
+    <meta property="og:title" content="Free Climbing Hold Detector (Offline AR Camera & Photo) | Slabby">
+    <meta property="og:description" content="Spot up to 12 climbing holds at once using live AR camera or any wall photo. Runs 100% offline in your browser—no uploads, no sign-up.">
+    <meta property="og:url" content="https://slabby.co/tools/climbing-hold-detector/">
+    <meta property="og:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+    <meta name="twitter:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Climbing Hold Detector (Offline AR Camera & Photo) | Slabby">
+    <meta name="twitter:description" content="Identify jugs, crimps, slopers, pinches, pockets, and more 100% offline inside your browser.">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4583E2",
+                        "primary-blue": "#4583E2",
+                        "on-surface": "#111827",
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'Roboto', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                        cherrybomb: ['"Cherry Bomb One"', 'cursive', 'sans-serif'],
+                        lexend: ['Lexend', 'Ledenx', 'sans-serif'],
+                    }
+                },
+            },
+        }
+    </script>
+
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@700&family=Lexend:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@800&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Schibsted+Grotesk:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Unified Slabby Design System (Zero custom CSS) -->
+    {% include blog-post-base.html %}
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Slabby Offline Climbing Hold Detector",
+      "url": "https://slabby.co/tools/climbing-hold-detector/",
+      "description": "Free 100% offline browser-based YOLO11n climbing hold detector supporting static wall photos and live multi-hold AR camera.",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Any (Modern Web Browser on iOS, Android, Desktop)",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "100% client-side YOLO11n multi-hold detection (2 to 12+ holds at once)",
+        "Live AR camera overlay with smooth multi-object tracking",
+        "Static climbing wall photo upload and instant grip cues",
+        "Zero cloud uploads — all photos stay strictly on your device"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Slabby",
+        "url": "https://slabby.co"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Slabby", "item": "https://slabby.co/"},
+        {"@type": "ListItem", "position": 2, "name": "Climbing Hold Detector", "item": "https://slabby.co/tools/climbing-hold-detector/"}
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are my climbing wall photos uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. Slabby's YOLO11n model runs 100% locally inside your browser using WebGPU or WebAssembly. Your photos and live camera feed never leave your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which climbing hold types can the detector identify?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Version 1 detects 10 core indoor hold classes simultaneously: Jug, Crimp, Sloper, Pinch, Pocket, Volume, Foothold/Jib, Sidepull, Undercling, and Gaston—complete with grip type and wall-side technique tips."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the live AR camera work on iPhone and Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Open this page in iOS Safari or Android Chrome, tap Start AR Camera, and point your rear camera at any bouldering wall. You can also freeze a frame to inspect every detected hold calmly."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-[#F6F6F6] text-on-surface antialiased min-h-screen flex flex-col">
+    {% include header.html %}
+
+    <main class="slabby-blog-shell">
+        <article class="slabby-blog-post slabby-static-card">
+            {% include breadcrumbs.html size="sm" align="left" home_label="Home" home_href="/" current="Climbing Hold Detector" %}
+
+            <h1>Climbing Hold Detector (Free Offline AR &amp; Photo Scanner)</h1>
+
+            <p class="font-slabby-ui text-base sm:text-lg text-[#3E5479] !mb-5">
+                Point your camera at a bouldering wall or upload a photo to identify up to 12 climbing holds at once—with instant grip cues and technique tips. Runs <strong>100% offline inside your browser</strong> so your photos never leave your device.
+            </p>
+
+            <!-- TL;DR Privacy & Speed Pills -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <span class="font-slabby-ui text-xs font-bold px-3 py-1.5 rounded-full bg-[#F0F6FF] border border-[#4583E2]/30 text-[#4583E2]">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> 100% Private (No Uploads)
+                </span>
+                <span class="font-slabby-ui text-xs font-bold px-3 py-1.5 rounded-full bg-[#F1F5F9] border border-[#E5E9F0] text-[#3E5479]">
+                    <i class="fa-solid fa-bolt mr-1"></i> On-Device YOLO11n (WebGPU / WASM)
+                </span>
+                <span class="font-slabby-ui text-xs font-bold px-3 py-1.5 rounded-full bg-[#F1F5F9] border border-[#E5E9F0] text-[#3E5479]">
+                    <i class="fa-solid fa-layer-group mr-1"></i> 10 Hold Types Multi-Detection
+                </span>
+            </div>
+
+            <!-- Interactive Offline Detector Workbench (Slabby StaticCard + TactileButtons) -->
+            <section id="slabby-hold-detector-app" class="slabby-static-card p-5 sm:p-6 my-6 bg-[#F8FAFC]" aria-label="Offline Climbing Hold Detector">
+                <!-- Controls Row -->
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <button type="button" id="hd-camera-btn" class="slabby-tactile-btn slabby-btn-primary" data-slabby-cta="hold-detector-camera" data-cta-location="tool">
+                        <i class="fa-solid fa-video"></i>
+                        <span id="hd-camera-btn-label">Start AR Camera</span>
+                    </button>
+
+                    <button type="button" id="hd-upload-btn" class="slabby-tactile-btn slabby-btn-secondary" data-slabby-cta="hold-detector-upload" data-cta-location="tool">
+                        <i class="fa-solid fa-image"></i>
+                        <span>Upload Wall Photo</span>
+                    </button>
+                    <input id="hd-file-input" type="file" accept="image/*" class="hidden" aria-label="Upload climbing wall photo">
+
+                    <button type="button" id="hd-freeze-btn" class="hidden slabby-tactile-btn slabby-btn-secondary slabby-tactile-btn--compact">
+                        <i class="fa-solid fa-pause"></i>
+                        <span id="hd-freeze-btn-label">Freeze Frame</span>
+                    </button>
+
+                    <button type="button" id="hd-flip-btn" class="hidden slabby-tactile-btn slabby-btn-secondary slabby-tactile-btn--compact" aria-label="Switch camera">
+                        <i class="fa-solid fa-camera-rotate"></i>
+                        <span>Flip</span>
+                    </button>
+
+                    <button type="button" id="hd-clear-btn" class="hidden slabby-tactile-btn slabby-btn-secondary slabby-btn-secondary--neutral slabby-tactile-btn--compact">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+
+                <!-- Status & Confidence Bar -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div id="hd-status-badge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#E5E9F0] font-slabby-ui text-xs sm:text-sm font-semibold text-[#3E5479]">
+                        <i id="hd-spinner" class="hidden fa-solid fa-spinner fa-spin text-[#4583E2]"></i>
+                        <span id="hd-status-text">Model loads on demand (~10.6 MB, runs 100% offline inside your browser).</span>
+                    </div>
+
+                    <label class="inline-flex items-center gap-2.5 font-slabby-ui text-xs font-bold text-[#3E5479] bg-white border border-[#E5E9F0] rounded-xl px-3.5 py-2 flex-shrink-0">
+                        <span>Confidence</span>
+                        <input id="hd-confidence-range" type="range" min="15" max="75" step="5" value="30" class="w-24 accent-[#4583E2] cursor-pointer">
+                        <span id="hd-confidence-value" class="w-9 text-right text-[#4583E2]">30%</span>
+                    </label>
+                </div>
+
+                <!-- Visual Stage (Photo Canvas / Live AR Video + Overlay Canvas) -->
+                <div id="hd-stage-wrap" class="relative w-full min-h-[280px] sm:min-h-[360px] rounded-2xl border-2 border-dashed border-[#CBD5E1] bg-white overflow-hidden flex items-center justify-center transition-all">
+                    <div id="hd-placeholder" class="p-8 text-center max-w-md">
+                        <div class="slabby-icon-box mx-auto mb-4" style="--icon-color-light: #4583E2; --icon-bg-light: rgba(69, 131, 226, 0.14);">
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                        <p class="font-slabby-ui text-base font-bold text-[#111111] !mb-1">
+                            Drop a gym wall photo here, paste an image, or tap Start AR Camera
+                        </p>
+                        <p class="font-slabby-ui text-xs text-[#475569] !mb-0">
+                            The AI model downloads only after you tap a button so this page loads instantly. Zero photos are ever uploaded.
+                        </p>
+                    </div>
+
+                    <video id="hd-video" class="hidden w-full h-auto max-h-[600px] object-contain block bg-black" playsinline autoplay muted></video>
+                    <canvas id="hd-canvas" class="hidden w-full h-auto max-h-[600px] object-contain block cursor-pointer"></canvas>
+                </div>
+
+                <!-- Detected Holds Interactive Cards -->
+                <div id="hd-results-wrap" class="hidden mt-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="!mt-0 !mb-0 !pb-0 !border-0 !text-lg">
+                            Detected Holds (<span id="hd-results-count">0</span>)
+                        </h2>
+                        <span class="font-slabby-ui text-xs text-[#475569]">Tap a card or box to highlight</span>
+                    </div>
+                    <div id="hd-results-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+            </section>
+
+            <!-- Mid-page Contextual Conversion CTA -->
+            <div class="slabby-cta-box">
+                <h3>Want to Recognize All 10 Holds on Sight Without Your Phone?</h3>
+                <p>Practice hold types, grip biomechanics, and gym beta in 5 minutes a day with Slabby's spaced-repetition flashcards and rapid-fire quizzes.</p>
+                <div class="slabby-cta-actions">
+                    {% include store-badge-buttons.html %}
+                </div>
+            </div>
+
+            <h2 id="supported-holds">10 Climbing Hold Types Detected Offline</h2>
+            <p>Each detected hold displays its grip biomechanics and an actionable on-the-wall cue directly from Slabby's shared hold database:</p>
+
+            <!-- Dynamically hydrated from holds_db.json when loaded (with instant static SEO fallback!) -->
+            <div id="hd-legend-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-6">
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#22C55E;"></span><strong class="font-slabby-ui text-sm sm:text-base">Jug</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Deep positive wrap grip</p><p class="text-xs text-[#475569] !mb-0">Straighten your arms, relax your grip, and shake out here.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#EF4444;"></span><strong class="font-slabby-ui text-sm sm:text-base">Crimp</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Half-crimp / open-hand</p><p class="text-xs text-[#475569] !mb-0">Default to half-crimp (thumb off index) and keep hips tight to the wall.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#F59E0B;"></span><strong class="font-slabby-ui text-sm sm:text-base">Sloper</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Open-hand friction grip</p><p class="text-xs text-[#475569] !mb-0">Keep your center of gravity directly underneath and maximize open-hand skin contact.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#A855F7;"></span><strong class="font-slabby-ui text-sm sm:text-base">Pinch</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Thumb-opposed pinch grip</p><p class="text-xs text-[#475569] !mb-0">Engage your thumb actively in opposition and squeeze through your shoulders.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#EC4899;"></span><strong class="font-slabby-ui text-sm sm:text-base">Pocket</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Open-hand pocket grip</p><p class="text-xs text-[#475569] !mb-0">Pair middle and ring fingers in two-finger pockets and avoid sudden crimping.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#38BDF8;"></span><strong class="font-slabby-ui text-sm sm:text-base">Volume</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Compression / broad friction</p><p class="text-xs text-[#475569] !mb-0">Use the geometric edges for compression and smear feet high on the textured faces.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#94A3B8;"></span><strong class="font-slabby-ui text-sm sm:text-base">Foothold / Jib</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Feet only — precision toe edging</p><p class="text-xs text-[#475569] !mb-0">Place your inside big-toe edge quietly and keep your foot still as you weight it.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#14B8A6;"></span><strong class="font-slabby-ui text-sm sm:text-base">Sidepull</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Lateral pull / layback</p><p class="text-xs text-[#475569] !mb-0">Place opposing feet and lean away so you pull perpendicularly into the vertical edge.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#F97316;"></span><strong class="font-slabby-ui text-sm sm:text-base">Undercling</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Palm-up upward pull</p><p class="text-xs text-[#475569] !mb-0">Step your feet high to create body tension—the higher your feet, the stronger it feels.</p></div>
+                <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#EAB308;"></span><strong class="font-slabby-ui text-sm sm:text-base">Gaston</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Thumb-down outward push</p><p class="text-xs text-[#475569] !mb-0">Think opening elevator doors: thumb down, elbow high, pushing laterally outward.</p></div>
+            </div>
+
+            <h2 id="best-results">How to Get the Most Accurate Wall Scans</h2>
+            <ul>
+                <li><strong>Frame 3–8 holds clearly:</strong> Stand 1–2 meters from the wall so hold depth and edge angles stay sharp.</li>
+                <li><strong>Use Freeze Frame in live AR:</strong> Tap <em>Freeze Frame</em> once the boxes lock on so you can tap any hold card and read its grip tip without holding your phone up.</li>
+                <li><strong>Tune the confidence slider:</strong> Lower it to 20–25% for chalk-covered slopers or tiny footholds; raise it to 45%+ to show only high-certainty holds.</li>
+            </ul>
+
+            <section class="slabby-faq-section" id="article-faq">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <h3 class="faq-question">Are my climbing wall photos uploaded to a server?</h3>
+                    <div class="faq-answer">
+                        <p>Never. Slabby's YOLO11n model runs 100% locally inside your browser using WebGPU or WebAssembly. Your photos and live camera feed never leave your device.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Which climbing hold types can the detector identify?</h3>
+                    <div class="faq-answer">
+                        <p>Version 1 detects 10 core indoor hold classes simultaneously: Jug, Crimp, Sloper, Pinch, Pocket, Volume, Foothold/Jib, Sidepull, Undercling, and Gaston—complete with grip type and wall-side technique tips.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Does the live AR camera work on iPhone and Android?</h3>
+                    <div class="faq-answer">
+                        <p>Yes. Open this page in iOS Safari or Android Chrome, tap Start AR Camera, and point your rear camera at any bouldering wall. You can also freeze a frame to inspect every detected hold calmly.</p>
+                    </div>
+                </div>
+            </section>
+
+            <h2>Keep Learning on Slabby</h2>
+            <ul>
+                <li><a href="/guides/climbing-hold-types/">Climbing Hold Types Explained: Grips, Safety &amp; Footwork</a></li>
+                <li><a href="/features/good-climbing-apps/">Good Climbing Apps for Indoor Boulderers (2026 Picks)</a></li>
+                <li><a href="/compare/best-indoor-climbing-apps/">Best Indoor Climbing Apps Comparison</a></li>
+            </ul>
+
+            <div class="mt-10">
+                {% include app-download-cta.html eyebrow="Train Your Climbing Eye" title="Master Every Hold Type in 5 Minutes a Day" description="Download Slabby on iOS or Android for interactive flashcards, native pronunciation, and daily gym quizzes." %}
+            </div>
+        </article>
+    </main>
+
+    {% include footer.html %}
+    <script src="/acciones.js"></script>
+    <script type="module" src="/assets/js/slabby-hold-detector-page.js"></script>
+</body>
+</html>

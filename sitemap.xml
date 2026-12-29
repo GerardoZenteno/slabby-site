@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://slabby.co/blog/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/blog/"/>
@@ -11,13 +11,13 @@
   </url>
   <url>
     <loc>https://slabby.co/delete-account/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://slabby.co/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/"/>
@@ -25,25 +25,25 @@
   </url>
   <url>
     <loc>https://slabby.co/privacypolicy/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://slabby.co/reviews/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://slabby.co/terms/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://slabby.co/es/comparativas/mejores-apps-de-escalada/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/comparativas/mejores-apps-de-escalada/"/>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://slabby.co/compare/best-indoor-climbing-apps/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/comparativas/mejores-apps-de-escalada/"/>
@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://slabby.co/guides/climbing-hold-types/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/guides/climbing-hold-types/"/>
@@ -67,7 +67,7 @@
   </url>
   <url>
     <loc>https://slabby.co/es/guias/tipos-de-presas-de-escalada/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/guides/climbing-hold-types/"/>
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://slabby.co/es/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/"/>
@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://slabby.co/es/blog/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/blog/"/>
@@ -120,5 +120,37 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/compare/bouldering-grades-v-scale-vs-font/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/comparativas/grados-boulder-escala-v-vs-font/"/>
+  </url>
+  <url>
+    <loc>https://slabby.co/es/funciones/buenas-apps-escalada/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/funciones/buenas-apps-escalada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/features/good-climbing-apps/"/>
+  </url>
+  <url>
+    <loc>https://slabby.co/es/herramientas/detector-presas-escalada/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/herramientas/detector-presas-escalada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/tools/climbing-hold-detector/"/>
+  </url>
+  <url>
+    <loc>https://slabby.co/features/good-climbing-apps/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/funciones/buenas-apps-escalada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/features/good-climbing-apps/"/>
+  </url>
+  <url>
+    <loc>https://slabby.co/tools/climbing-hold-detector/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/herramientas/detector-presas-escalada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/tools/climbing-hold-detector/"/>
   </url>
 </urlset>
