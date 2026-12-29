@@ -73,6 +73,14 @@
                             </a>
                         </li>
                         <li>
+                            <a href="/tools/" class="inline-flex items-center gap-2.5 hover:text-black transition-colors group">
+                                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105" style="background-color: rgba(69, 131, 226, 0.14);">
+                                    <i class="fa-solid fa-screwdriver-wrench text-xs sm:text-sm text-[#4583E2]"></i>
+                                </div>
+                                <span data-footer-i18n="linkTools">Tools</span>
+                            </a>
+                        </li>
+                        <li>
                             <a href="/privacypolicy/" rel="nofollow" class="inline-flex items-center gap-2.5 hover:text-black transition-colors group">
                                 <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105" style="background-color: rgba(69, 131, 226, 0.14);">
                                     <i class="fa-solid fa-shield-halved text-xs sm:text-sm text-[#4583E2]"></i>
@@ -226,6 +234,7 @@
             linkAbout: 'About',
             linkReviews: 'Reviews',
             linkBlog: 'Blog',
+            linkTools: 'Tools',
             linkPrivacy: 'Privacy Policy',
             linkTerms: 'Terms of Service',
             linkDeleteAccount: 'Delete account',
@@ -252,6 +261,7 @@
             linkAbout: 'Acerca de',
             linkReviews: 'Reseñas',
             linkBlog: 'Blog',
+            linkTools: 'Herramientas',
             linkPrivacy: 'Política de Privacidad',
             linkTerms: 'Términos de Servicio',
             linkDeleteAccount: 'Eliminar cuenta',
@@ -304,6 +314,12 @@
 
         document.querySelectorAll('footer a[href="/about/"], footer a[href="/es/about/"]').forEach(function (a) {
             a.setAttribute('href', activeLang === 'es' ? '/es/about/' : '/about/');
+        });
+        document.querySelectorAll('footer a[href="/blog/"], footer a[href="/es/blog/"]').forEach(function (a) {
+            a.setAttribute('href', activeLang === 'es' ? '/es/blog/' : '/blog/');
+        });
+        document.querySelectorAll('footer a[href="/tools/"], footer a[href="/es/herramientas/"]').forEach(function (a) {
+            a.setAttribute('href', activeLang === 'es' ? '/es/herramientas/' : '/tools/');
         });
 
         var container = document.getElementById('slabby-mascot-container');

@@ -322,6 +322,34 @@ permalink: /blog/
             </div>
         </section>
 
+        <!-- ========================================================
+             3A. INTERLINKING CTA TO SLABBY TOOLS
+             ======================================================== -->
+        <section id="blog-to-tools-cta" class="mt-16 sm:mt-20">
+            <div class="slabby-static-card p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-7">
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left max-w-2xl">
+                    <div class="slabby-icon-box flex-shrink-0" style="--icon-color-light: #10B981; --icon-bg-light: rgba(16, 185, 129, 0.14);">
+                        <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="font-slabby-ui text-xs font-bold uppercase tracking-wider text-[#10B981] block">
+                            Free Climbing Tools
+                        </span>
+                        <h2 class="titles text-2xl sm:text-[26px] font-extrabold text-[#111111] leading-snug">
+                            Try Our Free Interactive Climbing Tools
+                        </h2>
+                        <p class="font-slabby-ui text-sm sm:text-[15px] text-[#3E5479] leading-relaxed">
+                            Put what you read into practice at the gym—scan any bouldering wall with our 100% offline AI Climbing Hold Detector (AR camera &amp; photo) right in your browser.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center md:justify-end gap-3 flex-shrink-0">
+                    {% include tactile-button.html variant="primary" href="/tools/" label="Explore All Tools" icon_right="fa-solid fa-arrow-right text-sm" %}
+                    {% include tactile-button.html variant="secondary" href="/tools/climbing-hold-detector/" label="Open Hold Detector" %}
+                </div>
+            </div>
+        </section>
+
 
         <!-- ========================================================
              3B. SEO HUB SUMMARY, STATIC GUIDE LINKS & FAQ (EN)
@@ -454,12 +482,6 @@ permalink: /blog/
                     labels: { en: 'Compare', es: 'Comparativas', fr: 'Comparatifs', de: 'Vergleiche', pt: 'Comparativos' }
                 },
                 {
-                    key: 'tools',
-                    icon: 'fa-solid fa-screwdriver-wrench',
-                    color: '#10B981',
-                    labels: { en: 'Tools', es: 'Herramientas', fr: 'Outils', de: 'Tools', pt: 'Ferramentas' }
-                },
-                {
                     key: 'glossary',
                     icon: 'fa-solid fa-spell-check',
                     color: '#924FC9',
@@ -529,6 +551,10 @@ permalink: /blog/
 
             const NON_ARTICLE_PATHS = new Set([
                 '/', '/index.html', '/blog/', '/blog', '/es/blog/', '/es/blog',
+                '/tools/', '/tools', '/es/herramientas/', '/es/herramientas',
+                '/features/', '/features', '/es/funciones/', '/es/funciones',
+                '/guides/', '/guides', '/es/guias/', '/es/guias',
+                '/compare/', '/compare', '/es/comparativas/', '/es/comparativas',
                 '/reviews/', '/reviews', '/about/', '/about', '/es/about/', '/es/about', '/terms/', '/terms',
                 '/privacypolicy/', '/privacypolicy', '/delete-account/', '/delete-account',
                 '/404.html'
@@ -550,7 +576,7 @@ permalink: /blog/
             function isArticlePath(pathname) {
                 const p = normalizePath(pathname);
                 if (!p || NON_ARTICLE_PATHS.has(p)) return false;
-                if (/(^|\/)(terms|privacypolicy|delete-account|reviews|about|assets|404)(\/|$)/i.test(p)) return false;
+                if (/(^|\/)(terms|privacypolicy|delete-account|reviews|about|tools|herramientas|outils|werkzeuge|ferramentas|assets|404)(\/|$)/i.test(p)) return false;
                 if (/^\/([a-z]{2})\/?$/i.test(p)) return false;
                 if (/^\/([a-z]{2})\/blog\/?$/i.test(p)) return false;
                 if (/\.(xml|txt|json|png|jpe?g|webp|svg|ico|css|js|webmanifest)$/i.test(p)) return false;
@@ -672,6 +698,7 @@ permalink: /blog/
                 incomingList.forEach((raw) => {
                     const url = normalizePath(raw.url || raw.slug);
                     if (!isArticlePath(url)) return;
+                    if (detectCategoryKey(url, raw.category) === 'tools') return;
                     const normalized = normalizePost(raw);
                     const existing = baseMap.get(url);
                     if (!existing) {

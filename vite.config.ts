@@ -103,6 +103,10 @@ function resolveLiquidIncludes(
         return '<script id="slabby-jekyll-posts-data" type="application/json">[]</script>';
       }
 
+      if (filename === 'tools-data.html') {
+        return '<script id="slabby-jekyll-tools-data" type="application/json">[]</script>';
+      }
+
       const fileContent = fs.readFileSync(filePath, 'utf-8');
       return resolveLiquidIncludes(fileContent, includesDir, effectiveIsHome, parsedVars, depth + 1);
     }
@@ -179,7 +183,12 @@ export default defineConfig(() => {
           deleteAccount: path.resolve(__dirname, 'delete-account/index.html'),
           blogClimbingHolds: path.resolve(__dirname, 'blog/climbing-hold-types-guide/index.html'),
           blog: path.resolve(__dirname, 'blog/index.html'),
+          esBlog: path.resolve(__dirname, 'es/blog/index.html'),
+          tools: path.resolve(__dirname, 'tools/index.html'),
+          esHerramientas: path.resolve(__dirname, 'es/herramientas/index.html'),
           reviews: path.resolve(__dirname, 'reviews/index.html'),
+          enHoldDetector: path.resolve(__dirname, 'tools/climbing-hold-detector/index.html'),
+          enGoodClimbingApps: path.resolve(__dirname, 'features/good-climbing-apps/index.html'),
           esDetectorPresas: path.resolve(__dirname, 'es/herramientas/detector-presas-escalada/index.html'),
           esBuenasApps: path.resolve(__dirname, 'es/funciones/buenas-apps-escalada/index.html'),
         },

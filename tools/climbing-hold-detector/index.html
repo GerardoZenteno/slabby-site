@@ -76,8 +76,32 @@ permalink: /tools/climbing-hold-detector/
     <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@700&family=Lexend:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@800&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Schibsted+Grotesk:wght@800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <!-- Unified Slabby Design System (Zero custom CSS) -->
+    <!-- Unified Slabby Design System -->
     {% include blog-post-base.html %}
+
+    <!-- Consistent Standard Body Typography Inside Detector Article Container -->
+    <style>
+        .slabby-detector-article > p,
+        .slabby-detector-article > ul li,
+        .slabby-detector-article .slabby-cta-box p,
+        .slabby-detector-article .faq-answer,
+        .slabby-detector-article .faq-answer p {
+            font-family: 'Lexend', sans-serif;
+            font-size: 0.9375rem;
+            line-height: 1.65;
+            font-weight: 400;
+            color: var(--slabby-text-secondary);
+        }
+        @media (min-width: 640px) {
+            .slabby-detector-article > p,
+            .slabby-detector-article > ul li,
+            .slabby-detector-article .slabby-cta-box p,
+            .slabby-detector-article .faq-answer,
+            .slabby-detector-article .faq-answer p {
+                font-size: 1rem;
+            }
+        }
+    </style>
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -113,8 +137,9 @@ permalink: /tools/climbing-hold-detector/
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Slabby", "item": "https://slabby.co/"},
-        {"@type": "ListItem", "position": 2, "name": "Climbing Hold Detector", "item": "https://slabby.co/tools/climbing-hold-detector/"}
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slabby.co/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://slabby.co/tools/"},
+        {"@type": "ListItem", "position": 3, "name": "Hold Detector", "item": "https://slabby.co/tools/climbing-hold-detector/"}
       ]
     }
     </script>
@@ -151,31 +176,22 @@ permalink: /tools/climbing-hold-detector/
     }
     </script>
 </head>
-<body class="bg-[#F6F6F6] text-on-surface antialiased min-h-screen flex flex-col">
+<body class="bg-[#F6F6F6] text-[#111827] font-body selection:bg-black selection:text-white antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Header (Shared Component) -->
     {% include header.html %}
 
-    <main class="slabby-blog-shell">
-        <article class="slabby-blog-post slabby-static-card">
-            {% include breadcrumbs.html size="sm" align="left" home_label="Home" home_href="/" current="Climbing Hold Detector" %}
+    <!-- Main Content Container (Same width & responsive media queries as /blog/) -->
+    <main class="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-16 flex-1 w-full">
+        <article class="slabby-blog-post slabby-static-card slabby-detector-article">
+            <!-- Reusable TactileButton Breadcrumbs: (Home) > (Tools) > (Hold Detector) -->
+            {% include breadcrumbs.html home_label="Home" home_href="/" parent_label="Tools" parent_href="/tools/" current="Hold Detector" align="left" size="sm" %}
 
             <h1>Climbing Hold Detector (Free Offline AR &amp; Photo Scanner)</h1>
 
-            <p class="font-slabby-ui text-base sm:text-lg text-[#3E5479] !mb-5">
+            <p class="!mb-6">
                 Point your camera at a bouldering wall or upload a photo to identify up to 12 climbing holds at once—with instant grip cues and technique tips. Runs <strong>100% offline inside your browser</strong> so your photos never leave your device.
             </p>
-
-            <!-- TL;DR Privacy & Speed Pills -->
-            <div class="flex flex-wrap gap-2 mb-6">
-                <span class="font-slabby-ui text-xs font-bold px-3 py-1.5 rounded-full bg-[#F0F6FF] border border-[#4583E2]/30 text-[#4583E2]">
-                    <i class="fa-solid fa-shield-halved mr-1"></i> 100% Private (No Uploads)
-                </span>
-                <span class="font-slabby-ui text-xs font-bold px-3 py-1.5 rounded-full bg-[#F1F5F9] border border-[#E5E9F0] text-[#3E5479]">
-                    <i class="fa-solid fa-bolt mr-1"></i> On-Device YOLO11n (WebGPU / WASM)
-                </span>
-                <span class="font-slabby-ui text-xs font-bold px-3 py-1.5 rounded-full bg-[#F1F5F9] border border-[#E5E9F0] text-[#3E5479]">
-                    <i class="fa-solid fa-layer-group mr-1"></i> 10 Hold Types Multi-Detection
-                </span>
-            </div>
 
             <!-- Interactive Offline Detector Workbench (Slabby StaticCard + TactileButtons) -->
             <section id="slabby-hold-detector-app" class="slabby-static-card p-5 sm:p-6 my-6 bg-[#F8FAFC]" aria-label="Offline Climbing Hold Detector">
@@ -248,7 +264,7 @@ permalink: /tools/climbing-hold-detector/
                         </h2>
                         <span class="font-slabby-ui text-xs text-[#475569]">Tap a card or box to highlight</span>
                     </div>
-                    <div id="hd-results-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    <div id="hd-results-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
             </section>
 
@@ -265,7 +281,7 @@ permalink: /tools/climbing-hold-detector/
             <p>Each detected hold displays its grip biomechanics and an actionable on-the-wall cue directly from Slabby's shared hold database:</p>
 
             <!-- Dynamically hydrated from holds_db.json when loaded (with instant static SEO fallback!) -->
-            <div id="hd-legend-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-6">
+            <div id="hd-legend-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-6">
                 <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#22C55E;"></span><strong class="font-slabby-ui text-sm sm:text-base">Jug</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Deep positive wrap grip</p><p class="text-xs text-[#475569] !mb-0">Straighten your arms, relax your grip, and shake out here.</p></div>
                 <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#EF4444;"></span><strong class="font-slabby-ui text-sm sm:text-base">Crimp</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Half-crimp / open-hand</p><p class="text-xs text-[#475569] !mb-0">Default to half-crimp (thumb off index) and keep hips tight to the wall.</p></div>
                 <div class="slabby-static-card p-4"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background-color:#F59E0B;"></span><strong class="font-slabby-ui text-sm sm:text-base">Sloper</strong></div><p class="font-slabby-ui text-xs font-semibold text-[#4583E2] mt-1 !mb-1">Open-hand friction grip</p><p class="text-xs text-[#475569] !mb-0">Keep your center of gravity directly underneath and maximize open-hand skin contact.</p></div>
@@ -320,7 +336,9 @@ permalink: /tools/climbing-hold-detector/
         </article>
     </main>
 
+    <!-- Footer (Shared Component) -->
     {% include footer.html %}
+
     <script src="/acciones.js"></script>
     <script type="module" src="/assets/js/slabby-hold-detector-page.js"></script>
 </body>

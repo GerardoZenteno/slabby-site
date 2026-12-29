@@ -1,0 +1,38 @@
+<!-- Automatic Jekyll Build-Time Tools Registry (Captures /tools/* and /{lang}/herramientas/* pages, excluding index pages) -->
+<script id="slabby-jekyll-tools-data" type="application/json">
+[
+{% assign slabby_tool_first = true %}
+{% for p in site.pages %}
+  {% assign purl = p.url | default: '' %}
+  {% assign is_html_page = false %}
+  {% if purl contains '.html' %}
+    {% assign is_html_page = true %}
+  {% endif %}
+  {% assign last_char = purl | slice: -1, 1 %}
+  {% if last_char == '/' %}
+    {% assign is_html_page = true %}
+  {% endif %}
+  {% assign is_tool_url = false %}
+  {% if purl contains '/tools/' or purl contains '/herramientas/' or purl contains '/outils/' or purl contains '/werkzeuge/' or purl contains '/ferramentas/' %}
+    {% assign is_tool_url = true %}
+  {% endif %}
+  {% if is_html_page and is_tool_url and purl != '/tools/' and purl != '/tools/index.html' and purl != '/es/herramientas/' and purl != '/es/herramientas/index.html' %}
+    {% unless purl contains '/assets/' or p.exclude_from_tools == true or p.is_home == true or p.sitemap == false %}
+      {% unless slabby_tool_first %},{% endunless %}
+      {% assign slabby_tool_first = false %}
+      {
+        "url": {{ purl | jsonify }},
+        "title": {{ p.title | default: '' | jsonify }},
+        "description": {{ p.description | default: '' | jsonify }},
+        "lang": {{ p.lang | default: '' | jsonify }},
+        "date": {{ p.date | default: p.published_time | default: '' | jsonify }},
+        "category": {{ p.category | default: '' | jsonify }},
+        "readTime": {{ p.read_time | default: '' | jsonify }},
+        "coverImage": {{ p.cover_image | default: p.image | default: p.og_image | default: '' | jsonify }},
+        "author": {{ p.author | default: 'Slabby Team' | jsonify }}
+      }
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+]
+</script>

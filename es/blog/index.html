@@ -251,10 +251,10 @@ permalink: /es/blog/
                     <div class="flex items-center gap-2.5">
                         <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF5C4D]">
                             <i class="fa-solid fa-fire text-xs"></i>
-                            Featured Guide
+                            Guía Destacada
                         </span>
                         <span class="text-xs font-medium text-gray-400">·</span>
-                        <span class="text-xs font-semibold text-[#3E5479] uppercase tracking-wider">Hold Types &amp; Grips</span>
+                        <span class="text-xs font-semibold text-[#3E5479] uppercase tracking-wider">Presas y Agarres</span>
                     </div>
 
                     <h2 class="titles text-2xl sm:text-3xl font-extrabold text-[#111111] leading-snug">
@@ -264,7 +264,7 @@ permalink: /es/blog/
                     </h2>
 
                     <p class="text-[#3E5479] text-sm sm:text-base leading-relaxed">
-                        Master all 10 rock climbing hold types—from jugs and crimps to slopers, volumes, and gastons. Includes Slabby interactive 3D flashcards, real gym photos, and grip biomechanics.
+                        Domina los 10 tipos de presas de escalada: cazo, regleta, romo, pinza, bidedo, volumen, invertida y gaston. Incluye flashcards interactivas y fotos reales de rocódromo.
                     </p>
 
                     <!-- Author & Read Time -->
@@ -273,9 +273,9 @@ permalink: /es/blog/
                         <div>
                             <div class="font-bold text-[#111111] text-sm">Slabby Team</div>
                             <div class="text-xs text-[#3E5479] flex items-center gap-1.5">
-                                <time datetime="2026-10-31T12:00:00+00:00">Oct 31, 2026</time>
+                                <time datetime="2026-12-27T12:00:00+00:00">27 dic 2026</time>
                                 <span>·</span>
-                                <span>8 min read</span>
+                                <span>8 min de lectura</span>
                             </div>
                         </div>
                     </div>
@@ -308,18 +308,46 @@ permalink: /es/blog/
                     <p id="blog-feed-subtitle" class="text-sm text-gray-500 mt-1">Ordenados del más reciente al más antiguo</p>
                 </div>
                 <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider" id="posts-count-indicator">
-                    Showing articles
+                    Mostrando artículos
                 </div>
             </div>
 
             <!-- Canonical Category Filter Buttons (TactileButton Design — EN / ES / Future Languages) -->
-            <div id="blog-category-filters" class="slabby-cat-filter-bar mb-8" role="group" aria-label="Filter articles by category">
+            <div id="blog-category-filters" class="slabby-cat-filter-bar mb-8" role="group" aria-label="Filtrar artículos por categoría">
                 <!-- Category tactile buttons injected automatically -->
             </div>
 
             <!-- Grid of Cards (Rendered dynamically for selected language & category) -->
             <div id="blog-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Articles injected automatically -->
+            </div>
+        </section>
+
+        <!-- ========================================================
+             3A. INTERLINKING CTA A HERRAMIENTAS DE SLABBY
+             ======================================================== -->
+        <section id="blog-to-tools-cta" class="mt-16 sm:mt-20">
+            <div class="slabby-static-card p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-7">
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left max-w-2xl">
+                    <div class="slabby-icon-box flex-shrink-0" style="--icon-color-light: #10B981; --icon-bg-light: rgba(16, 185, 129, 0.14);">
+                        <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="font-slabby-ui text-xs font-bold uppercase tracking-wider text-[#10B981] block">
+                            Herramientas Gratuitas
+                        </span>
+                        <h2 class="titles text-2xl sm:text-[26px] font-extrabold text-[#111111] leading-snug">
+                            Prueba Nuestras Herramientas Interactivas de Escalada
+                        </h2>
+                        <p class="font-slabby-ui text-sm sm:text-[15px] text-[#3E5479] leading-relaxed">
+                            Lleva lo que lees al rocódromo: escanea cualquier bloque con nuestro Detector de Presas con IA 100% offline (cámara AR y foto) directo en tu navegador.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center md:justify-end gap-3 flex-shrink-0">
+                    {% include tactile-button.html variant="primary" href="/es/herramientas/" label="Ver Herramientas" icon_right="fa-solid fa-arrow-right text-sm" %}
+                    {% include tactile-button.html variant="secondary" href="/es/herramientas/detector-presas-escalada/" label="Detector de Presas" %}
+                </div>
             </div>
         </section>
 
@@ -455,12 +483,6 @@ permalink: /es/blog/
                     labels: { en: 'Compare', es: 'Comparativas', fr: 'Comparatifs', de: 'Vergleiche', pt: 'Comparativos' }
                 },
                 {
-                    key: 'tools',
-                    icon: 'fa-solid fa-screwdriver-wrench',
-                    color: '#10B981',
-                    labels: { en: 'Tools', es: 'Herramientas', fr: 'Outils', de: 'Tools', pt: 'Ferramentas' }
-                },
-                {
                     key: 'glossary',
                     icon: 'fa-solid fa-spell-check',
                     color: '#924FC9',
@@ -514,14 +536,14 @@ permalink: /es/blog/
                     author: { name: 'Slabby Team', avatar: '/icon.png' }
                 },
                 {
-                    url: '/guides/climbing-hold-types/',
-                    lang: 'en',
+                    url: '/es/guias/tipos-de-presas-de-escalada/',
+                    lang: 'es',
                     title: '10 Tipos de Presas de Escalada: Guía Visual de Agarres',
-                    date: '2026-10-31T12:00:00+00:00',
-                    readTime: '8 min read',
-                    category: 'Hold Types & Grips',
+                    date: '2026-12-27T12:00:00+00:00',
+                    readTime: '8 min de lectura',
+                    category: 'Guías',
                     categoryColor: '#FF5C4D',
-                    excerpt: 'Master all 10 rock climbing hold types—from jugs and crimps to slopers, volumes, and gastons. Includes Slabby flashcards, real gym photos, and grip biomechanics.',
+                    excerpt: 'Domina los 10 tipos de presas de escalada: cazo, regleta, romo, pinza, bidedo, volumen, invertida y gaston. Con flashcards interactivas y fotos reales de rocódromo.',
                     coverImage: '/assets/blog/climbing-hold-types-cover.webp',
                     fallbackImage: '/assets/holds/hold_types.webp',
                     author: { name: 'Slabby Team', avatar: '/icon.png' }
@@ -530,6 +552,10 @@ permalink: /es/blog/
 
             const NON_ARTICLE_PATHS = new Set([
                 '/', '/index.html', '/blog/', '/blog', '/es/blog/', '/es/blog',
+                '/tools/', '/tools', '/es/herramientas/', '/es/herramientas',
+                '/features/', '/features', '/es/funciones/', '/es/funciones',
+                '/guides/', '/guides', '/es/guias/', '/es/guias',
+                '/compare/', '/compare', '/es/comparativas/', '/es/comparativas',
                 '/reviews/', '/reviews', '/about/', '/about', '/es/about/', '/es/about', '/terms/', '/terms',
                 '/privacypolicy/', '/privacypolicy', '/delete-account/', '/delete-account',
                 '/404.html'
@@ -551,7 +577,7 @@ permalink: /es/blog/
             function isArticlePath(pathname) {
                 const p = normalizePath(pathname);
                 if (!p || NON_ARTICLE_PATHS.has(p)) return false;
-                if (/(^|\/)(terms|privacypolicy|delete-account|reviews|about|assets|404)(\/|$)/i.test(p)) return false;
+                if (/(^|\/)(terms|privacypolicy|delete-account|reviews|about|tools|herramientas|outils|werkzeuge|ferramentas|assets|404)(\/|$)/i.test(p)) return false;
                 if (/^\/([a-z]{2})\/?$/i.test(p)) return false;
                 if (/^\/([a-z]{2})\/blog\/?$/i.test(p)) return false;
                 if (/\.(xml|txt|json|png|jpe?g|webp|svg|ico|css|js|webmanifest)$/i.test(p)) return false;
@@ -673,6 +699,7 @@ permalink: /es/blog/
                 incomingList.forEach((raw) => {
                     const url = normalizePath(raw.url || raw.slug);
                     if (!isArticlePath(url)) return;
+                    if (detectCategoryKey(url, raw.category) === 'tools') return;
                     const normalized = normalizePost(raw);
                     const existing = baseMap.get(url);
                     if (!existing) {

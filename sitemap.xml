@@ -110,6 +110,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://slabby.co/blog/"/>
   </url>
   <url>
+    <loc>https://slabby.co/tools/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/tools/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/herramientas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://slabby.co/tools/"/>
+  </url>
+  <url>
     <loc>https://slabby.co/guides/climbing-hold-types/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -141,6 +150,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/blog/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://slabby.co/blog/"/>
+  </url>
+  <url>
+    <loc>https://slabby.co/es/herramientas/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slabby.co/tools/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slabby.co/es/herramientas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://slabby.co/tools/"/>
   </url>
   <url>
     <loc>https://slabby.co/es/guias/tipos-de-presas-de-escalada/</loc>

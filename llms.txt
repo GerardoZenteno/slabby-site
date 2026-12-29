@@ -8,6 +8,7 @@
 
 ## Resources (English)
 - [Slabby Blog — Climbing Guides, Hold Types & Beta Tips](https://slabby.co/blog/): Explore the official Slabby climbing blog. Master rock climbing hold types, grip biomechanics, gym vocabulary, interactive flashcards, and beta to crush your climbing projects.
+- [Free Climbing Tools — Offline Hold Detector & Gym Utilities | Slabby](https://slabby.co/tools/): Free interactive climbing and bouldering tools built by Slabby. Identify holds 100% offline with our YOLO11n AR camera & photo detector—zero uploads, zero sign-up.
 - [Delete Your Slabby Account | Slabby](https://slabby.co/delete-account/)
 - [Slabby — Learn Climbing Holds, Beta & Gym Terminology](https://slabby.co/): Master rock climbing hold types, grip biomechanics, and gym beta in 5 minutes a day. Interactive flashcards and mini-games for boulderers on iOS & Android.
 - [Privacy Policy | Slabby](https://slabby.co/privacypolicy/)
@@ -25,6 +26,7 @@
 - [10 Tipos de Presas de Escalada: Guía Visual de Agarres | Slabby](https://slabby.co/es/guias/tipos-de-presas-de-escalada/): Domina los 10 tipos de presas de escalada: cazo, regleta, romo, pinza, bidedo, volumen, invertida y gaston. Con flashcards interactivas y fotos reales de rocódromo.
 - [Slabby — Aprende Presas de Escalada, Beta y Vocabulario](https://slabby.co/es/): Domina los tipos de presas de escalada, la biomecánica de agarre y la beta de rocódromo en 5 min/día. Flashcards interactivas y mini-juegos en iOS y Android.
 - [Blog de Slabby — Guías de Escalada, Presas y Beta](https://slabby.co/es/blog/): Guías prácticas de escalada y boulder en español: tipos de presas, biomecánica de agarre, vocabulario de rocódromo y comparativas de apps.
+- [Herramientas de Escalada Gratis — Detector de Presas Offline | Slabby](https://slabby.co/es/herramientas/): Herramientas interactivas gratuitas de escalada y boulder creadas por Slabby. Identifica presas 100% offline con nuestro detector YOLO11n por cámara AR o foto.
 - [Acerca de Slabby — Nuestra App, Misión y Atribuciones](https://slabby.co/es/about/): Conoce qué es Slabby, cómo funciona nuestra app de vocabulario de escalada en iOS y Android, y consulta las atribuciones de sonidos, emojis e iconos.
 - [Grados de Boulder: Escala V vs Font (Tabla y Conversor)](https://slabby.co/es/comparativas/grados-boulder-escala-v-vs-font/): Convierte grados de boulder al instante entre la escala V (Hueco) y la escala Font (Fontainebleau). Incluye conversor interactivo, tabla completa y consejos.
 - [Buenas Apps de Escalada y Boulder (Guía 2026) | Slabby](https://slabby.co/es/funciones/buenas-apps-escalada/): ¿Buscas buenas apps de escalada para mejorar en el rocódromo? Elige la app ideal según tu objetivo —aprender presas, registrar bloques o entrenar— y empieza gratis con Slabby.

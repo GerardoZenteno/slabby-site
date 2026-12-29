@@ -1,0 +1,775 @@
+---
+layout: null
+is_home: false
+exclude_from_blog: true
+exclude_from_tools: true
+lang: es
+translation_group: tools
+alt_en: /tools/
+alt_es: /es/herramientas/
+title: "Herramientas de Escalada Gratis — Detector de Presas Offline | Slabby"
+description: "Herramientas interactivas gratuitas de escalada y boulder creadas por Slabby. Identifica presas 100% offline con nuestro detector YOLO11n por cámara AR o foto."
+permalink: /es/herramientas/
+---
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    {% include google-analytics.html %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas de Escalada Gratis — Detector de Presas Offline | Slabby</title>
+    <meta name="description" content="Herramientas interactivas gratuitas de escalada y boulder creadas por Slabby. Identifica presas 100% offline con nuestro detector YOLO11n por cámara AR o foto.">
+    <meta name="robots" content="index, follow">
+    <meta name="slabby-translation-group" content="tools">
+    <link rel="canonical" href="https://slabby.co/es/herramientas/">
+    <link rel="alternate" hreflang="en" href="https://slabby.co/tools/">
+    <link rel="alternate" hreflang="es" href="https://slabby.co/es/herramientas/">
+    <link rel="alternate" hreflang="x-default" href="https://slabby.co/tools/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Slabby">
+    <meta property="og:url" content="https://slabby.co/es/herramientas/">
+    <meta property="og:title" content="Herramientas de Escalada Gratis — Detector de Presas Offline | Slabby">
+    <meta property="og:description" content="Utilidades interactivas 100% offline directo en tu navegador. Identifica presas con cámara AR o foto del muro, revisa consejos de agarre y mejora en el rocódromo.">
+    <meta property="og:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://slabby.co/es/herramientas/">
+    <meta property="twitter:title" content="Herramientas de Escalada Gratis — Detector de Presas Offline | Slabby">
+    <meta property="twitter:description" content="Utilidades interactivas 100% offline directo en tu navegador. Identifica presas con cámara AR o foto del muro, revisa consejos de agarre y mejora en el rocódromo.">
+    <meta property="twitter:image" content="https://slabby.co/assets/blog/climbing-hold-types-cover.webp">
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Tailwind CSS v3 CDN with Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4583E2",
+                        "primary-blue": "#4583E2",
+                        "on-surface": "#111827",
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'Roboto', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                        cherrybomb: ['"Cherry Bomb One"', 'cursive', 'sans-serif'],
+                        lexend: ['Lexend', 'Ledenx', 'sans-serif'],
+                    }
+                },
+            },
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@700&family=Lexend:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Schibsted+Grotesk:wght@800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Free -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Schema.org JSON-LD (CollectionPage, BreadcrumbList & FAQPage) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://slabby.co/es/herramientas/#webpage",
+      "url": "https://slabby.co/es/herramientas/",
+      "name": "Herramientas de Escalada Gratis — Slabby",
+      "inLanguage": "es",
+      "description": "Herramientas interactivas gratuitas de escalada y boulder creadas por Slabby, incluyendo el detector de presas YOLO11n 100% offline por cámara AR y foto.",
+      "isPartOf": {
+        "@id": "https://slabby.co/#website"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Detector de Presas de Escalada Gratis (Cámara AR y Foto Offline)",
+            "url": "https://slabby.co/es/herramientas/detector-presas-escalada/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://slabby.co/es/"},
+        {"@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://slabby.co/es/herramientas/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Son gratis las herramientas web de escalada de Slabby?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Todas las herramientas interactivas de slabby.co son 100% gratuitas y funcionan directamente en tu navegador sin necesidad de crear cuenta ni registrarte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Suben mis fotos del rocódromo a algún servidor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nunca. Herramientas como el Detector de Presas corren 100% en local dentro de tu navegador con WebGPU o WebAssembly, por lo que tus fotos y tu cámara jamás salen de tu dispositivo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde puedo aprender la técnica de agarre de cada presa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Visita el Blog de Escalada de Slabby para leer guías visuales de presas, tablas de grados de boulder y comparativas de apps, o entrena 5 minutos al día con la app móvil gratuita de Slabby."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <style>
+        .primary {
+            color: #4583E2 !important;
+        }
+        button.primary, a.primary {
+            background-color: #4583E2 !important;
+            color: #FFFFFF !important;
+        }
+        .titles, .font-lexend {
+            font-family: 'Lexend', sans-serif !important;
+        }
+        .font-schibsted, .header-cta-btn {
+            font-family: 'Schibsted Grotesk', sans-serif !important;
+            font-weight: 800 !important;
+        }
+        .font-cherry-bomb {
+            font-family: 'Cherry Bomb One', cursive, sans-serif !important;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Cover Image Aspect Ratio & Zoom */
+        .card-cover-container {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        }
+        .card-cover-img {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .slabby-tactile-card:hover .card-cover-img {
+            transform: scale(1.03);
+        }
+    </style>
+    {% include slabby-ui-styles.html %}
+</head>
+<body class="bg-[#F6F6F6] text-[#111827] font-body selection:bg-black selection:text-white antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Bar (Shared Component) -->
+    {% include header.html %}
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-16 flex-1 w-full" data-slabby-tools-index="true">
+
+        <!-- ========================================================
+             1. TOOLS HEADER & HERO INTRO
+             ======================================================== -->
+        <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            {% include breadcrumbs.html home_label="Inicio" home_href="/es/" current="Herramientas" align="center" %}
+
+            <h1 id="tools-hero-title" class="titles text-3xl sm:text-5xl text-black font-extrabold tracking-tight leading-tight mb-4">
+                Herramientas Gratuitas de Escalada
+            </h1>
+            <p id="tools-hero-subtitle" class="text-gray-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+                Utilidades interactivas 100% gratis directo en tu navegador: identifica presas offline con IA, revisa consejos de agarre y mejora tu lectura de bloques sin crear cuenta.
+            </p>
+        </header>
+
+        <!-- ========================================================
+             2. FEATURED TOOL HIGHLIGHT (HERO CARD)
+             ======================================================== -->
+        <section id="featured-tool-container" class="mb-14 sm:mb-20">
+            <!-- Pre-rendered SEO fallback; dynamically synced with newest tool -->
+            <div class="slabby-static-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#10B981]">
+                            <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                            Herramienta Destacada
+                        </span>
+                        <span class="text-xs font-medium text-gray-400">·</span>
+                        <span class="text-xs font-semibold text-[#3E5479] uppercase tracking-wider">IA y Cámara AR</span>
+                    </div>
+
+                    <h2 class="titles text-2xl sm:text-3xl font-extrabold text-[#111111] leading-snug">
+                        <a href="/es/herramientas/detector-presas-escalada/" class="hover:text-[#4583E2] transition-colors">
+                            Detector de Presas de Escalada Gratis (Cámara AR y Foto Offline)
+                        </a>
+                    </h2>
+
+                    <p class="text-[#3E5479] text-sm sm:text-base leading-relaxed">
+                        Identifica presas de escalada al instante con el detector YOLO11n 100% offline de Slabby. Usa tu cámara AR o sube una foto para reconocer cazos, regletas, romos, pinzas y más.
+                    </p>
+
+                    <div class="flex items-center gap-3.5 pt-3">
+                        <img src="/icon.png" alt="Slabby Team" class="w-12 h-12 rounded-full object-cover border-0 p-0 shadow-none flex-shrink-0" />
+                        <div>
+                            <div class="font-bold text-[#111111] text-sm">Slabby Team</div>
+                            <div class="text-xs text-[#3E5479] flex items-center gap-1.5">
+                                <span>100% Offline</span>
+                                <span>·</span>
+                                <span>Gratis en Navegador</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3">
+                        {% include tactile-button.html variant="primary" href="/es/herramientas/detector-presas-escalada/" label="Abrir Herramienta" icon_right="fa-solid fa-arrow-right text-sm" %}
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 order-first lg:order-last">
+                    <a href="/es/herramientas/detector-presas-escalada/" class="block rounded-2xl overflow-hidden card-cover-container border border-gray-200/80 aspect-[16/10] group">
+                        <img
+                            src="/assets/blog/climbing-hold-types-cover.webp"
+                            alt="Portada Detector de Presas de Escalada Gratis"
+                            class="w-full h-full object-cover card-cover-img"
+                            onerror="this.onerror=null; this.src='/assets/holds/hold_types.webp'; this.className='w-full h-full object-contain p-8 card-cover-img bg-slate-900';"
+                        />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             3. ALL TOOLS FEED (AUTOMATICALLY DISCOVERED)
+             ======================================================== -->
+        <section>
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-gray-200">
+                <div>
+                    <h3 id="tools-feed-title" class="titles text-2xl text-black font-extrabold">Todas las Herramientas</h3>
+                    <p id="tools-feed-subtitle" class="text-sm text-gray-500 mt-1">Utilidades interactivas gratuitas diseñadas para escaladores de rocódromo y roca</p>
+                </div>
+                <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider" id="tools-count-indicator">
+                    Mostrando 1 herramienta
+                </div>
+            </div>
+
+            <!-- Grid of Tool Cards -->
+            <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Static SEO fallback card; hydrated automatically with all discovered tools -->
+                <article class="slabby-tactile-card slabby-tactile-card--flush flex flex-col justify-between overflow-hidden" onclick="window.location.href='/es/herramientas/detector-presas-escalada/'">
+                    <div class="slabby-tactile-card__inner">
+                        <a href="/es/herramientas/detector-presas-escalada/" class="block card-cover-container aspect-[16/10] overflow-hidden">
+                            <img
+                                src="/assets/blog/climbing-hold-types-cover.webp"
+                                alt="Detector de Presas de Escalada Gratis (Cámara AR y Foto Offline)"
+                                loading="lazy"
+                                class="w-full h-full object-cover card-cover-img"
+                            />
+                        </a>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#10B981]">IA y Cámara AR</span>
+                                <span class="text-xs text-gray-400 font-medium">Herramienta</span>
+                            </div>
+                            <h3 class="titles text-lg sm:text-xl font-bold text-gray-900 leading-snug mb-2.5">
+                                <a href="/es/herramientas/detector-presas-escalada/" class="hover:text-[#4583E2] transition-colors">
+                                    Detector de Presas de Escalada Gratis (Cámara AR y Foto Offline)
+                                </a>
+                            </h3>
+                            <p class="text-sm text-gray-600 line-clamp-3 leading-relaxed mb-4">
+                                Identifica presas de escalada al instante con el detector YOLO11n 100% offline de Slabby. Usa tu cámara AR o sube una foto para reconocer cazos, regletas, romos, pinzas y más.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 border-t border-gray-100 flex items-center justify-between mt-auto">
+                        <div class="flex items-center gap-3 pt-4">
+                            <img src="/icon.png" alt="Slabby Team" class="w-10 h-10 rounded-full object-cover border-0 p-0 shadow-none" />
+                            <div>
+                                <div class="text-xs font-bold text-gray-900">Slabby Team</div>
+                                <div class="text-xs text-gray-400">Gratis · Offline</div>
+                            </div>
+                        </div>
+                        <a href="/es/herramientas/detector-presas-escalada/" class="pt-4 text-[#4583E2] hover:text-blue-700 font-bold text-xs inline-flex items-center gap-1" aria-label="Abrir Detector de Presas de Escalada Gratis">
+                            <span>Abrir</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             3A. INTERLINKING CTA AL BLOG DE SLABBY
+             ======================================================== -->
+        <section id="tools-to-blog-cta" class="mt-16 sm:mt-20">
+            <div class="slabby-static-card p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-7">
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left max-w-2xl">
+                    <div class="slabby-icon-box flex-shrink-0" style="--icon-color-light: #4583E2; --icon-bg-light: rgba(69, 131, 226, 0.14);">
+                        <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="font-slabby-ui text-xs font-bold uppercase tracking-wider text-[#4583E2] block">
+                            Blog de Escalada Slabby
+                        </span>
+                        <h2 class="titles text-2xl sm:text-[26px] font-extrabold text-[#111111] leading-snug">
+                            ¿Quieres Dominar la Técnica Detrás de Cada Presa? Lee el Blog
+                        </h2>
+                        <p class="font-slabby-ui text-sm sm:text-[15px] text-[#3E5479] leading-relaxed">
+                            Combina nuestras herramientas con guías visuales de los 10 tipos de presas, biomecánica de agarre, tablas de grados de boulder y comparativas honestas de apps.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center md:justify-end gap-3 flex-shrink-0">
+                    {% include tactile-button.html variant="primary" href="/es/blog/" label="Explorar el Blog" icon_right="fa-solid fa-arrow-right text-sm" %}
+                    {% include tactile-button.html variant="secondary" href="/es/guias/tipos-de-presas-de-escalada/" label="Guía de 10 Presas" %}
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             3B. RESUMEN SEO DEL HUB, ENLACES ESTÁTICOS Y FAQ (ES)
+             ======================================================== -->
+        <section id="tools-seo-hub" class="mt-16 pt-12 border-t border-[#E5E9F0] space-y-12">
+            <div class="max-w-3xl mx-auto text-center space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#10B981]">UTILIDADES INTERACTIVAS DE ESCALADA</span>
+                <h2 class="titles text-2xl sm:text-3xl font-extrabold text-[#111111]">
+                    Pensadas para el Rocódromo: Rápidas, Privadas y 100% Offline
+                </h2>
+                <p class="text-sm sm:text-base text-[#3E5479] leading-relaxed">
+                    En muchos rocódromos apenas hay cobertura y nadie quiere subir fotos a servidores externos solo para identificar una presa. Las herramientas web de Slabby corren directo en tu dispositivo y se complementan con nuestras <a href="/es/blog/" class="text-[#4583E2] font-semibold underline underline-offset-2 hover:text-blue-700">guías y comparativas del blog</a>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="/es/herramientas/detector-presas-escalada/" class="slabby-static-card p-6 hover:border-[#4583E2] transition-colors space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#10B981]">Herramienta Interactiva</span>
+                    <h3 class="titles text-lg font-extrabold text-[#111111]">Detector de Presas de Escalada Gratis (AR y Foto Offline)</h3>
+                    <p class="text-sm text-[#3E5479]">Detecta hasta 12 presas a la vez con IA YOLO11n local: cazos, regletas, romos, pinzas, bidedos, volúmenes, laterales, invertidas y gastons.</p>
+                </a>
+                <a href="/es/blog/" class="slabby-static-card p-6 hover:border-[#4583E2] transition-colors space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#4583E2]">Blog de Escalada</span>
+                    <h3 class="titles text-lg font-extrabold text-[#111111]">Guías de Presas, Beta y Comparativas de Apps</h3>
+                    <p class="text-sm text-[#3E5479]">Explora guías visuales de agarre, tablas de equivalencia entre escala V y Font, y comparativas prácticas de apps para boulder indoor.</p>
+                </a>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="titles text-xl sm:text-2xl font-extrabold text-[#111111] text-center">Preguntas frecuentes sobre Herramientas</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="slabby-static-card p-5 space-y-2">
+                        <h4 class="titles text-base font-bold text-[#111111]">¿Son gratis las herramientas web de escalada de Slabby?</h4>
+                        <p class="text-sm text-[#3E5479] leading-relaxed">Sí. Todas las herramientas interactivas de slabby.co son 100% gratuitas y funcionan directamente en tu navegador sin necesidad de crear cuenta ni registrarte.</p>
+                    </div>
+                    <div class="slabby-static-card p-5 space-y-2">
+                        <h4 class="titles text-base font-bold text-[#111111]">¿Suben mis fotos del rocódromo a algún servidor?</h4>
+                        <p class="text-sm text-[#3E5479] leading-relaxed">Nunca. Herramientas como el Detector de Presas corren 100% en local dentro de tu navegador con WebGPU o WebAssembly, por lo que tus fotos y tu cámara jamás salen de tu dispositivo.</p>
+                    </div>
+                    <div class="slabby-static-card p-5 space-y-2">
+                        <h4 class="titles text-base font-bold text-[#111111]">¿Dónde puedo aprender la técnica de agarre de cada presa?</h4>
+                        <p class="text-sm text-[#3E5479] leading-relaxed">Visita el <a href="/es/blog/" class="text-[#4583E2] font-semibold underline underline-offset-2">Blog de Escalada de Slabby</a> para leer guías visuales y consejos de beta, o entrena 5 min/día con la app gratuita de Slabby.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             4. BOTTOM SLABBY APP BANNER
+             ======================================================== -->
+        <section id="tools-bottom-cta" class="mt-20 pt-10 border-t border-[#E5E9F0]">
+            {% include app-download-cta.html eyebrow="Entrena tu Ojo de Escalador" title="Domina Cada Tipo de Presa en 5 Minutos al Día" description="Descarga Slabby en iOS o Android para practicar más de 100 presas, consejos de agarre y quizzes diarios antes de tu próxima sesión." %}
+        </section>
+
+    </main>
+
+    <!-- Footer (Shared Component) -->
+    {% include footer.html %}
+
+    <!-- Automatic Jekyll Build-Time Tools Discovery -->
+    {% include tools-data.html %}
+
+    <!-- ========================================================
+         5. TOOLS AUTO-DISCOVERY & RENDERING SCRIPT (ES)
+         ======================================================== -->
+    <script>
+        (function () {
+            const ACTIVE_LANG = 'es';
+
+            const SEED_TOOLS = [
+                {
+                    url: '/es/herramientas/detector-presas-escalada/',
+                    lang: 'es',
+                    title: 'Detector de Presas de Escalada Gratis (Cámara AR y Foto Offline)',
+                    date: '2026-12-29T12:00:00+00:00',
+                    readTime: 'Herramienta',
+                    category: 'IA y Cámara AR',
+                    categoryColor: '#10B981',
+                    excerpt: 'Identifica presas de escalada al instante con el detector YOLO11n 100% offline de Slabby. Usa tu cámara AR o sube una foto para reconocer cazos, regletas, romos, pinzas y más.',
+                    coverImage: '/assets/blog/climbing-hold-types-cover.webp',
+                    fallbackImage: '/assets/holds/hold_types.webp',
+                    author: { name: 'Slabby Team', avatar: '/icon.png' }
+                }
+            ];
+
+            function normalizePath(rawUrl) {
+                if (!rawUrl) return '';
+                try {
+                    const u = new URL(rawUrl, window.location.origin);
+                    let p = u.pathname.replace(/\/index\.html$/i, '/');
+                    if (!p.endsWith('/') && !/\.[a-z0-9]+$/i.test(p)) p += '/';
+                    return p;
+                } catch (e) {
+                    return rawUrl;
+                }
+            }
+
+            function isToolPagePath(pathname) {
+                const p = normalizePath(pathname).toLowerCase();
+                if (!p) return false;
+                if (/^\/tools\/[^/]+\/$/.test(p)) return true;
+                if (/^\/[a-z]{2}\/(tools|herramientas|outils|werkzeuge|ferramentas)\/[^/]+\/$/.test(p)) return true;
+                return false;
+            }
+
+            function detectLangFromUrl(pathname, explicitLang) {
+                const p = normalizePath(pathname);
+                const m = p.match(/^\/([a-z]{2})\//i);
+                if (m) return m[1].toLowerCase();
+                if (explicitLang) {
+                    const clean = String(explicitLang).trim().toLowerCase().split(/[-_]/)[0];
+                    if (/^[a-z]{2}$/.test(clean)) return clean;
+                }
+                return 'en';
+            }
+
+            function cleanTitle(rawTitle) {
+                return String(rawTitle || '').replace(/\s*[\|\-—]\s*Slabby\s*$/i, '').trim();
+            }
+
+            function titleFromSlug(pathname) {
+                const segs = normalizePath(pathname).split('/').filter(Boolean);
+                const last = segs[segs.length - 1] || 'Herramienta';
+                return last
+                    .replace(/\.html$/i, '')
+                    .replace(/[-_]+/g, ' ')
+                    .replace(/\b\w/g, (c) => c.toUpperCase());
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function normalizeTool(raw) {
+                const url = normalizePath(raw.url || raw.slug);
+                const lang = detectLangFromUrl(url, raw.lang);
+                const authorName = typeof raw.author === 'string'
+                    ? (raw.author || 'Slabby Team')
+                    : (raw.author && raw.author.name ? raw.author.name : 'Slabby Team');
+                const authorAvatar = (raw.author && raw.author.avatar) ? raw.author.avatar : '/icon.png';
+
+                return {
+                    url,
+                    lang,
+                    title: cleanTitle(raw.title) || titleFromSlug(url),
+                    date: raw.date || '',
+                    readTime: raw.readTime || 'Herramienta',
+                    category: (raw.category && raw.category !== 'Herramientas') ? raw.category : 'IA y Cámara AR',
+                    categoryColor: raw.categoryColor || '#10B981',
+                    excerpt: raw.excerpt || raw.description || '',
+                    coverImage: raw.coverImage || '/assets/blog/climbing-hold-types-cover.webp',
+                    hasCustomCover: Boolean(raw.coverImage),
+                    fallbackImage: raw.fallbackImage || '/assets/holds/hold_types.webp',
+                    author: { name: authorName, avatar: authorAvatar },
+                    needsEnrichment: !raw.coverImage || !(raw.excerpt || raw.description) || !cleanTitle(raw.title)
+                };
+            }
+
+            function mergeTools(baseMap, incomingList) {
+                incomingList.forEach((raw) => {
+                    const url = normalizePath(raw.url || raw.slug);
+                    if (!isToolPagePath(url)) return;
+                    const normalized = normalizeTool(raw);
+                    const existing = baseMap.get(url);
+                    if (!existing) {
+                        baseMap.set(url, normalized);
+                    } else {
+                        baseMap.set(url, {
+                            ...existing,
+                            title: (existing.title && existing.title !== titleFromSlug(url)) ? existing.title : normalized.title,
+                            date: existing.date || normalized.date,
+                            readTime: existing.readTime || normalized.readTime,
+                            category: existing.category || normalized.category,
+                            excerpt: existing.excerpt || normalized.excerpt,
+                            coverImage: existing.hasCustomCover ? existing.coverImage : normalized.coverImage,
+                            hasCustomCover: existing.hasCustomCover || normalized.hasCustomCover,
+                            needsEnrichment: existing.needsEnrichment && normalized.needsEnrichment
+                        });
+                    }
+                });
+            }
+
+            function readJekyllTools() {
+                const el = document.getElementById('slabby-jekyll-tools-data');
+                if (!el) return [];
+                try {
+                    const parsed = JSON.parse(el.textContent || '[]');
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            async function discoverFromSitemap(toolsMap) {
+                try {
+                    const res = await fetch('/sitemap.xml', { cache: 'no-cache' });
+                    if (!res.ok) return false;
+                    const xmlText = await res.text();
+                    const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+                    const urlNodes = Array.from(doc.querySelectorAll('url'));
+                    let added = false;
+
+                    urlNodes.forEach((node) => {
+                        const loc = node.querySelector('loc')?.textContent?.trim();
+                        const lastmod = node.querySelector('lastmod')?.textContent?.trim() || '';
+                        if (!loc) return;
+                        const path = normalizePath(loc);
+                        if (!isToolPagePath(path)) return;
+                        if (!toolsMap.has(path)) {
+                            mergeTools(toolsMap, [{ url: path, date: lastmod }]);
+                            added = true;
+                        } else if (lastmod && !toolsMap.get(path).date) {
+                            toolsMap.get(path).date = lastmod;
+                            added = true;
+                        }
+                    });
+                    return added;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            async function enrichToolMetadata(tool) {
+                const cacheKey = 'slabby_tool_meta_v1:' + tool.url;
+                try {
+                    const cached = sessionStorage.getItem(cacheKey);
+                    if (cached) {
+                        Object.assign(tool, JSON.parse(cached), { needsEnrichment: false });
+                        return true;
+                    }
+                } catch (e) {}
+
+                try {
+                    const res = await fetch(tool.url);
+                    if (!res.ok) return false;
+                    const html = await res.text();
+                    const doc = new DOMParser().parseFromString(html, 'text/html');
+                    const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute('content');
+                    const docTitle = doc.querySelector('title')?.textContent;
+                    const desc = doc.querySelector('meta[name="description"]')?.getAttribute('content')
+                        || doc.querySelector('meta[property="og:description"]')?.getAttribute('content');
+                    const ogImg = doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
+
+                    const updates = {};
+                    const resolvedTitle = cleanTitle(ogTitle || docTitle);
+                    if (resolvedTitle) updates.title = resolvedTitle;
+                    if (desc) updates.excerpt = desc.trim();
+                    if (ogImg) {
+                        try {
+                            const u = new URL(ogImg, window.location.origin);
+                            updates.coverImage = (u.hostname === 'slabby.co' || u.hostname === 'www.slabby.co') ? u.pathname : ogImg;
+                            updates.hasCustomCover = true;
+                        } catch (e) {
+                            updates.coverImage = ogImg;
+                            updates.hasCustomCover = true;
+                        }
+                    }
+
+                    Object.assign(tool, updates, { needsEnrichment: false });
+                    try { sessionStorage.setItem(cacheKey, JSON.stringify(updates)); } catch (e) {}
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function renderFeaturedTool(tool) {
+                const container = document.getElementById('featured-tool-container');
+                if (!container || !tool) return;
+
+                container.innerHTML = `
+                    <div class="slabby-static-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#10B981]">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                                    Herramienta Destacada
+                                </span>
+                                <span class="text-xs font-medium text-gray-400">·</span>
+                                <span class="text-xs font-semibold text-[#3E5479] uppercase tracking-wider">${escapeHtml(tool.category)}</span>
+                            </div>
+
+                            <h2 class="titles text-2xl sm:text-3xl font-extrabold text-[#111111] leading-snug">
+                                <a href="${escapeHtml(tool.url)}" class="hover:text-[#4583E2] transition-colors">
+                                    ${escapeHtml(tool.title)}
+                                </a>
+                            </h2>
+
+                            <p class="text-[#3E5479] text-sm sm:text-base leading-relaxed">
+                                ${escapeHtml(tool.excerpt)}
+                            </p>
+
+                            <div class="flex items-center gap-3.5 pt-3">
+                                <div class="slabby-circular-btn slabby-circular-btn--static w-12 h-12 flex-shrink-0 p-0">
+                                    <img src="${escapeHtml(tool.author.avatar)}" alt="${escapeHtml(tool.author.name)}" class="w-full h-full object-cover rounded-full" />
+                                </div>
+                                <div>
+                                    <div class="font-bold text-[#111111] text-sm">${escapeHtml(tool.author.name)}</div>
+                                    <div class="text-xs text-[#3E5479] flex items-center gap-1.5">
+                                        <span>100% Offline</span>
+                                        <span>·</span>
+                                        <span>${escapeHtml(tool.readTime)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-3">
+                                <a href="${escapeHtml(tool.url)}" class="slabby-tactile-btn slabby-btn-primary">
+                                    <span>Abrir Herramienta</span>
+                                    <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 order-first lg:order-last">
+                            <a href="${escapeHtml(tool.url)}" class="block rounded-2xl overflow-hidden card-cover-container border border-gray-200/80 aspect-[16/10] group">
+                                <img
+                                    src="${escapeHtml(tool.coverImage)}"
+                                    alt="${escapeHtml(tool.title)}"
+                                    class="w-full h-full object-cover card-cover-img"
+                                    onerror="this.onerror=null; this.src='${escapeHtml(tool.fallbackImage)}'; this.className='w-full h-full object-contain p-8 card-cover-img bg-slate-900';"
+                                />
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderToolsGrid(tools) {
+                const gridContainer = document.getElementById('tools-grid');
+                const countIndicator = document.getElementById('tools-count-indicator');
+                if (countIndicator) {
+                    countIndicator.textContent = tools.length === 1 ? 'Mostrando 1 herramienta' : `Mostrando ${tools.length} herramientas`;
+                }
+                if (!gridContainer || !tools.length) return;
+
+                gridContainer.innerHTML = tools.map((tool) => `
+                    <article class="slabby-tactile-card slabby-tactile-card--flush flex flex-col justify-between overflow-hidden" onclick="window.location.href='${escapeHtml(tool.url)}'">
+                        <div class="slabby-tactile-card__inner">
+                            <a href="${escapeHtml(tool.url)}" class="block card-cover-container aspect-[16/10] overflow-hidden">
+                                <img
+                                    src="${escapeHtml(tool.coverImage)}"
+                                    alt="${escapeHtml(tool.title)}"
+                                    loading="lazy"
+                                    class="w-full h-full object-cover card-cover-img"
+                                    onerror="this.onerror=null; this.src='${escapeHtml(tool.fallbackImage)}'; this.className='w-full h-full object-contain p-6 card-cover-img bg-slate-900';"
+                                />
+                            </a>
+
+                            <div class="p-6">
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="text-xs font-bold uppercase tracking-wider" style="color: ${escapeHtml(tool.categoryColor)}">
+                                        ${escapeHtml(tool.category)}
+                                    </span>
+                                    <span class="text-xs text-gray-400 font-medium">
+                                        ${escapeHtml(tool.readTime)}
+                                    </span>
+                                </div>
+
+                                <h3 class="titles text-lg sm:text-xl font-bold text-gray-900 leading-snug mb-2.5">
+                                    <a href="${escapeHtml(tool.url)}" class="hover:text-[#4583E2] transition-colors">
+                                        ${escapeHtml(tool.title)}
+                                    </a>
+                                </h3>
+
+                                <p class="text-sm text-gray-600 line-clamp-3 leading-relaxed mb-4">
+                                    ${escapeHtml(tool.excerpt)}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-0 border-t border-gray-100 flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-3 pt-4">
+                                <img src="${escapeHtml(tool.author.avatar)}" alt="${escapeHtml(tool.author.name)}" class="w-10 h-10 rounded-full object-cover border-0 p-0 shadow-none" />
+                                <div>
+                                    <div class="text-xs font-bold text-gray-900">${escapeHtml(tool.author.name)}</div>
+                                    <div class="text-xs text-gray-400">Gratis · Offline</div>
+                                </div>
+                            </div>
+                            <a href="${escapeHtml(tool.url)}" class="pt-4 text-[#4583E2] hover:text-blue-700 font-bold text-xs inline-flex items-center gap-1" aria-label="Abrir ${escapeHtml(tool.title)}">
+                                <span>Abrir</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            document.addEventListener('DOMContentLoaded', async () => {
+                const toolsMap = new Map();
+                mergeTools(toolsMap, readJekyllTools());
+                mergeTools(toolsMap, SEED_TOOLS);
+
+                function renderAll() {
+                    const langTools = Array.from(toolsMap.values())
+                        .filter((t) => t.lang === ACTIVE_LANG)
+                        .sort((a, b) => {
+                            const ta = a.date ? new Date(a.date).getTime() : 0;
+                            const tb = b.date ? new Date(b.date).getTime() : 0;
+                            return (tb || 0) - (ta || 0);
+                        });
+                    renderFeaturedTool(langTools[0] || null);
+                    renderToolsGrid(langTools);
+                }
+
+                renderAll();
+
+                const discoveredNew = await discoverFromSitemap(toolsMap);
+                if (discoveredNew) renderAll();
+
+                const toEnrich = Array.from(toolsMap.values()).filter((t) => t.lang === ACTIVE_LANG && t.needsEnrichment);
+                if (toEnrich.length > 0) {
+                    await Promise.all(toEnrich.map((t) => enrichToolMetadata(t)));
+                    renderAll();
+                }
+            });
+        })();
+    </script>
+    <script src="/acciones.js"></script>
+</body>
+</html>

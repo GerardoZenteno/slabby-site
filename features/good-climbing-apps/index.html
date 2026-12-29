@@ -76,7 +76,7 @@ permalink: /features/good-climbing-apps/
     <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@700&family=Lexend:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@800&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Schibsted+Grotesk:wght@800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <!-- Unified Slabby Design System (Zero custom CSS) -->
+    <!-- Unified Slabby Design System -->
     {% include blog-post-base.html %}
 
     <!-- Structured Data (JSON-LD) -->
@@ -144,12 +144,15 @@ permalink: /features/good-climbing-apps/
     }
     </script>
 </head>
-<body class="bg-[#F6F6F6] text-on-surface antialiased min-h-screen flex flex-col">
+<body class="bg-[#F6F6F6] text-[#111827] font-body selection:bg-black selection:text-white antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Header (Shared Component) -->
     {% include header.html %}
 
-    <main class="slabby-blog-shell">
+    <!-- Main Content Container (Same width & responsive media queries as /blog/) -->
+    <main class="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-16 flex-1 w-full">
         <article class="slabby-blog-post slabby-static-card">
-            {% include breadcrumbs.html size="sm" align="left" home_label="Home" home_href="/" current="Good Climbing Apps" %}
+            {% include breadcrumbs.html home_label="Home" home_href="/" current="Good Climbing Apps" align="left" size="sm" %}
 
             <h1>Good Climbing Apps That Actually Help You Climb Smarter</h1>
 
@@ -316,7 +319,9 @@ permalink: /features/good-climbing-apps/
         </article>
     </main>
 
+    <!-- Footer (Shared Component) -->
     {% include footer.html %}
+
     <script src="/acciones.js"></script>
 </body>
 </html>
